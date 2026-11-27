@@ -220,11 +220,18 @@ function UpdatesFeedContent({ filter, data }) {
 
     const active = FEED_FILTERS.find((f) => f.id === filter) ?? FEED_FILTERS[0];
     const feed = allItems.filter(active.matches);
-    // Red dots: on Unread when anything is unread, on Updates when an update is.
+    // Red dots: on Unread when anything is unread, on Memos / Updates when one of those is.
+    const unreadOf = (kind) =>
+        countUnread(allItems.filter((item) => item.kind === kind)) > 0;
     const dotOn = {
         unread: countUnread(allItems) > 0,
-        updates:
-            countUnread(allItems.filter((item) => item.kind === "update")) > 0,
+        memos: unreadOf("memo"),
+        updates: unreadOf("update"),
+    };
+    const DOT_LABELS = {
+        memos: "has unread memos",
+        updates: "has unread updates",
+        unread: "has unread items",
     };
     const clientName = data.profile.full_name || "You";
 
@@ -264,13 +271,7 @@ function UpdatesFeedContent({ filter, data }) {
                         >
                             {f.label}
                             {dotOn[f.id] && (
-                                <UnreadDot
-                                    label={
-                                        f.id === "updates"
-                                            ? "has unread updates"
-                                            : "has unread items"
-                                    }
-                                />
+                                <UnreadDot label={DOT_LABELS[f.id]} />
                             )}
                         </Link>
                     ))}

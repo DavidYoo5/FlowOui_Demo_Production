@@ -173,7 +173,8 @@ export function StaffFeed({
                             )}
                         >
                             {f.label}
-                            {f.id === "unread" &&
+                            {/* Red dot on Memos and Unread while a client memo is unopened */}
+                            {(f.id === "memos" || f.id === "unread") &&
                                 memos.some((memo) => memo.staffUnread) && (
                                     <UnreadDot label="has unread memos" />
                                 )}
