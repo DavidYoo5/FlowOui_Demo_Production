@@ -193,7 +193,10 @@ function ChecklistItemBody({ item, data }) {
                                 </FileCard>
                             ) : (
                                 <UploadCard
-                                    accept="application/pdf,.pdf"
+                                    // By extension only: a MIME type here can make the
+                                    // Windows Open window slow to appear in Chrome.
+                                    // validateUploadFile still checks it's a PDF.
+                                    accept=".pdf"
                                     status="PDF · Maximum 4 MB"
                                     onFiles={pick}
                                 />
