@@ -225,10 +225,12 @@ a.client-person:hover .client-cell__name {
     text-decoration: underline;
 }
 
-/* Modifier: the staff client page's header — big picture beside the page title */
+/* Modifier: the staff client page's header — big picture beside the page title, with the same
+   room above it (under the "Clients" back link) as below it */
 .client-person--header {
     display: flex;
     gap: var(--space-6);
+    margin-top: var(--space-6);
     margin-bottom: var(--space-6);
 }
 
