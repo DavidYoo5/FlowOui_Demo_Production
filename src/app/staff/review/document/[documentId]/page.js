@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ExternalLink } from "lucide-react";
 import { PageHeader } from "@/components/layouts/page-header/PageHeader";
 import { CustomCard } from "@/components/patterns/custom-card/CustomCard";
+import { AiFindings } from "@/components/patterns/ai-findings/AiFindings";
 import { FormMessage } from "@/components/patterns/form-message/FormMessage";
 import { RequestChangesDialog } from "@/components/patterns/review/RequestChangesDialog";
 import { Button } from "@/components/ui/Button";
@@ -19,6 +20,8 @@ import { approveDocument, requestDocumentChanges } from "../../actions";
 import "@/components/patterns/review/Review.css";
 
 export const metadata = { title: "Review document · FlowOui Staff" };
+// The AI check (lib/document-scan.js) runs as a server action from this page and can take a minute.
+export const maxDuration = 120;
 
 // What to check on every document before approving it.
 const CHECKS = [
@@ -32,9 +35,15 @@ const CHECKS = [
 export default async function ReviewDocumentPage({ params }) {
     const { documentId } = await params;
     const { supabase, user } = await requireRole("staff");
-    const [review, staff] = await Promise.all([
+    const [review, staff, scan] = await Promise.all([
         getDocumentReview(supabase, documentId),
         listStaff(supabase),
+        supabase
+            .from("document_scans")
+            .select("status, result, error, decision")
+            .eq("document_id", documentId)
+            .maybeSingle()
+            .then((result) => result.data),
     ]);
     if (!review) notFound();
     const { document, client, versions, version } = review;
@@ -58,6 +67,12 @@ export default async function ReviewDocumentPage({ params }) {
               ? `Assigned to ${staff[client.assigned_to]?.full_name || "a colleague"}`
               : "Unassigned";
     const reviewerName = (id) => staff[id]?.full_name || "Case team";
+    // The AI check's message to the client, to start Request changes with (unless staff
+    // dismissed the finding). Staff can edit it, add to it or clear it before sending.
+    const aiDraft =
+        scan?.status === "done" && scan.decision !== "dismissed"
+            ? (scan.result?.draftMessage ?? "")
+            : "";
 
     return (
         <>
@@ -132,42 +147,55 @@ export default async function ReviewDocumentPage({ params }) {
                             : undefined
                     }
                 />
-                <CustomCard className="review-page__guide">
-                    <div>
-                        <h2 className="card__title">{label}</h2>
-                        <p className="review-page__muted">{item?.hint}</p>
-                    </div>
-                    {item?.provideItems && (
-                        <ul className="review-list">
-                            {item.provideItems.map((line) => (
-                                <li key={line}>{line}</li>
-                            ))}
-                        </ul>
-                    )}
-                    {previous?.review_notes && (
-                        <div className="review-tip">
-                            <p className="review-tip__title">
-                                Previous request
-                            </p>
-                            <p className="review-tip__body">
-                                {previous.review_notes}
-                            </p>
-                            <p className="review-tip__note">
-                                {reviewerName(previous.reviewed_by)}
-                                {previous.reviewed_at &&
-                                    ` · ${ago(previous.reviewed_at)}`}
-                            </p>
+                <div className="review-page__side">
+                    <AiFindings
+                        documentId={documentId}
+                        scan={scan}
+                        canScan={Boolean(document.storage_path)}
+                        autoScan={pending}
+                        about={{
+                            title: `${clientName} · ${label} / v${version}`,
+                        }}
+                    />
+                    <CustomCard className="review-page__guide">
+                        <div>
+                            <h2 className="card__title">{label}</h2>
+                            <p className="review-page__muted">{item?.hint}</p>
                         </div>
-                    )}
-                    <div>
-                        <p className="review-tip__title">Check this version</p>
-                        <ul className="review-list">
-                            {CHECKS.map((line) => (
-                                <li key={line}>{line}</li>
-                            ))}
-                        </ul>
-                    </div>
-                </CustomCard>
+                        {item?.provideItems && (
+                            <ul className="review-list">
+                                {item.provideItems.map((line) => (
+                                    <li key={line}>{line}</li>
+                                ))}
+                            </ul>
+                        )}
+                        {previous?.review_notes && (
+                            <div className="review-tip">
+                                <p className="review-tip__title">
+                                    Previous request
+                                </p>
+                                <p className="review-tip__body">
+                                    {previous.review_notes}
+                                </p>
+                                <p className="review-tip__note">
+                                    {reviewerName(previous.reviewed_by)}
+                                    {previous.reviewed_at &&
+                                        ` · ${ago(previous.reviewed_at)}`}
+                                </p>
+                            </div>
+                        )}
+                        <div>
+                            <p className="review-tip__title">
+                                Check this version
+                            </p>
+                            <ul className="review-list">
+                                {CHECKS.map((line) => (
+                                    <li key={line}>{line}</li>
+                                ))}
+                            </ul>
+                        </div>
+                    </CustomCard>
+                </div>
             </div>
 
             <div className="review-actions">
@@ -176,12 +204,17 @@ export default async function ReviewDocumentPage({ params }) {
                 </Button>
                 <div className="review-actions__group">
                     <RequestChangesDialog
+                        // A new key when the draft arrives (the AI check finishes while the
+                        // page is open), so the message box picks it up.
+                        key={aiDraft}
                         action={requestDocumentChanges}
                         about={{
                             title: `${clientName} · ${label} / v${version}`,
                         }}
                         fields={{ documentId }}
                         placeholder="e.g. Please upload a sharper colour scan. The passport number is hard to read."
+                        defaultMessage={aiDraft}
+                        aiDraft={Boolean(aiDraft)}
                     />
                     {document.status !== "approved" && (
                         <form action={approveDocument.bind(null, documentId)}>

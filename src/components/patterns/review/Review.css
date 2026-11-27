@@ -398,3 +398,29 @@
         grid-template-columns: minmax(0, 1fr) minmax(0, 18rem);
     }
 }
+
+/* The "AI suggested draft" label above a prefilled change request */
+.review-dialog__ai {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    align-self: flex-start;
+    padding: 2px var(--space-2);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-secondary);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-primary);
+}
+
+.review-dialog__ai svg {
+    width: var(--icon-size-sm);
+    height: var(--icon-size-sm);
+}
+
+/* The right-hand column on the document review page: AI findings above the requirement */
+.review-page__side {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}

@@ -7,6 +7,7 @@
 --   applications    one per client: intake status, progress, when it was saved and submitted
 --   intake_answers  one row per intake step a client has answered
 --   documents       every uploaded document (newest per checklist item is its current state)
+--   document_scans  the AI check of each uploaded document (staff only), and staff's decision on it
 --   memos           conversations between a client and the case team
 --   memo_messages   the messages in each memo
 --   updates         case activity shown in the client's Updates & Memo feed
@@ -148,6 +149,23 @@ create index if not exists documents_client_created
 create table if not exists public.memos (
     id uuid primary key default gen_random_uuid(),
     client_id uuid not null references public.profiles (id) on delete cascade,
+-- The AI check of one uploaded document (lib/document-scan.js), for staff only. Clients never see
+-- it: a finding only reaches the client if staff confirm it and send a change request themselves.
+--   result    { summary, issues: [...], comparison: [...], draftMessage } (see lib/document-scan.js)
+--   decision  null until staff act on the findings: 'confirmed' | 'dismissed'
+create table if not exists public.document_scans (
+    document_id uuid primary key references public.documents (id) on delete cascade,
+    client_id uuid not null references public.profiles (id) on delete cascade,
+    status text not null check (status in ('done', 'failed')),
+    result jsonb not null default '{}'::jsonb,
+    error text,
+    model text not null default '',
+    decision text check (decision in ('confirmed', 'dismissed')),
+    decided_by uuid references public.profiles (id) on delete set null,
+    decided_at timestamptz,
+    created_at timestamptz not null default now()
+);
+
     subject text not null,
     related jsonb not null default '{}'::jsonb, -- { value, label, href } (lib/updates.js)
     client_unread boolean not null default false, -- a staff message the client hasn't opened
@@ -451,6 +469,7 @@ alter table public.documents enable row level security;
 alter table public.memos enable row level security;
 alter table public.memo_messages enable row level security;
 alter table public.updates enable row level security;
+alter table public.document_scans enable row level security;
 
 -- ---- profiles ----
 drop policy if exists "profiles: read own or staff" on public.profiles;
@@ -541,6 +560,15 @@ grant update (status, review_notes, reviewed_by, reviewed_at) on public.document
 -- ---- memos and messages ----
 drop policy if exists "memos: read own or staff" on public.memos;
 create policy "memos: read own or staff" on public.memos
+-- ---- document_scans: staff read; the server writes them with the secret key ----
+drop policy if exists "document_scans: staff read" on public.document_scans;
+create policy "document_scans: staff read" on public.document_scans
+    for select to authenticated
+    using ((select public.is_staff()));
+
+revoke all on public.document_scans from anon, authenticated;
+grant select on public.document_scans to authenticated;
+
     for select to authenticated
     using (client_id = (select auth.uid()) or (select public.is_staff()));
 

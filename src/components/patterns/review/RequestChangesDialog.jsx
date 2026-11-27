@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useId, useRef } from "react";
-import { X } from "lucide-react";
+import { Sparkles, X } from "lucide-react";
 import { FormField } from "@/components/patterns/custom-form/FormField";
 import { FormMessage } from "@/components/patterns/form-message/FormMessage";
 import { Button } from "@/components/ui/Button";
@@ -15,7 +15,8 @@ import "./Review.css";
 // (a server action taking (previous, formData) that redirects back to the queue when done).
 //   about    { title, note }: what the request is attached to, e.g. "Jordan Lee · Personal / Middle name"
 //   fields   hidden form fields sent with the message, e.g. { clientId, stepId, fieldName, label }
-//   trigger  "button" (outline pill, default) | "small" (compact pill beside an answer)
+//   trigger  "button" (outline pill, default) | "primary" (filled pill) | "small" (compact pill beside an answer)
+//   defaultMessage  text to start the message with, e.g. the AI check's draft (aiDraft: true labels it)
 export function RequestChangesDialog({
     action,
     about,
@@ -23,6 +24,8 @@ export function RequestChangesDialog({
     triggerLabel = "Request changes",
     trigger = "button",
     placeholder = "What needs to change, and how can the client fix it?",
+    defaultMessage = "",
+    aiDraft = false,
 }) {
     const dialogRef = useRef(null);
     const id = useId();
@@ -40,7 +43,7 @@ export function RequestChangesDialog({
                 </button>
             ) : (
                 <Button
-                    variant="secondary"
+                    variant={trigger === "primary" ? "primary" : "secondary"}
                     onClick={() => dialogRef.current.showModal()}
                 >
                     {triggerLabel}
@@ -91,12 +94,19 @@ export function RequestChangesDialog({
                             value={value ?? ""}
                         />
                     ))}
+                    {aiDraft && (
+                        <p className="review-dialog__ai">
+                            <Sparkles aria-hidden />
+                            AI suggested draft · edit it before sending
+                        </p>
+                    )}
                     <FormField id={`${id}-message`} label="Message to client *">
                         <Textarea
                             id={`${id}-message`}
                             name="message"
                             rows={4}
                             placeholder={placeholder}
+                            defaultValue={defaultMessage}
                             required
                         />
                     </FormField>

@@ -8,6 +8,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { checklistFor, findChecklistItem } from "@/data/checklist-items";
 import { INTAKE_CATEGORIES } from "@/data/intake-steps";
+import { SCAN_MODEL, ScanError, scanDocument } from "@/lib/document-scan";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 import { firstName } from "@/lib/format";
 import { notifyClient } from "@/lib/notify";
@@ -312,4 +313,73 @@ export async function requestDocumentChanges(_previous, formData) {
             label.toLowerCase(),
         ),
     );
+}
+
+// ---- AI document check ---------------------------------------------------------
+
+// Runs the AI check on one document (lib/document-scan.js) and saves the result, replacing any
+// earlier check and its decision. Returns { ok: true } or { ok: false, message }.
+export async function runDocumentScan(documentId) {
+    try {
+        await requireStaffAction();
+    } catch (error) {
+        return fail(error.message);
+    }
+    const admin = getSupabaseAdminClient();
+    const doc = await loadDocument(admin, documentId);
+    if (!doc) return fail("This document no longer exists.");
+
+    let row;
+    try {
+        const { result, model } = await scanDocument(admin, documentId);
+        row = { status: "done", result, model, error: null };
+    } catch (error) {
+        if (!(error instanceof ScanError)) {
+            console.error("Document scan failed", error);
+        }
+        row = {
+            status: "failed",
+            result: {},
+            model: SCAN_MODEL,
+            error:
+                error instanceof ScanError
+                    ? error.message
+                    : "The AI check couldn't run. Try again.",
+        };
+    }
+    const { error } = await admin.from("document_scans").upsert({
+        document_id: documentId,
+        client_id: doc.client_id,
+        ...row,
+        decision: null,
+        decided_by: null,
+        decided_at: null,
+        created_at: new Date().toISOString(),
+    });
+    if (error) return fail("We couldn't save the AI check. Try again.");
+    revalidatePath(ROUTES.staff.reviewDocument(documentId));
+    return row.status === "done" ? { ok: true } : fail(row.error);
+}
+
+// Staff's call on the AI findings: "confirmed" (it's a real problem) or "dismissed".
+export async function decideDocumentScan(documentId, decision) {
+    let session;
+    try {
+        session = await requireStaffAction();
+    } catch (error) {
+        return fail(error.message);
+    }
+    if (!["confirmed", "dismissed"].includes(decision))
+        return fail("Unknown decision.");
+    const { error } = await getSupabaseAdminClient()
+        .from("document_scans")
+        .update({
+            decision,
+            decided_by: session.user.id,
+            decided_at: new Date().toISOString(),
+        })
+        .eq("document_id", documentId);
+    if (error) return fail("We couldn't save that. Try again.");
+    revalidatePath(ROUTES.staff.reviewDocument(documentId));
+    return { ok: true };
 }

@@ -1,0 +1,132 @@
+/* Block: .ai-findings — the AI check's findings on the staff document review page (AiFindings.jsx) */
+.ai-findings__header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+}
+
+.ai-findings__title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.ai-findings__icon {
+    width: var(--icon-size-sm);
+    height: var(--icon-size-sm);
+    color: var(--color-primary);
+}
+
+.ai-findings__summary,
+.ai-findings__text {
+    font-size: var(--font-size-sm);
+    color: var(--color-foreground);
+}
+
+/* "Checking the document…" while the AI check runs: a soft pulse */
+.ai-findings__running {
+    font-size: var(--font-size-sm);
+    color: var(--color-muted-foreground);
+    animation: ai-findings-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes ai-findings-pulse {
+    50% {
+        opacity: 0.45;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ai-findings__running {
+        animation: none;
+    }
+}
+
+/* Element: one group of findings (an issue, the earlier request, the intake comparison) */
+.ai-findings__section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.ai-findings__heading {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-foreground);
+}
+
+/* Element: where the problem is, e.g. "Page 1 · Expiry date field", tinted by severity */
+.ai-findings__where {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-top: var(--space-1);
+    padding: var(--space-2) var(--space-3);
+    border-left: 3px solid var(--color-lime-border);
+    border-radius: var(--space-2);
+    background-color: var(--color-lime-tint);
+    font-size: var(--font-size-sm);
+    color: var(--color-foreground);
+}
+
+.ai-findings__where span {
+    font-size: var(--font-size-xs);
+    color: var(--color-muted-foreground);
+}
+
+.ai-findings__where--high {
+    border-left-color: var(--color-coral);
+    background-color: var(--color-peach);
+}
+
+/* Element: intake comparison, one row per detail */
+.ai-findings__compare {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.ai-findings__compare-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 var(--space-2);
+    font-size: var(--font-size-sm);
+    color: var(--color-foreground);
+}
+
+.ai-findings__compare-result {
+    color: var(--color-muted-foreground);
+}
+
+.ai-findings__compare-row--mismatch .ai-findings__compare-result {
+    color: var(--color-destructive);
+    font-weight: var(--font-weight-semibold);
+}
+
+.ai-findings__compare-values {
+    flex-basis: 100%;
+    font-size: var(--font-size-xs);
+    color: var(--color-muted-foreground);
+}
+
+.ai-findings__note {
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--space-2);
+    background-color: var(--color-secondary);
+    font-size: var(--font-size-sm);
+    color: var(--color-foreground);
+}
+
+.ai-findings__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+}
+
+.ai-findings__footer {
+    font-size: var(--font-size-xs);
+    color: var(--color-muted-foreground);
+}
