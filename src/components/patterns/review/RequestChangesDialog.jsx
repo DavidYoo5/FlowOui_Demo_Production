@@ -1,0 +1,125 @@
+"use client";
+
+import { useActionState, useId, useRef } from "react";
+import { X } from "lucide-react";
+import { FormField } from "@/components/patterns/custom-form/FormField";
+import { FormMessage } from "@/components/patterns/form-message/FormMessage";
+import { Button } from "@/components/ui/Button";
+import { SubmitButton } from "@/components/ui/SubmitButton";
+import { Textarea } from "@/components/ui/Textarea";
+import "@/components/patterns/memo/MemoDialog.css";
+import "./Review.css";
+
+// "Request changes" for a review (BEM block: .memo-dialog, the same native <dialog> as memos).
+// A button opens it; the staff member writes what to change and it's sent to `action`
+// (a server action taking (previous, formData) that redirects back to the queue when done).
+//   about    { title, note }: what the request is attached to, e.g. "Jordan Lee · Personal / Middle name"
+//   fields   hidden form fields sent with the message, e.g. { clientId, stepId, fieldName, label }
+//   trigger  "button" (outline pill, default) | "small" (compact pill beside an answer)
+export function RequestChangesDialog({
+    action,
+    about,
+    fields,
+    triggerLabel = "Request changes",
+    trigger = "button",
+    placeholder = "What needs to change, and how can the client fix it?",
+}) {
+    const dialogRef = useRef(null);
+    const id = useId();
+    const [result, formAction] = useActionState(action, null);
+
+    return (
+        <>
+            {trigger === "small" ? (
+                <button
+                    type="button"
+                    onClick={() => dialogRef.current.showModal()}
+                    className="review-feedback"
+                >
+                    {triggerLabel}
+                </button>
+            ) : (
+                <Button
+                    variant="secondary"
+                    onClick={() => dialogRef.current.showModal()}
+                >
+                    {triggerLabel}
+                </Button>
+            )}
+            <dialog
+                ref={dialogRef}
+                aria-labelledby={`${id}-title`}
+                className="memo-dialog"
+            >
+                <form action={formAction} className="memo-dialog__form">
+                    <div className="memo-dialog__header">
+                        <div>
+                            <h2
+                                id={`${id}-title`}
+                                className="memo-dialog__title"
+                            >
+                                Request changes
+                            </h2>
+                            <p className="review-dialog__intro">
+                                Tell the client what needs to change and how to
+                                fix it.
+                            </p>
+                        </div>
+                        <button
+                            type="button"
+                            onClick={() => dialogRef.current.close()}
+                            aria-label="Close"
+                            className="memo-dialog__close"
+                        >
+                            <X aria-hidden />
+                        </button>
+                    </div>
+
+                    <div className="memo-dialog__quote">
+                        <p className="review-dialog__about">{about.title}</p>
+                        <p className="memo-dialog__quote-meta">
+                            {about.note ??
+                                "Feedback stays attached to this specific item."}
+                        </p>
+                    </div>
+
+                    {Object.entries(fields).map(([name, value]) => (
+                        <input
+                            key={name}
+                            type="hidden"
+                            name={name}
+                            value={value ?? ""}
+                        />
+                    ))}
+                    <FormField id={`${id}-message`} label="Message to client *">
+                        <Textarea
+                            id={`${id}-message`}
+                            name="message"
+                            rows={4}
+                            placeholder={placeholder}
+                            required
+                        />
+                    </FormField>
+                    <FormMessage variant="error">
+                        {result && !result.ok && result.message}
+                    </FormMessage>
+                    <p className="review-dialog__note">
+                        The client will see this request in Updates &amp; Memo
+                        and beside the affected item.
+                    </p>
+                    <div className="memo-dialog__actions">
+                        <Button
+                            variant="secondary"
+                            onClick={() => dialogRef.current.close()}
+                        >
+                            Cancel
+                        </Button>
+                        <SubmitButton pendingLabel="Sending…">
+                            Send request to client
+                        </SubmitButton>
+                    </div>
+                </form>
+            </dialog>
+        </>
+    );
+}

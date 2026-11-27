@@ -1,0 +1,9 @@
+# Keep LF line endings in the repo and on checkout (what Prettier writes), on every OS.
+* text=auto eol=lf
+
+# Binary files: never touch them.
+*.ttf binary
+*.png binary
+*.webp binary
+*.jpg binary
+*.pdf binary

@@ -1,0 +1,5 @@
+/* Block: .label — field label, 16px navy */
+.label {
+    font-size: var(--font-size-base);
+    color: var(--color-foreground);
+}

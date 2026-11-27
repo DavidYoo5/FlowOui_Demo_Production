@@ -1,0 +1,19 @@
+/* Block: .form — fields stacked with 24px gaps (CustomForm.jsx) */
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+}
+
+/* Block: .form-field — label, control, error (FormField.jsx) */
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.form-field__error {
+    padding: 0 var(--space-4);
+    font-size: var(--font-size-xs);
+    color: var(--color-destructive);
+}

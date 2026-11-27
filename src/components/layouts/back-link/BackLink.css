@@ -1,0 +1,19 @@
+/* Block: .back-link — small blue link with a left chevron */
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    align-self: flex-start;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-primary);
+}
+
+.back-link:hover {
+    text-decoration: underline;
+}
+
+.back-link__icon {
+    width: var(--icon-size-sm);
+    height: var(--icon-size-sm);
+}

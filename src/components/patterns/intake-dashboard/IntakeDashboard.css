@@ -1,0 +1,115 @@
+/* Block: .intake-dashboard — header, hero + progress, section list */
+.intake-dashboard {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+}
+
+/* Mixed onto .page-header: the column gap already spaces it */
+.intake-dashboard__header {
+    margin-bottom: 0;
+}
+
+.intake-dashboard__top {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+}
+
+/* Element: gradient hero card with the next action */
+.intake-dashboard__hero {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-4);
+    min-height: 300px;
+    padding: 1.75rem;
+    border-radius: var(--radius-card);
+    background-image: linear-gradient(
+        to right,
+        var(--color-navy) 0%,
+        var(--color-ocean) 65%,
+        var(--color-azure) 100%
+    );
+    color: var(--color-primary-foreground);
+}
+
+.intake-dashboard__hero-eyebrow {
+    font-size: var(--font-size-xs);
+    text-transform: uppercase;
+}
+
+.intake-dashboard__hero-title {
+    margin-top: var(--space-2);
+    font-size: var(--font-size-3xl);
+    line-height: 2.5rem;
+    font-weight: var(--font-weight-bold);
+}
+
+.intake-dashboard__hero-body {
+    max-width: 36rem;
+    font-size: var(--font-size-base);
+}
+
+/* Mixed onto .button: pinned to the bottom of the hero */
+.intake-dashboard__hero-button {
+    margin-top: auto;
+}
+
+.intake-dashboard__hero-icon {
+    width: var(--icon-size-sm);
+    height: var(--icon-size-sm);
+}
+
+/* ---- Progress card ---- */
+
+.intake-dashboard__progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: var(--font-size-base);
+    color: var(--color-muted-foreground);
+}
+
+.intake-dashboard__saved {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-muted-foreground);
+}
+
+.intake-dashboard__divider {
+    border-color: var(--color-border);
+}
+
+.intake-dashboard__note {
+    font-size: var(--font-size-base);
+    color: var(--color-muted-foreground);
+}
+
+/* ---- Sections card ---- */
+
+.intake-dashboard__sections-hint {
+    margin-top: calc(var(--space-2) * -1);
+    font-size: var(--font-size-sm);
+    color: var(--color-muted-foreground);
+}
+
+.intake-dashboard__sections {
+    display: grid;
+    grid-template-columns: 1fr;
+    column-gap: var(--space-6);
+}
+
+@media (min-width: 768px) {
+    /* Two columns filled top to bottom: 1–4 left, 5–8 right */
+    .intake-dashboard__sections {
+        grid-auto-flow: column;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: repeat(4, auto);
+    }
+}
+
+@media (min-width: 1024px) {
+    .intake-dashboard__top {
+        grid-template-columns: 3fr 2fr;
+    }
+}

@@ -1,0 +1,88 @@
+/* Block: .progress-card — icon tile, status badge, title, summary */
+.progress-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding: 1.25rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background-color: var(--color-card);
+    color: var(--color-foreground);
+    box-shadow: var(--shadow-card);
+}
+
+.progress-card--link {
+    transition: border-color var(--transition-fast);
+}
+
+.progress-card--link:hover {
+    border-color: var(--color-primary);
+}
+
+.progress-card__header {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+}
+
+/* Element: coloured square behind the icon */
+.progress-card__tile {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 5px;
+}
+
+.progress-card__tile svg {
+    width: var(--space-6);
+    height: var(--space-6);
+}
+
+.progress-card__tile--lime {
+    background-color: var(--color-lime-pale);
+}
+
+.progress-card__tile--sky {
+    background-color: var(--color-sky-soft);
+}
+
+.progress-card__heading {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+/* Element: status pill */
+.progress-card__badge {
+    padding: 0 0.625rem;
+    border: 1px solid;
+    border-radius: var(--radius-pill);
+    font-size: 10px;
+    line-height: 1.25rem;
+}
+
+.progress-card__badge--not_started {
+    border-color: var(--color-track);
+}
+
+.progress-card__badge--in_progress {
+    border-color: var(--color-sky-soft);
+}
+
+.progress-card__badge--complete {
+    border-color: var(--color-lime-border);
+}
+
+.progress-card__title {
+    font-size: var(--font-size-xl);
+    line-height: 1.75rem;
+    font-weight: var(--font-weight-semibold);
+}
+
+.progress-card__summary {
+    font-size: var(--font-size-sm);
+    color: var(--color-muted-foreground);
+}

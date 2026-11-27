@@ -1,0 +1,32 @@
+/* Block: .data-status — loading line or error banner above client pages */
+.data-status {
+    margin-bottom: var(--space-6);
+    font-size: var(--font-size-sm);
+}
+
+.data-status--loading {
+    color: var(--color-muted-foreground);
+}
+
+.data-status--error {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-4) 1.25rem;
+    border: 1px solid var(--color-coral);
+    border-radius: var(--radius-card);
+    background-color: color-mix(in srgb, var(--color-coral) 10%, transparent);
+    color: var(--color-foreground);
+}
+
+.data-status__icon {
+    flex-shrink: 0;
+    width: var(--icon-size);
+    height: var(--icon-size);
+    color: var(--color-destructive);
+}
+
+.data-status__message {
+    flex: 1;
+}

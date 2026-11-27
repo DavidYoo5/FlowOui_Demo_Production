@@ -1,0 +1,86 @@
+/* Block: .button — pill shape, 48px tall, width grows with the text */
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    height: var(--control-height);
+    padding: 0 var(--space-6);
+    border: 1px solid transparent;
+    border-radius: var(--radius-pill);
+    font-size: var(--font-size-sm);
+    line-height: 1.25rem;
+    font-weight: var(--font-weight-semibold);
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+        background-color var(--transition-fast),
+        border-color var(--transition-fast),
+        color var(--transition-fast);
+}
+
+.button:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+}
+
+.button:disabled,
+.button[aria-disabled="true"] {
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+/* Modifier: primary (blue) */
+.button--primary {
+    background-color: var(--color-primary);
+    color: var(--color-primary-foreground);
+}
+
+.button--primary:hover {
+    background-color: color-mix(in srgb, var(--color-primary) 90%, transparent);
+}
+
+/* Modifier: secondary (light with border) */
+.button--secondary {
+    border-color: var(--color-secondary-border);
+    background-color: var(--color-secondary);
+    color: var(--color-secondary-foreground);
+}
+
+.button--secondary:hover {
+    background-color: color-mix(
+        in srgb,
+        var(--color-secondary) 70%,
+        transparent
+    );
+}
+
+/* Modifier: small, 32px tall, for actions inside a table row or list */
+.button--sm {
+    height: var(--control-height-sm);
+    padding: 0 var(--space-4);
+    font-size: var(--font-size-xs);
+    line-height: 1rem;
+}
+
+.button--sm svg {
+    width: var(--font-size-sm);
+    height: var(--font-size-sm);
+}
+
+/* Modifier: extra side padding */
+.button--wide {
+    padding: 0 var(--space-10);
+}
+
+/* Modifier: fills its container */
+.button--full-width {
+    width: 100%;
+}
+
+/* Icons inside a button (e.g. <MailPlus aria-hidden />) */
+.button svg {
+    flex-shrink: 0;
+    width: var(--icon-size-sm);
+    height: var(--icon-size-sm);
+}

@@ -1,0 +1,40 @@
+/* Block: .text-link — blue semibold link or link-looking button (TextLink.jsx) */
+.text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-primary);
+    cursor: pointer;
+}
+
+.text-link:hover {
+    text-decoration: underline;
+}
+
+.text-link:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+    border-radius: var(--space-1);
+}
+
+.text-link:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.text-link svg {
+    flex-shrink: 0;
+    width: var(--icon-size-sm);
+    height: var(--icon-size-sm);
+}
+
+/* Modifier: 14px, for links on their own (auth pages, card headers) */
+.text-link--sm {
+    font-size: var(--font-size-sm);
+}
+
+/* Modifier: red, for destructive actions (Revoke) */
+.text-link--danger {
+    color: var(--color-destructive);
+}

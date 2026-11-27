@@ -1,0 +1,258 @@
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { PageHeader } from "@/components/layouts/page-header/PageHeader";
+import { CustomTable } from "@/components/patterns/data-table/CustomTable";
+import { FilterBar } from "@/components/patterns/filter-bar/FilterBar";
+import { ASSIGNED_OPTIONS } from "@/components/patterns/filter-bar/filter-options";
+import { StatusPill } from "@/components/ui/StatusPill";
+import { TextLink } from "@/components/ui/TextLink";
+import { ago } from "@/lib/format";
+import { ROUTES } from "@/lib/routes";
+import { requireRole } from "@/lib/session";
+import {
+    QUEUE_STATUS,
+    filterReviewItems,
+    listReviewItems,
+    listStaff,
+} from "@/lib/review-queue";
+import { cn } from "@/lib/utils";
+import "@/components/patterns/review/Review.css";
+
+const SORT_OPTIONS = [
+    { value: "oldest", label: "Oldest first" },
+    { value: "newest", label: "Most recent first" },
+];
+
+export const metadata = { title: "Review queue · FlowOui Staff" };
+
+// What the queue says after a review (?notice=… from app/staff/review/actions.js).
+const NOTICES = {
+    "intake-changes": (name, item) => ({
+        title: `Changes requested from ${name}`,
+        body: `Next action: ${name}. The request is attached to ${item} in the intake and appears in Updates & Memo.`,
+    }),
+    "intake-complete": (name) => ({
+        title: `${name}'s intake review is complete`,
+        body: "Intake information has been checked. Consultant review and application decisions remain separate.",
+    }),
+    "doc-approved": (name, item) => ({
+        title: `${name}'s ${item} has been approved`,
+        body: "The document is approved. Other submissions remain in your review queue.",
+    }),
+    "doc-changes": (name, item) => ({
+        title: `Changes requested from ${name}`,
+        body: `Next action: ${name}. The feedback stays with the ${item} requirement and is visible in Updates & Memo.`,
+    }),
+};
+
+const pick = (value, allowed, fallback) =>
+    allowed.includes(value) ? value : fallback;
+
+// Staff review queue: everything clients sent that needs checking (intakes, document uploads),
+// one row per item. Filters live in the URL: ?tab=pending|reviewed &type=all|intake|documents
+// &assigned=everyone|me|unassigned &sort=oldest|newest &q=search
+export default async function ReviewQueuePage({ searchParams }) {
+    const params = await searchParams;
+    const tab = pick(params.tab, ["pending", "reviewed"], "pending");
+    const type = pick(params.type, ["all", "intake", "documents"], "all");
+    const assigned = pick(
+        params.assigned,
+        ["everyone", "me", "unassigned"],
+        "everyone",
+    );
+    const sort = pick(
+        params.sort,
+        ["oldest", "newest"],
+        tab === "reviewed" ? "newest" : "oldest",
+    );
+    const q = typeof params.q === "string" ? params.q : "";
+
+    const { supabase, user } = await requireRole("staff");
+    const staff = await listStaff(supabase);
+    const rows = await listReviewItems(supabase, staff);
+    const filters = { type, assigned, sort, search: q, me: user.id };
+    const shown = filterReviewItems(rows, { ...filters, tab });
+    const pendingCount = filterReviewItems(rows, {
+        ...filters,
+        type: "all",
+        tab: "pending",
+    }).length;
+
+    const notice = NOTICES[params.notice]?.(
+        String(params.name ?? "the client"),
+        String(params.item ?? "the item"),
+    );
+
+    // This page's URL with some filters changed.
+    const hrefWith = (changes) => {
+        const next = new URLSearchParams();
+        const all = { tab, type, assigned, sort, q, ...changes };
+        for (const [key, value] of Object.entries(all))
+            if (value) next.set(key, value);
+        return `${ROUTES.staff.review}?${next}`;
+    };
+
+    const reviewed = tab === "reviewed";
+    const columns = [
+        { key: "client", header: "Client / application", width: "18%" },
+        { key: "submission", header: "Submission", width: "24%" },
+        { key: "when", header: reviewed ? "Reviewed" : "Received" },
+        { key: "assigned", header: "Assigned to" },
+        { key: "status", header: "Status", width: "16%" },
+        { key: "action", header: "Action", width: "17%" },
+    ];
+    const tableRows = shown.map((row) => {
+        const status = QUEUE_STATUS[row.status];
+        return {
+            id: row.id,
+            client: (
+                <span className="review-cell">
+                    <span className="review-cell__title">
+                        {row.client.full_name || row.client.email}
+                    </span>
+                    <span className="review-cell__meta">
+                        {row.client.application_ref}
+                    </span>
+                </span>
+            ),
+            submission: (
+                <span className="review-cell">
+                    <span className="review-cell__title">{row.title}</span>
+                    <span className="review-cell__meta">{row.subtitle}</span>
+                </span>
+            ),
+            when: reviewed
+                ? row.reviewedAt
+                    ? ago(row.reviewedAt)
+                    : "—"
+                : ago(row.receivedAt),
+            assigned: row.assignedTo === user.id ? "You" : row.assignedName,
+            status: <StatusPill tone={status.tone}>{status.label}</StatusPill>,
+            action: (
+                <TextLink href={row.href}>
+                    {row.action}
+                    <ArrowUpRight aria-hidden />
+                </TextLink>
+            ),
+        };
+    });
+
+    return (
+        <>
+            <PageHeader
+                title="Review queue"
+                subtitle={
+                    reviewed
+                        ? "Review outcomes and feedback already sent to clients."
+                        : "Review intake answers and documents submitted by your clients."
+                }
+            />
+            <div className="review-queue">
+                {notice && (
+                    <div role="status" className="review-notice">
+                        <p className="review-notice__title">{notice.title}</p>
+                        <p className="review-notice__body">{notice.body}</p>
+                    </div>
+                )}
+
+                <FilterBar
+                    action={ROUTES.staff.review}
+                    // Keep the chosen tabs when a filter changes.
+                    hidden={{ tab, type }}
+                    search={{
+                        value: q,
+                        label: "Search client name or application number",
+                        placeholder: "Search client name or application ID",
+                    }}
+                    filters={[
+                        {
+                            name: "assigned",
+                            label: "Assigned to",
+                            value: assigned,
+                            options: ASSIGNED_OPTIONS,
+                        },
+                        {
+                            name: "sort",
+                            label: "Sort",
+                            value: sort,
+                            options: SORT_OPTIONS,
+                        },
+                    ]}
+                />
+
+                <div className="review-queue__tabs">
+                    <nav aria-label="Review status" className="review-tabs">
+                        {[
+                            ["pending", `Pending review (${pendingCount})`],
+                            ["reviewed", "Reviewed"],
+                        ].map(([id, label]) => (
+                            <Link
+                                key={id}
+                                href={hrefWith({ tab: id, sort: "" })}
+                                aria-current={tab === id ? "page" : undefined}
+                                className={cn(
+                                    "review-tabs__tab",
+                                    tab === id && "review-tabs__tab--active",
+                                )}
+                            >
+                                {label}
+                            </Link>
+                        ))}
+                    </nav>
+                    <nav aria-label="Submission type" className="review-tabs">
+                        {[
+                            ["all", "All types"],
+                            ["intake", "Intake"],
+                            ["documents", "Documents"],
+                        ].map(([id, label]) => (
+                            <Link
+                                key={id}
+                                href={hrefWith({ type: id })}
+                                aria-current={type === id ? "page" : undefined}
+                                className={cn(
+                                    "review-tabs__tab",
+                                    type === id && "review-tabs__tab--active",
+                                )}
+                            >
+                                {label}
+                            </Link>
+                        ))}
+                    </nav>
+                </div>
+
+                <div className="review-queue__table">
+                    <CustomTable
+                        columns={columns}
+                        rows={tableRows}
+                        emptyMessage={
+                            reviewed
+                                ? "Nothing reviewed yet."
+                                : q || assigned !== "everyone" || type !== "all"
+                                  ? "Nothing matches these filters."
+                                  : "You're all caught up: nothing is waiting for review."
+                        }
+                    />
+                    <p className="review-queue__count">
+                        {shown.length}{" "}
+                        {reviewed
+                            ? `reviewed ${shown.length === 1 ? "item" : "items"}`
+                            : `${shown.length === 1 ? "submission" : "submissions"} · One row per submitted item`}
+                    </p>
+                </div>
+
+                <div className="review-queue__next">
+                    <h2 className="review-queue__next-title">
+                        {reviewed
+                            ? "Review history"
+                            : "Next action: Your review"}
+                    </h2>
+                    <p className="review-queue__next-body">
+                        {reviewed
+                            ? "Requested changes wait for a client response. A replacement document or updated intake returns to the pending queue."
+                            : "Completed reviews leave this list. Client requests stay attached to the relevant answer or document."}
+                    </p>
+                </div>
+            </div>
+        </>
+    );
+}

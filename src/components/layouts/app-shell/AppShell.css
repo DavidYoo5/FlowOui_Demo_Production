@@ -1,0 +1,27 @@
+/* Block: .app-shell — sidebar + main column, centred, max 1440px */
+.app-shell {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--space-8);
+    width: 100%;
+    max-width: var(--page-max-width);
+    margin: 0 auto;
+    padding: var(--space-4);
+    background-color: var(--color-background);
+}
+
+/* Element: page content */
+.app-shell__main {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+}
+
+@media (min-width: 1024px) {
+    .app-shell {
+        flex-direction: row;
+        padding: var(--space-8);
+    }
+}

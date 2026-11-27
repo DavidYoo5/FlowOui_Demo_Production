@@ -1,0 +1,75 @@
+/* Block: .profile-form — the My Profile page's stacked cards (ProfileForm.jsx) */
+.profile-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+/* Mixed onto .form: a little less space than a full-page form */
+.profile-form__form {
+    gap: var(--space-4);
+}
+
+/* Fields in two columns from 768px */
+.profile-form__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4) var(--space-6);
+}
+
+.profile-form__hint {
+    padding: 0 var(--space-4);
+    font-size: var(--font-size-xs);
+    color: var(--color-muted-foreground);
+}
+
+.profile-form__actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+@media (min-width: 768px) {
+    .profile-form__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Element: picture + hint + buttons (Profile picture card) */
+.profile-form__picture {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-6);
+}
+
+.profile-form__picture-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.profile-form__picture-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+}
+
+/* Modifier: hint with no indent (next to the picture) */
+.profile-form__hint--flush {
+    padding: 0;
+}
+
+/* Element: checkbox + label + hint (Email notifications) */
+.profile-form__toggle {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    cursor: pointer;
+}
+
+.profile-form__toggle-label {
+    display: block;
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-foreground);
+}

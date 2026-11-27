@@ -1,0 +1,40 @@
+/* Block: .filter-button — toggle pill, grey outline when off */
+.filter-button {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    height: var(--control-height);
+    padding: 0 1.25rem;
+    border: 1px solid var(--color-filter);
+    border-radius: var(--radius-pill);
+    color: var(--color-filter);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    white-space: nowrap;
+    transition:
+        background-color var(--transition-fast),
+        color var(--transition-fast);
+}
+
+.filter-button:hover {
+    background-color: var(--color-secondary);
+}
+
+.filter-button:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+}
+
+/* Modifier: selected — thicker primary outline. Padding drops 1px to keep the same size. */
+.filter-button--active,
+.filter-button--active:hover {
+    padding: 0 calc(1.25rem - 1px);
+    border: 2px solid var(--color-primary);
+    background-color: transparent;
+    color: var(--color-primary);
+}
+
+.filter-button__check {
+    width: 0.875rem;
+    height: 0.875rem;
+}

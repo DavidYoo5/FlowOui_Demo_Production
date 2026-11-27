@@ -1,0 +1,47 @@
+/* Block: .status-pill — small rounded status label, coloured by tone (StatusPill.jsx) */
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: var(--space-1) var(--space-4);
+    border-radius: var(--radius-pill);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+    white-space: nowrap;
+}
+
+/* Required document, not started */
+.status-pill--neutral {
+    background-color: var(--color-sky-soft);
+    color: var(--color-navy);
+}
+
+/* Submitted / in review / pending: waiting on the other side */
+.status-pill--info {
+    background-color: var(--color-sky-tint);
+    color: var(--color-primary);
+}
+
+/* Needs changes */
+.status-pill--warning {
+    background-color: var(--color-peach);
+    color: var(--color-foreground);
+}
+
+/* Completed / accepted */
+.status-pill--success {
+    background-color: var(--color-lime);
+    color: var(--color-navy);
+}
+
+/* Revoked, not signed in yet */
+.status-pill--muted {
+    background-color: var(--color-track);
+    color: var(--color-muted-foreground);
+}
+
+/* Waiting for someone to act (review queue's "Awaiting review"): outlined, no fill */
+.status-pill--outline {
+    border: 1px solid var(--color-primary);
+    background-color: transparent;
+    color: var(--color-foreground);
+}

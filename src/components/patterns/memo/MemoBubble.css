@@ -1,0 +1,113 @@
+/* Block: .memo-bubble — avatar beside a blue speech bubble */
+.memo-bubble {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-1);
+}
+
+/* Modifier: your own message, avatar on the right */
+.memo-bubble--right {
+    flex-direction: row-reverse;
+}
+
+.memo-bubble__author {
+    display: flex;
+    flex-shrink: 0;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-1);
+    margin-top: 19px;
+}
+
+.memo-bubble--compact .memo-bubble__author {
+    margin-top: 0;
+}
+
+.memo-bubble__avatar {
+    width: 66px;
+    height: 66px;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-peach);
+    object-fit: cover;
+}
+
+.memo-bubble--compact .memo-bubble__avatar {
+    width: var(--space-12);
+    height: var(--space-12);
+}
+
+.memo-bubble__avatar--initials {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-lime);
+    color: var(--color-navy);
+    font-weight: var(--font-weight-semibold);
+}
+
+.memo-bubble__caption {
+    font-size: var(--font-size-xs);
+    color: var(--color-muted-foreground);
+}
+
+/* Element: bubble column; padding leaves room for the tail */
+.memo-bubble__body {
+    position: relative;
+    min-width: 0;
+    padding-left: 21px;
+}
+
+.memo-bubble--right .memo-bubble__body {
+    padding-right: 21px;
+    padding-left: 0;
+}
+
+.memo-bubble__tail {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 44.5px;
+    height: 40.5px;
+}
+
+.memo-bubble--right .memo-bubble__tail {
+    right: 0;
+    left: auto;
+    transform: scaleX(-1);
+}
+
+.memo-bubble__text {
+    position: relative;
+    display: block;
+    padding: 1.25rem var(--space-8) 1.25rem var(--space-6);
+    border-radius: 32px;
+    background-color: var(--color-memo);
+    color: #ffffff;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-medium);
+}
+
+.memo-bubble--compact .memo-bubble__text {
+    padding: var(--space-3) 1.75rem var(--space-3) 1.25rem;
+    border-radius: 28px;
+    font-size: 15px;
+}
+
+.memo-bubble__link-label {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+/* Modifier: written by the app itself (welcome memo, automatic updates): a robot on navy */
+.memo-bubble__avatar--robot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-navy);
+    color: var(--color-lime);
+}
+
+.memo-bubble__avatar--robot svg {
+    width: 50%;
+    height: 50%;
+}

@@ -1,0 +1,400 @@
+/* Staff review queue and review pages (app/staff/review/**).
+   Blocks: .review-queue, .review-notice, .review-tabs, .review-cell,
+   .review-page, .review-sections, .review-answers, .review-feedback, .review-tip, .review-list,
+   .review-actions, .review-preview, .review-dialog, .review-crumb */
+
+/* ---- Queue ---------------------------------------------------------------- */
+
+/* Block: .review-queue — the queue page body */
+.review-queue {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+}
+
+.review-queue__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+}
+
+.review-queue__table {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.review-queue__count {
+    padding: 0 var(--space-6);
+    font-size: var(--font-size-sm);
+    color: var(--color-muted-foreground);
+}
+
+.review-queue__next {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.review-queue__next-title {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-foreground);
+}
+
+.review-queue__next-body {
+    font-size: var(--font-size-sm);
+    color: var(--color-muted-foreground);
+}
+
+/* Block: .review-notice — what just happened, at the top of the queue */
+.review-notice {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding: 1.25rem var(--space-4);
+    border-radius: var(--radius-card);
+    background-color: var(--color-secondary);
+}
+
+.review-notice__title {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-foreground);
+}
+
+.review-notice__body {
+    font-size: var(--font-size-sm);
+    color: var(--color-muted-foreground);
+}
+
+/* Block: .review-tabs — pill tabs (Pending / Reviewed, All types / Intake / Documents) */
+.review-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+.review-tabs__tab {
+    padding: 0.625rem var(--space-10);
+    border-radius: var(--radius-card);
+    font-size: var(--font-size-sm);
+    color: var(--color-muted-foreground);
+}
+
+.review-tabs__tab:hover {
+    color: var(--color-foreground);
+}
+
+.review-tabs__tab:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+}
+
+.review-tabs__tab--active,
+.review-tabs__tab--active:hover {
+    background-color: var(--color-secondary);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-primary);
+}
+
+/* Block: .review-cell — title over a muted line in a table cell */
+.review-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.review-cell__title {
+    font-weight: var(--font-weight-semibold);
+}
+
+.review-cell__meta {
+    color: var(--color-muted-foreground);
+}
+
+/* ---- Review pages ---------------------------------------------------------- */
+
+/* Block: .review-crumb — "Review queue" link in the breadcrumb */
+.review-crumb {
+    color: var(--color-primary);
+}
+
+.review-crumb:hover {
+    text-decoration: underline;
+}
+
+/* Block: .review-page — three columns from 1024px: sections, answers, guidance */
+.review-page {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+    align-items: start;
+}
+
+.review-page__muted {
+    font-size: var(--font-size-sm);
+    color: var(--color-muted-foreground);
+}
+
+/* Mixed onto .form-message: the "this intake isn't waiting for review" line */
+.review-page__state {
+    margin-bottom: var(--space-4);
+}
+
+/* Block: .review-sections — the eight intake sections, current one underlined */
+.review-sections {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.review-sections__link {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    width: fit-content;
+    padding: var(--space-2) var(--space-4);
+    border-bottom: 2px solid transparent;
+    color: var(--color-foreground);
+}
+
+.review-sections__link:hover {
+    color: var(--color-primary);
+}
+
+.review-sections__link--active {
+    border-bottom-color: var(--color-primary);
+    font-weight: var(--font-weight-semibold);
+}
+
+.review-sections__flag {
+    padding: 0 var(--space-2);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-peach);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-regular);
+}
+
+.review-sections__check {
+    width: var(--icon-size-sm);
+    height: var(--icon-size-sm);
+    color: var(--color-primary);
+}
+
+/* Block: .review-answers — a section's answers, with feedback */
+.review-answers {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+}
+
+.review-answers__step {
+    display: flex;
+    flex-direction: column;
+}
+
+.review-answers__step-title {
+    padding-bottom: var(--space-2);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-primary);
+}
+
+.review-answers__row {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-1);
+    padding: var(--space-3) var(--space-2);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.review-answers__label {
+    font-size: var(--font-size-sm);
+    color: var(--color-muted-foreground);
+}
+
+.review-answers__value {
+    font-size: var(--font-size-base);
+    color: var(--color-foreground);
+    overflow-wrap: anywhere;
+}
+
+.review-answers__value--empty {
+    color: var(--color-muted-foreground);
+}
+
+.review-answers__entry {
+    margin-top: var(--space-2);
+    padding-left: var(--space-3);
+    border-left: 2px solid var(--color-border);
+}
+
+.review-answers__entry-label {
+    padding-top: var(--space-2);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-muted-foreground);
+}
+
+.review-answers__step-feedback {
+    padding-top: var(--space-3);
+}
+
+/* Element: a request already sent about an answer */
+.review-answers__request {
+    width: 100%;
+    margin-top: var(--space-1);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-card);
+    background-color: var(--color-peach);
+    font-size: var(--font-size-sm);
+}
+
+.review-answers__request--resolved {
+    background-color: var(--color-mist);
+    color: var(--color-muted-foreground);
+}
+
+.review-answers__request-meta {
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-semibold);
+}
+
+/* Block: .review-feedback — small "Add feedback" pill beside an answer */
+.review-feedback {
+    margin-top: var(--space-1);
+    padding: var(--space-2) 1.25rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-card);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-primary);
+    cursor: pointer;
+}
+
+.review-feedback:hover {
+    background-color: var(--color-secondary);
+}
+
+.review-feedback:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+}
+
+/* Block: .review-tip — tinted box in the guidance column */
+.review-tip {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+    padding: var(--space-4);
+    border-radius: var(--radius-card);
+    background-color: var(--color-secondary);
+}
+
+.review-tip__title {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-foreground);
+}
+
+.review-tip__body {
+    font-size: var(--font-size-sm);
+    color: var(--color-foreground);
+}
+
+.review-tip__note {
+    font-size: var(--font-size-sm);
+    color: var(--color-muted-foreground);
+}
+
+/* Block: .review-list — short bullet list */
+.review-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding-left: 1.25rem;
+    list-style: disc;
+    font-size: var(--font-size-sm);
+    color: var(--color-muted-foreground);
+}
+
+/* Block: .review-actions — Back to queue on the left, decisions on the right */
+.review-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    margin-top: var(--space-6);
+}
+
+.review-actions__group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+}
+
+/* Block: .review-preview — the uploaded PDF */
+.review-preview {
+    width: 100%;
+    height: 28rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background-color: var(--color-mist);
+}
+
+.review-preview--missing {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: auto;
+    min-height: 10rem;
+    padding: var(--space-6);
+    text-align: center;
+    font-size: var(--font-size-sm);
+    color: var(--color-muted-foreground);
+}
+
+/* Block: .review-dialog — extras inside the Request changes dialog (.memo-dialog) */
+.review-dialog__intro {
+    margin-top: var(--space-1);
+    font-size: var(--font-size-sm);
+    color: var(--color-muted-foreground);
+}
+
+.review-dialog__about {
+    font-weight: var(--font-weight-semibold);
+}
+
+.review-dialog__note {
+    font-size: var(--font-size-sm);
+    color: var(--color-muted-foreground);
+}
+
+@media (min-width: 1024px) {
+    .review-page {
+        grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) minmax(0, 18rem);
+    }
+
+    /* Two previews side by side, guidance on the right */
+    .review-page:has(.review-page__preview + .review-page__preview) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 18rem);
+    }
+
+    /* Element: the guidance column stays in view while scrolling a long section */
+    .review-page__guide {
+        position: sticky;
+        top: var(--space-8);
+    }
+
+    /* Modifier: one preview (first upload) + guidance */
+    .review-page--wide {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 18rem);
+    }
+}

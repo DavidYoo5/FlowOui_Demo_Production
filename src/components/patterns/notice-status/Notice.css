@@ -1,0 +1,36 @@
+/* Block: .notice — tinted notification row */
+.notice {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    padding: 0.625rem var(--space-6);
+    border-radius: 1rem;
+    font-size: 15px;
+    color: var(--color-foreground);
+}
+
+.notice--info {
+    background-color: var(--color-sky-tint);
+}
+
+.notice--success {
+    background-color: var(--color-lime-tint);
+}
+
+.notice__header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-4);
+}
+
+.notice__title {
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: -0.02em;
+}
+
+.notice__time {
+    flex-shrink: 0;
+    font-size: var(--font-size-xs);
+    opacity: 0.5;
+}

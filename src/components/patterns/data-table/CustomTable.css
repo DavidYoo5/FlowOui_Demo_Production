@@ -1,0 +1,49 @@
+/* Block: .table — rounded, bordered wrapper that scrolls sideways when narrow */
+.table {
+    overflow-x: auto;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+}
+
+.table__grid {
+    width: 100%;
+    min-width: 640px;
+    table-layout: fixed;
+    border-collapse: collapse;
+    text-align: center;
+    font-size: var(--font-size-sm);
+    color: var(--color-foreground);
+}
+
+.table__head {
+    background-color: var(--color-secondary);
+}
+
+.table__head-row {
+    height: 52px;
+}
+
+.table__header {
+    padding: 0 var(--space-4);
+    font-weight: var(--font-weight-medium);
+}
+
+.table__row {
+    height: 5rem;
+    border-top: 1px solid var(--color-border);
+    background-color: var(--color-card);
+}
+
+/* Modifier: blue tint, e.g. a document waiting on the client */
+.table__row--highlight {
+    background-color: var(--color-sky-soft);
+}
+
+.table__cell {
+    /* Rows are at least 80px; the vertical padding only shows when a cell has more in it. */
+    padding: var(--space-3) var(--space-4);
+}
+
+.table__cell--empty {
+    color: var(--color-muted-foreground);
+}

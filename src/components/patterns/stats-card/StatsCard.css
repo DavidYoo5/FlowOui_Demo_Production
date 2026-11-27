@@ -1,0 +1,52 @@
+/* Block: .stats-card — single metric tile: icon + title, big blue number, short description */
+.stats-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-6);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background-color: var(--color-card);
+    color: var(--color-foreground);
+}
+
+.stats-card__header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+/* Small pale-lime square, like the icons beside the Overview panel titles */
+.stats-card__icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    padding: 6px;
+    border-radius: var(--space-2);
+    background-color: var(--color-lime);
+    color: var(--color-foreground);
+}
+
+.stats-card__icon svg {
+    width: var(--icon-size);
+    height: var(--icon-size);
+}
+
+/* Same size as card titles (.card__title) */
+.stats-card__label {
+    font-size: var(--font-size-xl);
+    line-height: 1.75rem;
+    font-weight: var(--font-weight-semibold);
+}
+
+/* Same size as page titles (.page-title) */
+.stats-card__value {
+    font-size: var(--font-size-3xl);
+    line-height: 2.5rem;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-primary);
+}
+
+.stats-card__hint {
+    font-size: var(--font-size-sm);
+    color: var(--color-muted-foreground);
+}

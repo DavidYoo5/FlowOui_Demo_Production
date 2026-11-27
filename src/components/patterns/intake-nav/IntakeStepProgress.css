@@ -1,0 +1,19 @@
+/* Block: .step-progress — "7 of 25 steps  28%" over a progress bar */
+.step-progress {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.step-progress__label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-foreground);
+}
+
+.step-progress__percent {
+    color: var(--color-primary);
+}

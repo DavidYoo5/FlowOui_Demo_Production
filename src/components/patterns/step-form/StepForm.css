@@ -1,0 +1,167 @@
+/* Block: .step-form — one intake step: question card, save error, buttons */
+.step-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+}
+
+.step-form__card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    padding: var(--space-6);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background-color: var(--color-card);
+}
+
+.step-form__intro {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.step-form__title {
+    font-size: var(--font-size-xl);
+    line-height: 1.75rem;
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-foreground);
+}
+
+.step-form__hint {
+    font-size: var(--font-size-sm);
+    color: var(--color-muted-foreground);
+}
+
+/* Element: fields, one column; two per row from 640px */
+.step-form__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4) var(--space-6);
+    min-width: 0;
+}
+
+/* Modifier: second and later entries get a rule above */
+.step-form__grid--divided {
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border);
+}
+
+.step-form__entry-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.step-form__entry-label {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-muted-foreground);
+}
+
+.step-form__remove {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: var(--radius-pill);
+    color: var(--color-foreground);
+}
+
+.step-form__remove:hover {
+    background-color: var(--color-secondary);
+}
+
+.step-form__remove svg,
+.step-form__add svg {
+    width: var(--icon-size);
+    height: var(--icon-size);
+}
+
+.step-form__add {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    align-self: flex-start;
+    height: var(--control-height);
+    padding: 0 var(--space-3);
+    border-radius: var(--radius-pill);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-primary);
+}
+
+.step-form__add:hover {
+    background-color: var(--color-secondary);
+}
+
+/* Element: "Why we ask" box */
+.step-form__why {
+    display: flex;
+    gap: var(--space-3);
+    padding: var(--space-6);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background-color: var(--color-secondary);
+}
+
+.step-form__why-icon {
+    flex-shrink: 0;
+    width: var(--space-6);
+    height: var(--space-6);
+    margin-top: 1px;
+    color: var(--color-foreground);
+}
+
+.step-form__why-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    font-size: var(--font-size-sm);
+    color: var(--color-foreground);
+}
+
+.step-form__why-title {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-medium);
+}
+
+.step-form__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+}
+
+.step-form__actions-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+}
+
+@media (min-width: 640px) {
+    .step-form__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    /* Mixed onto .form-field: spans both columns */
+    .step-form__field--full,
+    .step-form__entry-header {
+        grid-column: span 2 / span 2;
+    }
+}
+
+/* Element: "Draft saved" line next to the buttons (autosave) */
+.step-form__autosave {
+    flex: 1;
+    min-height: 1rem;
+    font-size: var(--font-size-xs);
+    color: var(--color-muted-foreground);
+    text-align: center;
+}
+
+.step-form__autosave--error {
+    color: var(--color-destructive);
+}

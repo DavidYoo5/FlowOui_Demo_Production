@@ -1,0 +1,115 @@
+/*
+ * Design tokens: every colour, size and radius the app uses, as CSS variables.
+ * Components use these (var(--color-primary)) instead of raw values, so a change here
+ * updates the whole app.
+ *
+ * Breakpoints (CSS variables can't be used inside @media, so use these numbers directly):
+ *   sm  640px    @media (min-width: 640px)
+ *   md  768px    @media (min-width: 768px)
+ *   lg  1024px   @media (min-width: 1024px)
+ */
+
+:root {
+    /* ---- Brand & surfaces ---- */
+    --color-background: #f8f8f5;
+    --color-foreground: #13293d;
+    --color-card: #ffffff;
+    --color-card-foreground: #13293d;
+
+    --color-primary: #006494;
+    --color-primary-foreground: #ffffff;
+    --color-secondary: #e8f1f2;
+    --color-secondary-foreground: #13293d;
+    --color-secondary-border: #247ba0;
+
+    --color-muted: #e8f1f2;
+    --color-muted-foreground: #5b7283;
+    --color-accent: #e8f1f2;
+    --color-accent-foreground: #13293d;
+    --color-destructive: #b42318;
+
+    --color-border: #e8f1f2;
+    --color-input: #006494;
+    --color-ring: #1b98e0;
+    --color-error-border: #ff5b5d;
+
+    /* ---- Sidebar ---- */
+    --color-sidebar: #13293d;
+    --color-sidebar-foreground: #ffffff;
+    --color-sidebar-primary: #e8ff89;
+    --color-sidebar-primary-foreground: #13293d;
+    --color-sidebar-hover: rgb(255 255 255 / 0.1);
+
+    /* ---- Palette (Figma) ---- */
+    --color-navy: #13293d;
+    --color-ocean: #0c446f;
+    --color-azure: #0091d7;
+    --color-memo: #215e91;
+    --color-lime: #e8ff89;
+    --color-lime-pale: #f5ffa8;
+    --color-lime-tint: #fbffeb;
+    --color-lime-border: #c0cf4f;
+    --color-sky-soft: #cfdfff;
+    --color-sky-tint: #e6eeff;
+    --color-track: #e2e8ee;
+    --color-peach: #ffedd6;
+    --color-coral: #ff5b5d;
+    --color-filter: #919ca4;
+    --color-mist: #f6f9fc;
+    --color-icon-muted: #b0c2cf;
+
+    /* ---- Progress bars (blue → lime) ---- */
+    --color-progress-start: #006494;
+    --color-progress-end: #e1fe07;
+
+    /* ---- Type ---- */
+    --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+    --font-size-xs: 0.75rem; /* 12px */
+    --font-size-sm: 0.875rem; /* 14px */
+    --font-size-base: 1rem; /* 16px */
+    --font-size-lg: 1.125rem; /* 18px */
+    --font-size-xl: 1.25rem; /* 20px */
+    --font-size-2xl: 1.5rem; /* 24px */
+    --font-size-3xl: 2rem; /* 32px, page titles */
+    --font-size-5xl: 3rem; /* 48px */
+
+    --font-weight-extralight: 200;
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+    --font-weight-semibold: 600;
+    --font-weight-bold: 700;
+
+    /* ---- Spacing (4px steps) ---- */
+    --space-1: 0.25rem; /* 4px */
+    --space-2: 0.5rem; /* 8px */
+    --space-3: 0.75rem; /* 12px */
+    --space-4: 1rem; /* 16px */
+    --space-6: 1.5rem; /* 24px */
+    --space-8: 2rem; /* 32px */
+    --space-10: 2.5rem; /* 40px */
+    --space-12: 3rem; /* 48px */
+    --space-16: 4rem; /* 64px */
+    --space-18: 4.5rem; /* 72px */
+    --space-24: 6rem; /* 96px */
+
+    /* ---- Shape ---- */
+    --radius-card: 14px;
+    --radius-panel: 30px;
+    --radius-panel-lg: 50px;
+    --radius-field: 1.5rem;
+    --radius-pill: 9999px;
+
+    --shadow-card: 0 3px 10.7px 0 rgb(0 0 0 / 0.06);
+
+    /* ---- Sizes ---- */
+    --control-height: 3rem; /* 48px: buttons, inputs, nav items */
+    --control-height-sm: 2rem; /* 32px: small buttons inside tables and lists */
+    --icon-size: 1.25rem; /* 20px */
+    --icon-size-sm: 1rem; /* 16px */
+    --page-max-width: 1440px; /* the Figma frame */
+    --sidebar-width: 220px;
+
+    --transition-fast: 150ms ease;
+}

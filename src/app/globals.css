@@ -1,0 +1,9 @@
+/*
+ * Global styles: tokens (CSS variables) and the reset. No Tailwind.
+ * Each component imports its own BEM stylesheet next to it, e.g. Button.jsx → Button.css.
+ *
+ * BEM naming:  .block  .block__element  .block--modifier  .block__element--modifier
+ *   .button  .button--secondary  .side-nav__link  .side-nav__link--active
+ */
+@import "../styles/tokens.css";
+@import "../styles/base.css";

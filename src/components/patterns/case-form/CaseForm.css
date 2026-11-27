@@ -1,0 +1,35 @@
+/* Block: .case-form — staff forms for a client's case and invitations (mixed onto .form) */
+.case-form {
+    gap: var(--space-4);
+}
+
+/* Fields side by side from 768px */
+.case-form__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4) var(--space-6);
+}
+
+.case-form__actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.case-form__hint {
+    font-size: var(--font-size-sm);
+    color: var(--color-muted-foreground);
+}
+
+/* Block: .rcic-approval — the RCIC sign-off card on a client's page (RcicApproval.jsx) */
+.rcic-approval {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+}
+
+@media (min-width: 768px) {
+    .case-form__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

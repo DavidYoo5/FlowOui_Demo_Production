@@ -1,0 +1,13 @@
+/* Block: .list — items stacked with 20px gaps */
+.list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+/* Block: .list-empty — shown instead of the list when there are no items */
+.list-empty {
+    padding: 0 var(--space-2);
+    font-size: var(--font-size-sm);
+    color: var(--color-muted-foreground);
+}
