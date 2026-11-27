@@ -220,7 +220,12 @@ function UpdatesFeedContent({ filter, data }) {
 
     const active = FEED_FILTERS.find((f) => f.id === filter) ?? FEED_FILTERS[0];
     const feed = allItems.filter(active.matches);
-    const anyUnread = countUnread(allItems) > 0; // red dot on the Unread tab
+    // Red dots: on Unread when anything is unread, on Updates when an update is.
+    const dotOn = {
+        unread: countUnread(allItems) > 0,
+        updates:
+            countUnread(allItems.filter((item) => item.kind === "update")) > 0,
+    };
     const clientName = data.profile.full_name || "You";
 
     async function markRead(mark, id) {
@@ -258,8 +263,14 @@ function UpdatesFeedContent({ filter, data }) {
                             )}
                         >
                             {f.label}
-                            {f.id === "unread" && anyUnread && (
-                                <UnreadDot label="has unread items" />
+                            {dotOn[f.id] && (
+                                <UnreadDot
+                                    label={
+                                        f.id === "updates"
+                                            ? "has unread updates"
+                                            : "has unread items"
+                                    }
+                                />
                             )}
                         </Link>
                     ))}
