@@ -139,14 +139,9 @@ export function StaffFeed({
         .sort((a, b) => b.at.localeCompare(a.at));
 
     // Only one thing to write at a time: one reply box, or the New memo form. Opening one closes
-    // the other. The newest memo waiting on staff starts with its reply box open.
+    // the other. Everything starts closed: a reply box opens only when its Reply is clicked.
     // focus: true when opened by a click, so the cursor goes straight into the box.
-    const [open, setOpen] = useState(() => {
-        const waiting = feed.find(
-            (item) => item.kind === "memo" && item.memo.waitingOnStaff,
-        );
-        return waiting ? { reply: waiting.memo.id, focus: false } : {};
-    });
+    const [open, setOpen] = useState({});
     const composing = Boolean(open.compose);
     const openReply = (memoId) => setOpen({ reply: memoId, focus: true });
     const closeAll = () => setOpen({});
