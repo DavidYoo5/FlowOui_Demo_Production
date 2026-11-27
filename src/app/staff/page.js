@@ -11,7 +11,6 @@ import {
     Users,
 } from "lucide-react";
 import { PageHeader } from "@/components/layouts/page-header/PageHeader";
-import { InviteClientButton } from "@/components/patterns/invite-button/InviteClientButton";
 import { ClientTable } from "@/components/patterns/client-table/ClientTable";
 import { CustomCard } from "@/components/patterns/custom-card/CustomCard";
 import { CustomTable } from "@/components/patterns/data-table/CustomTable";
@@ -103,7 +102,6 @@ export default async function StaffOverviewPage() {
             <PageHeader
                 title={`Your workspace, ${firstName(profile.full_name)}!`}
                 subtitle="Have a wonderful day today!"
-                actions={<InviteClientButton />}
             />
             <div className="staff-page">
                 {/* Your own work */}
