@@ -12,14 +12,18 @@ import {
 export const metadata = { title: "Updates & Memo · FlowOui Staff" };
 
 // Staff Updates & Memo: every memo with every client plus what clients have been doing, newest
-// first. ?filter=all | waiting | unread picks the tab; ?client=<id> shows one client;
+// first. ?filter=all | waiting | unread picks the tab; ?client=<id> shows one client, ?client=me
+// the clients assigned to you;
 // ?q= searches client name, email or application number; ?visa=<type> | none filters by visa type.
 export default async function StaffUpdatesPage({ searchParams }) {
     const { filter, client, q, visa } = await searchParams;
     const search = typeof q === "string" ? q : "";
     const visaType = typeof visa === "string" ? visa : "";
     const { supabase, user } = await requireRole("staff");
-    const clientId = typeof client === "string" && client ? client : undefined;
+    // ?client=me: only the clients assigned to you, rather than one client.
+    const mine = client === "me";
+    const clientId =
+        typeof client === "string" && client && !mine ? client : undefined;
 
     const [allMemos, allActivity, clients, staffAvatars] = await Promise.all([
         listMemos(supabase, { clientId }),
@@ -27,7 +31,12 @@ export default async function StaffUpdatesPage({ searchParams }) {
         listClientChoices(supabase),
         listStaffAvatars(supabase),
     ]);
-    const filters = { search, visa: visaType };
+    const filters = {
+        search,
+        visa: visaType,
+        assigned: mine ? "me" : "",
+        me: user.id,
+    };
     const memos = allMemos.filter((memo) =>
         matchesClient(memo.client, filters),
     );
@@ -58,6 +67,7 @@ export default async function StaffUpdatesPage({ searchParams }) {
                 me={user.id}
                 filter={typeof filter === "string" ? filter : "all"}
                 clientId={clientId}
+                mine={mine}
                 search={search}
                 visa={visaType}
             />

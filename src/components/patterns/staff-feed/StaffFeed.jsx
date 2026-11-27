@@ -109,6 +109,7 @@ function ClientLine({ client }) {
 //   staffAvatars      { [staffId]: avatar_url }, for staff message bubbles
 //   me                the signed-in staff member's id (their own messages say "You")
 //   filter, clientId, search, visa   the current filters (from the URL)
+//   mine              true for "Assigned to me" (?client=me): only your clients, no one `clientId`
 export function StaffFeed({
     memos,
     activity,
@@ -117,13 +118,16 @@ export function StaffFeed({
     me,
     filter,
     clientId,
+    mine = false,
     search = "",
     visa = "",
 }) {
+    // The client drop-down's value: "" (all), "me" (assigned to me) or one client's id.
+    const client = mine ? "me" : (clientId ?? "");
     // The URL for these filters with some changed.
     const hrefWith = (changes) =>
-        feedHref({ filter, client: clientId, q: search, visa, ...changes });
-    const filtered = Boolean(search || visa || clientId);
+        feedHref({ filter, client, q: search, visa, ...changes });
+    const filtered = Boolean(search || visa || client);
     const active =
         STAFF_FEED_FILTERS.find((f) => f.id === filter) ??
         STAFF_FEED_FILTERS[0];
@@ -213,10 +217,11 @@ export function StaffFeed({
                     },
                     {
                         name: "client",
-                        label: "Show one client",
-                        value: clientId ?? "",
+                        label: "Clients",
+                        value: client,
                         options: [
                             { value: "", label: "All clients" },
+                            { value: "me", label: "Assigned to me" },
                             ...clients.map((client) => ({
                                 value: client.id,
                                 label: clientName(client),

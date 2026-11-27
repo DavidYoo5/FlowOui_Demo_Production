@@ -168,7 +168,7 @@ export async function getClient(supabase, clientId) {
 // ---- Memos -------------------------------------------------------------------
 
 const CLIENT_JOIN =
-    "client:profiles!memos_client_id_fkey(id, full_name, email, avatar_url, visa_type, application_ref)";
+    "client:profiles!memos_client_id_fkey(id, full_name, email, avatar_url, visa_type, application_ref, assigned_to)";
 const MEMO_COLUMNS = `id, client_id, subject, related, client_unread, staff_unread, created_at, memo_messages(sender, author_id, author_name, body, created_at), ${CLIENT_JOIN}`;
 
 // A memos row with its messages and client →
@@ -243,7 +243,7 @@ export async function listActivity(supabase, { clientId, limit = 40 } = {}) {
         supabase
             .from("profiles")
             .select(
-                "id, full_name, email, avatar_url, visa_type, application_ref, created_at",
+                "id, full_name, email, avatar_url, visa_type, application_ref, assigned_to, created_at",
             )
             .eq("role", "client")
             .then((result) => check(result, "clients")),
