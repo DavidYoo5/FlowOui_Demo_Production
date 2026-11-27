@@ -16,6 +16,8 @@
     flex-direction: column;
     align-items: flex-start;
     gap: var(--space-2);
+    /* Same left inset as the links' icons (.side-nav__link), so logo, label and icons line up */
+    padding-left: 14px;
 }
 
 .side-nav__logo {
@@ -24,7 +26,6 @@
 
 /* Element: "Client account" / "Staff account" — small and faded, just enough to tell them apart */
 .side-nav__account {
-    padding-left: 2px;
     font-size: 0.625rem; /* 10px */
     font-weight: var(--font-weight-semibold);
     letter-spacing: 0.08em;

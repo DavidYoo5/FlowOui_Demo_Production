@@ -17,6 +17,30 @@
     background-color: var(--color-lime-tint);
 }
 
+/* Rows that are links (an `href`): the tint deepens a step and the title turns blue on hover */
+a.notice {
+    transition:
+        background-color var(--transition-fast),
+        color var(--transition-fast);
+}
+
+a.notice--info:hover {
+    background-color: var(--color-sky-soft);
+}
+
+a.notice--success:hover {
+    background-color: var(--color-lime-pale);
+}
+
+a.notice:hover .notice__title {
+    color: var(--color-primary);
+}
+
+a.notice:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+}
+
 .notice__header {
     display: flex;
     align-items: flex-end;
@@ -25,6 +49,9 @@
 }
 
 .notice__title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
     font-weight: var(--font-weight-semibold);
     letter-spacing: -0.02em;
 }

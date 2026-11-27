@@ -5,6 +5,9 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { LogOut } from "lucide-react";
 import { Avatar } from "@/components/ui/Avatar";
+import { UnreadDot } from "@/components/ui/UnreadDot";
+import { useClientData } from "@/data/client-data";
+import { hasUnread } from "@/data/updates-data";
 import { cn } from "@/lib/utils";
 import { ROUTES, isActiveRoute } from "@/lib/routes";
 import { signOut } from "@/lib/auth";
@@ -14,6 +17,8 @@ import "./SideNavBar.css";
 // Left navigation column (BEM block: .side-nav). `role` picks the item set from nav-items.js.
 // `user` ({ name, avatarUrl, detail }) is shown at the bottom, linking to My Profile. `detail` is the
 // line under the name: the staff member's role, or the client's visa type.
+// A red dot marks Updates & Memo while something is unread: for clients from their loaded data
+// (it clears as soon as they read it), for staff from `staffUnread` (counted by the staff layout).
 //
 // How navigating between pages works here:
 //   1. User clicks a <Link> (or code calls router.push).
@@ -22,11 +27,21 @@ import "./SideNavBar.css";
 //      as `children` → it renders inside AppShell's <main>.
 //   4. This sidebar stays mounted (it's in the layout), but usePathname()
 //      returns the new URL, so the active link re-highlights.
-export function SideNavBar({ role = "client", user, className }) {
+export function SideNavBar({
+    role = "client",
+    user,
+    staffUnread = false,
+    className,
+}) {
     const pathname = usePathname(); // current URL, e.g. "/client/intake"
     const router = useRouter(); // lets code navigate (push / replace / back)
     const items = NAV_ITEMS[role] ?? [];
     const homeHref = ROUTES[role]?.overview ?? "/";
+    const clientData = useClientData(); // null on the staff side
+    const newUpdates =
+        role === "client"
+            ? Boolean(clientData && hasUnread(clientData))
+            : staffUnread;
 
     // Example 1: navigate from code with router.push.
     // push() adds a history entry, so the browser Back button returns here.
@@ -90,6 +105,10 @@ export function SideNavBar({ role = "client", user, className }) {
                                         className="side-nav__icon"
                                     />
                                     <span>{label}</span>
+                                    {newUpdates &&
+                                        href === ROUTES[role]?.updates && (
+                                            <UnreadDot label="Unread updates or memos" />
+                                        )}
                                 </Link>
                             </li>
                         );

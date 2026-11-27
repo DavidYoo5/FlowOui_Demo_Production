@@ -240,6 +240,8 @@ a.client-person:hover .client-cell__name {
 
 /* Element: the page header beside the big picture (mixed onto .page-header); the wrapper adds
    the space below */
-.client-person__header {
+/* .page-header.client-person__header: two classes, so this wins over .page-header's own margin whichever
+   stylesheet loads first (the dev server and the build can load them in a different order) */
+.page-header.client-person__header {
     margin-bottom: 0;
 }

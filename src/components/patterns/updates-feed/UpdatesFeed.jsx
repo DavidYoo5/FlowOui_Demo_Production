@@ -11,7 +11,14 @@ import {
     markMemoRead,
     markUpdateRead,
 } from "@/data/updates-data";
-import { FEED_FILTERS, feedTime, getFeed, waitingOn } from "@/lib/updates";
+import { UnreadDot } from "@/components/ui/UnreadDot";
+import {
+    FEED_FILTERS,
+    countUnread,
+    feedTime,
+    getFeed,
+    waitingOn,
+} from "@/lib/updates";
 import { ROUTES } from "@/lib/routes";
 import { useClientData } from "@/data/client-data";
 import { cn } from "@/lib/utils";
@@ -22,12 +29,14 @@ import { FormMessage } from "@/components/patterns/form-message/FormMessage";
 const PRIMARY_BUTTON = "updates-feed__button updates-feed__button--primary";
 const OUTLINE_BUTTON = "updates-feed__button updates-feed__button--outline";
 
-function FeedTag({ children, filled }) {
+// unread: the red "Unread" pill.
+function FeedTag({ children, filled, unread }) {
     return (
         <span
             className={cn(
                 "updates-feed__tag",
                 filled && "updates-feed__tag--filled",
+                unread && "updates-feed__tag--unread",
             )}
         >
             {children}
@@ -50,7 +59,7 @@ function MemoCard({ memo, clientName, clientAvatar, staff, onRead, onSent }) {
             <div className="updates-feed__item-header">
                 <div className="updates-feed__tags">
                     <FeedTag>Memo</FeedTag>
-                    {memo.unread && <FeedTag>Unread</FeedTag>}
+                    {memo.unread && <FeedTag unread>Unread</FeedTag>}
                     {yourTurn && <FeedTag>Action needed</FeedTag>}
                 </div>
                 <time className="updates-feed__time">
@@ -149,7 +158,7 @@ function UpdateCard({ update, onRead }) {
             <div className="updates-feed__item-header">
                 <div className="updates-feed__tags">
                     <FeedTag filled>Update</FeedTag>
-                    {update.unread && <FeedTag filled>Unread</FeedTag>}
+                    {update.unread && <FeedTag unread>Unread</FeedTag>}
                 </div>
                 <time className="updates-feed__time">
                     {feedTime(update.at)}
@@ -211,6 +220,7 @@ function UpdatesFeedContent({ filter, data }) {
 
     const active = FEED_FILTERS.find((f) => f.id === filter) ?? FEED_FILTERS[0];
     const feed = allItems.filter(active.matches);
+    const anyUnread = countUnread(allItems) > 0; // red dot on the Unread tab
     const clientName = data.profile.full_name || "You";
 
     async function markRead(mark, id) {
@@ -248,6 +258,9 @@ function UpdatesFeedContent({ filter, data }) {
                             )}
                         >
                             {f.label}
+                            {f.id === "unread" && anyUnread && (
+                                <UnreadDot label="has unread items" />
+                            )}
                         </Link>
                     ))}
                 </nav>

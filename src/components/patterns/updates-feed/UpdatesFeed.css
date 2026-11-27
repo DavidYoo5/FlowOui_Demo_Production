@@ -20,6 +20,9 @@
 
 /* Element: underline tab */
 .updates-feed__filter {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px; /* before the red dot on the Unread tab */
     padding: 0.625rem var(--space-2);
     border-bottom: 2px solid transparent;
     font-size: 15px;
@@ -146,6 +149,13 @@
 .updates-feed__tag--filled {
     border-color: transparent;
     background-color: var(--color-secondary);
+}
+
+/* Modifier: "Unread" in solid red (the darker red, so the small white text stays readable) */
+.updates-feed__tag--unread {
+    border-color: transparent;
+    background-color: var(--color-destructive);
+    color: var(--color-primary-foreground);
 }
 
 .updates-feed__time {

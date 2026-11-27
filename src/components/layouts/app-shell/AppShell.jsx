@@ -8,11 +8,13 @@ import "./AppShell.css";
 // Capped at the 1440px Figma frame and centred; stacks vertically below 1024px.
 // `profile` (the signed-in user) shows their picture and name at the bottom of the sidebar, with
 // their role under it for staff (Admin / RCIC) and their visa type for clients.
-export function AppShell({ role, profile, children, className }) {
+// `staffUnread`: a staff member has unread client memos (red dot on Updates & Memo).
+export function AppShell({ role, profile, staffUnread, children, className }) {
     return (
         <div className={cn("app-shell", className)}>
             <SideNavBar
                 role={role}
+                staffUnread={staffUnread}
                 // Only what the sidebar shows is sent to the browser.
                 user={
                     profile && {

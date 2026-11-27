@@ -27,6 +27,7 @@
     --color-accent: #e8f1f2;
     --color-accent-foreground: #13293d;
     --color-destructive: #b42318;
+    --color-notification: #f04438; /* red dot for something new: bright enough on navy and white */
 
     --color-border: #e8f1f2;
     --color-input: #006494;

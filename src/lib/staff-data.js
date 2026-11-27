@@ -216,6 +216,16 @@ export async function listMemos(supabase, { clientId } = {}) {
 }
 
 // Memos where the client wrote last (waiting for staff), across every client.
+// Does any client memo have a message staff haven't opened? (Red dot on Updates & Memo.)
+export async function hasStaffUnreadMemos(supabase) {
+    const { count, error } = await supabase
+        .from("memos")
+        .select("id", { count: "exact", head: true })
+        .eq("staff_unread", true);
+    if (error) throw new Error(`Loading unread memos failed: ${error.message}`);
+    return count > 0;
+}
+
 export async function listMemosAwaitingReply(supabase) {
     return (await listMemos(supabase)).filter((memo) => memo.waitingOnStaff);
 }

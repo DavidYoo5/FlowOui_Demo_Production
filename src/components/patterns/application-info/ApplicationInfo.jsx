@@ -7,14 +7,13 @@ import "./ApplicationInfo.css";
 
 // The client's visa type and application number, e.g. "Study permit / Application FO-2026-014".
 // Staff set the visa type (staff client page); until then it says so.
-//   separator  " / " (default) or " · " for eyebrows
-export function ApplicationLabel({ separator = " / " }) {
+export function ApplicationLabel() {
     const data = useClientData();
     if (!data) return null;
     const { visa_type, application_ref } = data.profile;
     const parts = [visaTypeLabel(visa_type, "Visa type not assigned yet")];
     if (application_ref) parts.push(`Application ${application_ref}`);
-    return parts.join(separator);
+    return parts.join(" / ");
 }
 
 // "Visa type: … / Due date: …" list for the overview's application info card

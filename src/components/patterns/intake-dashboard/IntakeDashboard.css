@@ -6,7 +6,9 @@
 }
 
 /* Mixed onto .page-header: the column gap already spaces it */
-.intake-dashboard__header {
+/* .page-header.intake-dashboard__header: two classes, so this wins over .page-header's own margin whichever
+   stylesheet loads first (the dev server and the build can load them in a different order) */
+.page-header.intake-dashboard__header {
     margin-bottom: 0;
 }
 

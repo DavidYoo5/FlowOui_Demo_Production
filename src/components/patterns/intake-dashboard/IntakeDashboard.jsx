@@ -12,8 +12,6 @@ import {
     getIntakeMeta,
     getReviewRequests,
 } from "@/data/intake-data";
-import { getFirstName } from "@/data/session-user";
-import { visaTypeLabel } from "@/lib/visa-types";
 import {
     getCategorySteps,
     getCategoryStatus,
@@ -116,7 +114,7 @@ function heroFor({
     };
 }
 
-// Intake dashboard (BEM block: .intake-dashboard): welcome header, hero with the next action,
+// Intake dashboard (BEM block: .intake-dashboard): "Your intake" header, hero with the next action,
 // progress card and the 8 sections. Renders once the saved answers have loaded (data/intake-data.js).
 export function IntakeDashboard() {
     const data = useClientData();
@@ -126,7 +124,6 @@ export function IntakeDashboard() {
             answers={getIntakeAnswers(data)}
             {...getIntakeMeta(data)}
             requests={getReviewRequests(data)}
-            profile={data.profile}
         />
     );
 }
@@ -137,7 +134,6 @@ function IntakeDashboardContent({
     submittedAt,
     reviewed,
     requests,
-    profile,
 }) {
     const progress = getIntakeProgress(answers);
     const next = getNextIncompleteStep(answers);
@@ -160,8 +156,7 @@ function IntakeDashboardContent({
     return (
         <div className="intake-dashboard">
             <PageHeader
-                eyebrow={`My Intake · ${visaTypeLabel(profile.visa_type, "Visa type not assigned yet")}`}
-                title={`${started ? "Welcome back" : "Welcome"}, ${getFirstName(profile)}`}
+                title="Your intake"
                 subtitle={
                     started
                         ? "Your saved answers are ready when you are."

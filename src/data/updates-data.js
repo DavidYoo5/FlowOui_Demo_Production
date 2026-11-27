@@ -5,11 +5,14 @@
 // A new client starts with a welcome memo and an "account ready" update, made by the database
 // when the account is created (create_client_records in supabase/schema.sql).
 
-import { RELATED_OPTIONS } from "@/lib/updates";
+import { RELATED_OPTIONS, countUnread, getFeed } from "@/lib/updates";
 import { currentData, mutate, newId, supabase } from "./client-data";
 
 export const getMemos = (data) => data.memos;
 export const getUpdates = (data) => data.updates;
+// Any memo or update the client hasn't read yet (red dots on the overview and in the sidebar).
+export const hasUnread = (data) =>
+    countUnread(getFeed(getMemos(data), getUpdates(data))) > 0;
 
 const clientMessage = (body) => ({
     from: "client",

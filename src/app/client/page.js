@@ -4,7 +4,10 @@ import { IntakeMemo } from "@/components/patterns/memo/IntakeMemo";
 import { ChecklistProgressCard } from "@/components/patterns/progress-card/ChecklistProgressCard";
 import { IntakeProgressCard } from "@/components/patterns/progress-card/IntakeProgressCard";
 import { CustomCard } from "@/components/patterns/custom-card/CustomCard";
-import { LatestNotifications } from "@/components/patterns/notice-status/LatestNotifications";
+import {
+    LatestNotifications,
+    UnreadNotificationsDot,
+} from "@/components/patterns/notice-status/LatestNotifications";
 import { IntakeJourney } from "@/components/patterns/journey-stepper/IntakeJourney";
 import { UserFirstName } from "@/components/patterns/user-name/UserFirstName";
 import {
@@ -49,7 +52,12 @@ export default function ClientOverviewPage() {
                         </CustomCard>
                     </div>
                     <CustomCard
-                        title="Latest Notifications"
+                        title={
+                            <>
+                                Latest Notifications
+                                <UnreadNotificationsDot />
+                            </>
+                        }
                         icon={<Megaphone />}
                         borderless
                     >

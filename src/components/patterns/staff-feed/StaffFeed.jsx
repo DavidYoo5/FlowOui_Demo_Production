@@ -10,6 +10,7 @@ import { FilterBar } from "@/components/patterns/filter-bar/FilterBar";
 import { FormMessage } from "@/components/patterns/form-message/FormMessage";
 import { MemoBubble } from "@/components/patterns/memo/MemoBubble";
 import { Avatar } from "@/components/ui/Avatar";
+import { UnreadDot } from "@/components/ui/UnreadDot";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import { SubmitButton } from "@/components/ui/SubmitButton";
@@ -61,12 +62,14 @@ function feedHref({ filter, client, q, visa }) {
     return query ? `${ROUTES.staff.updates}?${query}` : ROUTES.staff.updates;
 }
 
-function FeedTag({ children, filled }) {
+// unread: the red "Unread" pill.
+function FeedTag({ children, filled, unread }) {
     return (
         <span
             className={cn(
                 "updates-feed__tag",
                 filled && "updates-feed__tag--filled",
+                unread && "updates-feed__tag--unread",
             )}
         >
             {children}
@@ -166,6 +169,10 @@ export function StaffFeed({
                             )}
                         >
                             {f.label}
+                            {f.id === "unread" &&
+                                memos.some((memo) => memo.staffUnread) && (
+                                    <UnreadDot label="has unread memos" />
+                                )}
                         </Link>
                     ))}
                 </nav>
@@ -318,7 +325,7 @@ function MemoCard({
             <div className="updates-feed__item-header">
                 <div className="updates-feed__tags">
                     <FeedTag>Memo</FeedTag>
-                    {memo.staffUnread && <FeedTag>Unread</FeedTag>}
+                    {memo.staffUnread && <FeedTag unread>Unread</FeedTag>}
                     {memo.waitingOnStaff && <FeedTag>Action needed</FeedTag>}
                 </div>
                 <FeedTime at={memo.lastAt} />
