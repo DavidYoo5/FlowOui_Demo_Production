@@ -104,6 +104,11 @@ export const FEED_FILTERS = [
 
 export const countUnread = (feed) => feed.filter(isUnread).length;
 
+// Staff side: is a client activity (its time `at`) newer than when they last looked at the
+// Updates tab (`seenAt`, profiles.activity_seen_at)? Never looked: everything is new.
+export const isActivityNew = (at, seenAt) =>
+    Boolean(at) && (!seenAt || new Date(at) > new Date(seenAt));
+
 // ---- Times ----------------------------------------------------------------
 
 const MINUTE = 60_000;

@@ -4,7 +4,7 @@ import { getSupabaseServerClient } from "@/lib/supabase/server";
 import { ROUTES } from "@/lib/routes";
 
 export const PROFILE_COLUMNS =
-    "id, email, full_name, role, phone, country, city, avatar_url, job_title, assigned_to, email_notifications, visa_type, due_date, application_ref, created_at";
+    "id, email, full_name, role, phone, country, city, avatar_url, job_title, assigned_to, email_notifications, visa_type, due_date, application_ref, activity_seen_at, created_at";
 
 // { supabase, user, profile } for the signed-in user; user and profile are null when signed out.
 export async function getSession() {

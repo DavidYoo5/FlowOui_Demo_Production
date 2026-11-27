@@ -329,6 +329,33 @@ export async function listActivity(supabase, { clientId, limit = 40 } = {}) {
         .sort((a, b) => b.at.localeCompare(a.at));
 }
 
+// When clients last did anything listActivity shows (upload, intake, invitation, sign-up), as an
+// ISO string, or null if never. Cheap: one row from each source. For the staff "new activity" dot.
+export async function latestActivityAt(supabase) {
+    const newest = (query, column) =>
+        query
+            .not(column, "is", null)
+            .order(column, { ascending: false })
+            .limit(1)
+            .then((result) => result.data?.[0]?.[column] ?? null);
+    const times = await Promise.all([
+        newest(supabase.from("documents").select("created_at"), "created_at"),
+        newest(
+            supabase.from("applications").select("submitted_at"),
+            "submitted_at",
+        ),
+        newest(
+            supabase.from("invitations").select("accepted_at"),
+            "accepted_at",
+        ),
+        newest(
+            supabase.from("profiles").select("created_at").eq("role", "client"),
+            "created_at",
+        ),
+    ]);
+    return times.filter(Boolean).sort().at(-1) ?? null;
+}
+
 // Clients for pickers (New memo, filter by client): [{ id, full_name, email }], by name.
 export async function listClientChoices(supabase) {
     const rows = check(

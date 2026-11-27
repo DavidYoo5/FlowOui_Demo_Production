@@ -554,3 +554,21 @@ export async function revokeInvitation(invitationId) {
     revalidatePath(ROUTES.staff.overview);
     return { ok: true, message: `Invitation to ${invitation.email} revoked.` };
 }
+
+// The staff member looked at the Updates tab: client activity up to now is no longer "new".
+export async function markActivitySeen() {
+    let session;
+    try {
+        session = await requireStaffAction();
+    } catch (error) {
+        return { ok: false, message: error.message };
+    }
+    const { error } = await getSupabaseAdminClient()
+        .from("profiles")
+        .update({ activity_seen_at: new Date().toISOString() })
+        .eq("id", session.user.id);
+    if (error) return { ok: false, message: "We couldn't save that." };
+    // Every staff page: the sidebar dot is in the shared layout.
+    revalidatePath("/staff", "layout");
+    return { ok: true };
+}

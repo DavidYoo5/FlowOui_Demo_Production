@@ -1,9 +1,14 @@
 "use client";
 
-import { useActionState, useState, useTransition } from "react";
+import { useActionState, useEffect, useState, useTransition } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Check, Plus } from "lucide-react";
-import { replyToMemo, setMemoRead, startMemo } from "@/app/staff/actions";
+import {
+    markActivitySeen,
+    replyToMemo,
+    setMemoRead,
+    startMemo,
+} from "@/app/staff/actions";
 import { CustomForm } from "@/components/patterns/custom-form/CustomForm";
 import { FormField } from "@/components/patterns/custom-form/FormField";
 import { FilterBar } from "@/components/patterns/filter-bar/FilterBar";
@@ -17,7 +22,7 @@ import { SubmitButton } from "@/components/ui/SubmitButton";
 import { Textarea } from "@/components/ui/Textarea";
 import { TextLink } from "@/components/ui/TextLink";
 import { ROUTES } from "@/lib/routes";
-import { RELATED_OPTIONS, feedTime } from "@/lib/updates";
+import { RELATED_OPTIONS, feedTime, isActivityNew } from "@/lib/updates";
 import { cn } from "@/lib/utils";
 import { VISA_TYPES } from "@/lib/visa-types";
 // Same cards, tags, bubbles and tabs as the client's Updates & Memo page, plus a few staff extras.
@@ -44,7 +49,9 @@ const STAFF_FEED_FILTERS = [
     {
         id: "unread",
         label: "Unread",
-        matches: (item) => item.kind === "memo" && item.memo.staffUnread,
+        // Unopened client memos and client activity you haven't seen yet
+        matches: (item) =>
+            item.kind === "memo" ? item.memo.staffUnread : item.isNew,
     },
 ];
 
@@ -108,6 +115,8 @@ function ClientLine({ client }) {
 //   clients           [{ id, full_name, email }] for the pickers
 //   staffAvatars      { [staffId]: avatar_url }, for staff message bubbles
 //   me                the signed-in staff member's id (their own messages say "You")
+//   activitySeenAt    when they last opened the Updates tab (profiles.activity_seen_at): newer
+//                     client activity is "new" (red dot on Updates, "New" tag on the card)
 //   filter, clientId, search, visa   the current filters (from the URL)
 //   mine              true for "Assigned to me" (?client=me): only your clients, no one `clientId`
 export function StaffFeed({
@@ -116,6 +125,7 @@ export function StaffFeed({
     clients,
     staffAvatars,
     me,
+    activitySeenAt = null,
     filter,
     clientId,
     mine = false,
@@ -131,9 +141,32 @@ export function StaffFeed({
     const active =
         STAFF_FEED_FILTERS.find((f) => f.id === filter) ??
         STAFF_FEED_FILTERS[0];
+    // "New" tags use the time from when the page opened, so they stay put while you read, even
+    // though opening the Updates tab marks everything as seen.
+    const [seenAt] = useState(activitySeenAt);
+    const isNew = (event) => isActivityNew(event.at, seenAt);
+    const newActivity = activity.some((event) =>
+        isActivityNew(event.at, activitySeenAt),
+    );
+    const dotOn = {
+        memos: memos.some((memo) => memo.staffUnread),
+        updates: newActivity,
+        unread: memos.some((memo) => memo.staffUnread) || newActivity,
+    };
+
+    // Opening the Updates tab counts as seeing the client activity (clears the dots).
+    useEffect(() => {
+        if (active.id === "updates" && newActivity) markActivitySeen();
+    }, [active.id, newActivity]);
+
     const feed = [
         ...memos.map((memo) => ({ kind: "memo", at: memo.lastAt, memo })),
-        ...activity.map((event) => ({ kind: "activity", at: event.at, event })),
+        ...activity.map((event) => ({
+            kind: "activity",
+            at: event.at,
+            event,
+            isNew: isNew(event),
+        })),
     ]
         .filter(active.matches)
         .sort((a, b) => b.at.localeCompare(a.at));
@@ -168,11 +201,13 @@ export function StaffFeed({
                             )}
                         >
                             {f.label}
-                            {/* Red dot on Memos and Unread while a client memo is unopened */}
-                            {(f.id === "memos" || f.id === "unread") &&
-                                memos.some((memo) => memo.staffUnread) && (
-                                    <UnreadDot label="has unread memos" />
-                                )}
+                            {/* Red dots: Memos (unopened client memo), Updates (new client
+                                activity), Unread (either) */}
+                            {dotOn[f.id] && (
+                                <UnreadDot
+                                    label={`has unread ${f.label.toLowerCase()}`}
+                                />
+                            )}
                         </Link>
                     ))}
                 </nav>
@@ -262,7 +297,7 @@ export function StaffFeed({
                         : active.id === "waiting"
                           ? "You're all caught up: no client is waiting for a reply."
                           : active.id === "unread"
-                            ? "No unread memos."
+                            ? "Nothing unread right now."
                             : "No activity yet."}
                 </p>
             ) : (
@@ -283,6 +318,7 @@ export function StaffFeed({
                             <ActivityCard
                                 key={item.event.id}
                                 event={item.event}
+                                isNew={item.isNew}
                             />
                         ),
                     )}
@@ -467,12 +503,18 @@ function MemoCard({
 }
 
 // Something a client did (uploaded a document, submitted their intake, joined).
-function ActivityCard({ event }) {
+function ActivityCard({ event, isNew }) {
     return (
-        <li className="updates-feed__item">
+        <li
+            className={cn(
+                "updates-feed__item",
+                isNew && "updates-feed__item--unread",
+            )}
+        >
             <div className="updates-feed__item-header">
                 <div className="updates-feed__tags">
                     <FeedTag filled>Activity</FeedTag>
+                    {isNew && <FeedTag unread>New</FeedTag>}
                 </div>
                 <FeedTime at={event.at} />
             </div>

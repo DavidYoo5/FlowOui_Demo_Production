@@ -19,7 +19,7 @@ export default async function StaffUpdatesPage({ searchParams }) {
     const { filter, client, q, visa } = await searchParams;
     const search = typeof q === "string" ? q : "";
     const visaType = typeof visa === "string" ? visa : "";
-    const { supabase, user } = await requireRole("staff");
+    const { supabase, user, profile } = await requireRole("staff");
     // ?client=me: only the clients assigned to you, rather than one client.
     const mine = client === "me";
     const clientId =
@@ -65,6 +65,7 @@ export default async function StaffUpdatesPage({ searchParams }) {
                 clients={clients}
                 staffAvatars={staffAvatars}
                 me={user.id}
+                activitySeenAt={profile.activity_seen_at}
                 filter={typeof filter === "string" ? filter : "all"}
                 clientId={clientId}
                 mine={mine}

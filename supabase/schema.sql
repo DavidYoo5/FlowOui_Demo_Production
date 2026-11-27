@@ -43,6 +43,9 @@ alter table public.profiles add column if not exists avatar_url text not null de
 -- Empty until they choose one. Older free-text titles are cleared so the check below can apply.
 alter table public.profiles add column if not exists job_title text not null default '';
 update public.profiles set job_title = '' where job_title not in ('', 'Admin', 'RCIC');
+-- Staff: when they last looked at the Updates tab on Updates & Memo. Client activity after this
+-- is "new" (red dot). Set by the server (markActivitySeen in app/staff/actions.js).
+alter table public.profiles add column if not exists activity_seen_at timestamptz;
 alter table public.profiles drop constraint if exists profiles_job_title_check;
 alter table public.profiles add constraint profiles_job_title_check
     check (job_title in ('', 'Admin', 'RCIC'));
@@ -146,9 +149,6 @@ create table if not exists public.documents (
 create index if not exists documents_client_created
     on public.documents (client_id, created_at);
 
-create table if not exists public.memos (
-    id uuid primary key default gen_random_uuid(),
-    client_id uuid not null references public.profiles (id) on delete cascade,
 -- The AI check of one uploaded document (lib/document-scan.js), for staff only. Clients never see
 -- it: a finding only reaches the client if staff confirm it and send a change request themselves.
 --   result    { summary, issues: [...], comparison: [...], draftMessage } (see lib/document-scan.js)
@@ -166,6 +166,9 @@ create table if not exists public.document_scans (
     created_at timestamptz not null default now()
 );
 
+create table if not exists public.memos (
+    id uuid primary key default gen_random_uuid(),
+    client_id uuid not null references public.profiles (id) on delete cascade,
     subject text not null,
     related jsonb not null default '{}'::jsonb, -- { value, label, href } (lib/updates.js)
     client_unread boolean not null default false, -- a staff message the client hasn't opened
@@ -466,10 +469,10 @@ alter table public.invitations enable row level security;
 alter table public.applications enable row level security;
 alter table public.intake_answers enable row level security;
 alter table public.documents enable row level security;
+alter table public.document_scans enable row level security;
 alter table public.memos enable row level security;
 alter table public.memo_messages enable row level security;
 alter table public.updates enable row level security;
-alter table public.document_scans enable row level security;
 
 -- ---- profiles ----
 drop policy if exists "profiles: read own or staff" on public.profiles;
@@ -557,9 +560,6 @@ grant select on public.documents to authenticated;
 grant insert (id, client_id, slug, file_name, file_size, storage_path) on public.documents to authenticated;
 grant update (status, review_notes, reviewed_by, reviewed_at) on public.documents to authenticated;
 
--- ---- memos and messages ----
-drop policy if exists "memos: read own or staff" on public.memos;
-create policy "memos: read own or staff" on public.memos
 -- ---- document_scans: staff read; the server writes them with the secret key ----
 drop policy if exists "document_scans: staff read" on public.document_scans;
 create policy "document_scans: staff read" on public.document_scans
@@ -569,6 +569,9 @@ create policy "document_scans: staff read" on public.document_scans
 revoke all on public.document_scans from anon, authenticated;
 grant select on public.document_scans to authenticated;
 
+-- ---- memos and messages ----
+drop policy if exists "memos: read own or staff" on public.memos;
+create policy "memos: read own or staff" on public.memos
     for select to authenticated
     using (client_id = (select auth.uid()) or (select public.is_staff()));
 
