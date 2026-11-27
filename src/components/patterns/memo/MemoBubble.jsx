@@ -1,13 +1,14 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Bot } from "lucide-react";
+import { Avatar } from "@/components/ui/Avatar";
 import { cn } from "@/lib/utils";
 import "./MemoBubble.css";
 
 // Avatar + speech bubble with its tail under the corner nearest the avatar (BEM block: .memo-bubble).
 // side: "left" (the other person) | "right" (you, .memo-bubble--right).
 // compact: smaller avatar and text, for the memo feed (.memo-bubble--compact).
-// No avatarSrc → the author's initials. robot: the app wrote it (welcome memo, automatic notes) →
+// The avatar is the author's profile Avatar (no avatarSrc → their initials, as on their profile). robot: the app wrote it (welcome memo, automatic notes) →
 // a robot instead of a person. `href` makes the bubble a link; `linkLabel` is underlined at its end.
 export function MemoBubble({
     avatarSrc,
@@ -46,27 +47,14 @@ export function MemoBubble({
                     >
                         <Bot aria-hidden />
                     </span>
-                ) : avatarSrc ? (
-                    <Image
+                ) : (
+                    // The same Avatar as their profile: their picture, or the same initials circle.
+                    <Avatar
                         src={avatarSrc}
-                        alt={authorName}
-                        width={66}
-                        height={66}
+                        name={authorName}
+                        pixels={66}
                         className="memo-bubble__avatar"
                     />
-                ) : (
-                    <span
-                        role="img"
-                        aria-label={authorName}
-                        className="memo-bubble__avatar memo-bubble__avatar--initials"
-                    >
-                        {authorName
-                            .split(" ")
-                            .map((part) => part[0])
-                            .join("")
-                            .slice(0, 2)
-                            .toUpperCase()}
-                    </span>
                 )}
                 {caption && (
                     <span className="memo-bubble__caption">{caption}</span>

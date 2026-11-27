@@ -23,26 +23,24 @@
     margin-top: 0;
 }
 
-.memo-bubble__avatar {
+/* The author's profile Avatar (ui/Avatar), drawn larger; its picture and colours are unchanged */
+.avatar.memo-bubble__avatar {
     width: 66px;
     height: 66px;
     border-radius: var(--radius-pill);
-    background-color: var(--color-peach);
-    object-fit: cover;
 }
 
-.memo-bubble--compact .memo-bubble__avatar {
+.memo-bubble__avatar .avatar__initials {
+    font-size: var(--font-size-xl);
+}
+
+.memo-bubble--compact .avatar.memo-bubble__avatar {
     width: var(--space-12);
     height: var(--space-12);
 }
 
-.memo-bubble__avatar--initials {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: var(--color-lime);
-    color: var(--color-navy);
-    font-weight: var(--font-weight-semibold);
+.memo-bubble--compact .memo-bubble__avatar .avatar__initials {
+    font-size: var(--font-size-base);
 }
 
 .memo-bubble__caption {
@@ -103,8 +101,16 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    width: 66px;
+    height: 66px;
+    border-radius: var(--radius-pill);
     background-color: var(--color-navy);
     color: var(--color-lime);
+}
+
+.memo-bubble--compact .memo-bubble__avatar--robot {
+    width: var(--space-12);
+    height: var(--space-12);
 }
 
 .memo-bubble__avatar--robot svg {

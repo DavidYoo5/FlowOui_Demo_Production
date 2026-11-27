@@ -7,8 +7,9 @@ import "./Avatar.css";
 //   src   picture URL (profiles.avatar_url), or "" / undefined for initials
 //   name  the person's name, for the initials and the alt text
 //   size  "md" (40px, default) | "lg" (96px, profile page)  → .avatar--lg
-export function Avatar({ src, name = "", size = "md", className }) {
-    const pixels = size === "lg" ? 96 : 40;
+//   pixels  the image resolution to load, when `className` draws it at another size (memo bubbles)
+export function Avatar({ src, name = "", size = "md", pixels, className }) {
+    pixels ??= size === "lg" ? 96 : 40;
     const initials =
         name
             .trim()
