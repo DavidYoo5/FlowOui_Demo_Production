@@ -45,7 +45,7 @@
 }
 
 /* Modifier: in a filter bar (search + drop-downs): soft border and smaller text, so the filters
-   sit quietly above the content. The chosen option is dark; "All …" (empty value) stays muted. */
+   sit quietly above the content. Every choice, "All …" included, is the same dark text. */
 .select--filter .select__control {
     border-color: var(--color-border);
     font-size: var(--font-size-sm);
@@ -54,10 +54,6 @@
 
 .select--filter .select__control:hover {
     border-color: var(--color-secondary-border);
-}
-
-.select--filter .select__control:has(option[value=""]:checked) {
-    color: var(--color-muted-foreground);
 }
 
 .select--filter .select__icon {
