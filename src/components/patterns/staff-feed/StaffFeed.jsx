@@ -220,13 +220,17 @@ export function StaffFeed({
                         name: "client",
                         label: "Clients",
                         value: client,
+                        // Just All / Assigned to me (search finds one client). A link from a
+                        // client's page (?client=<id>) adds that client, so the drop-down says so.
                         options: [
                             { value: "", label: "All clients" },
                             { value: "me", label: "Assigned to me" },
-                            ...clients.map((client) => ({
-                                value: client.id,
-                                label: clientName(client),
-                            })),
+                            ...clients
+                                .filter((c) => c.id === clientId)
+                                .map((c) => ({
+                                    value: c.id,
+                                    label: clientName(c),
+                                })),
                         ],
                     },
                 ]}
