@@ -1,0 +1,89 @@
+/*
+ * Feedback motion: things that appear because something happened (a message, a new item, a
+ * finished upload) or that show progress. Each runs when the element is added to the page.
+ */
+
+@media (prefers-reduced-motion: no-preference) {
+    /* ---- Red "new" dot: pings three times so it's noticed, then rests ---- */
+    .unread-dot {
+        position: relative;
+    }
+
+    .unread-dot::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background-color: inherit;
+        animation: motion-ping 1.4s var(--motion-ease-out) 3;
+        pointer-events: none;
+    }
+
+    /* ---- Banners (errors, success, info) drop in ---- */
+    .form-message {
+        animation: motion-settle var(--motion-base) var(--motion-ease-out);
+    }
+
+    /* ---- Dialogs (memos, Request changes) ---- */
+    .memo-dialog[open] {
+        animation: motion-scale-in var(--motion-base) var(--motion-ease-out);
+    }
+
+    .memo-dialog[open]::backdrop {
+        animation: motion-fade-in var(--motion-base) var(--motion-ease-out);
+    }
+
+    /* ---- Memo speech bubbles grow from the avatar's side ---- */
+    .memo-bubble__body {
+        transform-origin: left bottom;
+        animation: motion-scale-in var(--motion-base) var(--motion-ease-out)
+            backwards;
+        animation-delay: 60ms;
+    }
+
+    .memo-bubble--right .memo-bubble__body {
+        transform-origin: right bottom;
+    }
+
+    /* ---- Progress fills sweep in from the left ---- */
+    .progress-bar__fill {
+        animation: motion-reveal-x 900ms var(--motion-ease-in-out) backwards;
+        animation-delay: 150ms;
+    }
+
+    /* ---- Done moments: check marks pop in ---- */
+    .checklist-item__submitted-check,
+    .updates-feed__check {
+        animation: motion-pop 420ms var(--motion-ease-spring) backwards;
+        animation-delay: 100ms;
+    }
+
+    /* ---- Unread / new feed items glow once so they stand out ---- */
+    .updates-feed__item--unread {
+        animation:
+            motion-settle var(--motion-base) var(--motion-ease-out) backwards,
+            motion-highlight 1.6s var(--motion-ease-out) 300ms;
+    }
+
+    /* ---- AI findings: the panel and each finding arrive in turn ---- */
+    .ai-findings__section,
+    .ai-findings__note,
+    .ai-findings__actions {
+        animation: motion-settle var(--motion-base) var(--motion-ease-out)
+            backwards;
+    }
+
+    .ai-findings__section:nth-of-type(2) {
+        animation-delay: calc(var(--motion-stagger) * 1);
+    }
+
+    .ai-findings__section:nth-of-type(3) {
+        animation-delay: calc(var(--motion-stagger) * 2);
+    }
+
+    .ai-findings__section:nth-of-type(n + 4),
+    .ai-findings__note,
+    .ai-findings__actions {
+        animation-delay: calc(var(--motion-stagger) * 3);
+    }
+}

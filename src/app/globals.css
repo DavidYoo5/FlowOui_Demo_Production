@@ -7,3 +7,9 @@
  */
 @import "../styles/tokens.css";
 @import "../styles/base.css";
+
+/* Motion: animations and hover/press effects (off when the device asks for reduced motion) */
+@import "../styles/motion/motion.css";
+@import "../styles/motion/page-motion.css";
+@import "../styles/motion/interaction-motion.css";
+@import "../styles/motion/feedback-motion.css";
