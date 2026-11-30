@@ -183,7 +183,11 @@ export default async function ReviewIntakePage({ params, searchParams }) {
                             Case summary and all {INTAKE_CATEGORIES.length}{" "}
                             sections
                         </p>
-                        <DownloadButton href={ROUTES.staff.intakePdf(clientId)}>
+                        {/* Small and full width so they fit the narrow guidance column */}
+                        <DownloadButton
+                            href={ROUTES.staff.intakePdf(clientId)}
+                            className="button--sm button--full-width"
+                        >
                             Download CIF
                         </DownloadButton>
                         <p className="review-tip__note">
@@ -192,6 +196,7 @@ export default async function ReviewIntakePage({ params, searchParams }) {
                         </p>
                         <DownloadButton
                             href={ROUTES.staff.casePackage(clientId)}
+                            className="button--sm button--full-width"
                         >
                             Download case package
                         </DownloadButton>
