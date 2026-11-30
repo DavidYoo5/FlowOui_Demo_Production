@@ -52,7 +52,7 @@ function aiCheckFor(row, scan) {
             tone: "warning",
         };
     }
-    return { label: "No issues detected", tone: "success" };
+    return { label: "No issues", tone: "success" };
 }
 
 // What the AI review assistant says, from the documents waiting for review and their saved AI

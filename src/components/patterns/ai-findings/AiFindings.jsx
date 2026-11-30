@@ -130,7 +130,7 @@ export function AiFindings({ documentId, scan, canScan, autoScan, about }) {
                 {issues.length} possible issue{issues.length === 1 ? "" : "s"}
             </StatusPill>
         ) : (
-            <StatusPill tone="success">No issues detected</StatusPill>
+            <StatusPill tone="success">No issues</StatusPill>
         );
 
     return (
