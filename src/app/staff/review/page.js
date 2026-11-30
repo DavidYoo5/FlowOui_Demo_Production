@@ -28,20 +28,37 @@ export const metadata = { title: "Review queue · FlowOui Staff" };
 
 const plural = (count, word) => `${count} ${word}${count === 1 ? "" : "s"}`;
 
+// A finding = a finished AI check with at least one issue that staff haven't dismissed.
+const issueCount = (scan) => scan?.result?.issues?.length ?? 0;
+const hasFinding = (scan) =>
+    scan?.status === "done" &&
+    scan.decision !== "dismissed" &&
+    issueCount(scan) > 0;
+
+// The AI check column for one row: { label, tone } for a StatusPill, or null for a dash.
+// The check runs when staff open a document, so a waiting document may not have one yet.
+function aiCheckFor(row, scan) {
+    if (row.kind !== "document") return null; // intakes aren't checked by AI
+    if (!scan)
+        return row.pending ? { label: "Not checked yet", tone: "muted" } : null;
+    if (scan.status === "failed")
+        return { label: "Couldn't check", tone: "muted" };
+    if (scan.decision === "dismissed")
+        return { label: "Finding dismissed", tone: "muted" };
+    if (hasFinding(scan)) {
+        const n = issueCount(scan);
+        return {
+            label: n === 1 ? "Possible issue" : `${n} possible issues`,
+            tone: "warning",
+        };
+    }
+    return { label: "No issues detected", tone: "success" };
+}
+
 // What the AI review assistant says, from the documents waiting for review and their saved AI
-// checks (document_scans). The check runs when staff open a document, so some may not have one yet.
-// A finding = a finished check with at least one issue that staff haven't dismissed.
-function assistantFor(pendingDocs, scans) {
-    const scanFor = (row) =>
-        scans.find((s) => `doc-${s.document_id}` === row.id);
-    const flagged = pendingDocs.filter((row) => {
-        const scan = scanFor(row);
-        return (
-            scan?.status === "done" &&
-            scan.decision !== "dismissed" &&
-            (scan.result?.issues?.length ?? 0) > 0
-        );
-    });
+// checks (document_scans).
+function assistantFor(pendingDocs, scanFor) {
+    const flagged = pendingDocs.filter((row) => hasFinding(scanFor(row)));
     const unchecked = pendingDocs.filter((row) => !scanFor(row)).length;
     const name = (row) =>
         `${firstName(row.client.full_name) || "A client"}'s ${row.title.toLowerCase()}`;
@@ -116,22 +133,26 @@ export default async function ReviewQueuePage({ searchParams }) {
     const { supabase, user } = await requireRole("staff");
     const staff = await listStaff(supabase);
     const rows = await listReviewItems(supabase, staff);
-    // The AI assistant: saved AI checks of every document waiting for review (read only)
-    const pendingDocs = rows.filter(
-        (row) => row.kind === "document" && row.pending,
-    );
-    const scans = pendingDocs.length
+    // Saved AI checks of every document in the queue (read only): for the assistant and the
+    // AI check column
+    const documentRows = rows.filter((row) => row.kind === "document");
+    const scans = documentRows.length
         ? ((
               await supabase
                   .from("document_scans")
                   .select("document_id, status, result, decision")
                   .in(
                       "document_id",
-                      pendingDocs.map((row) => row.id.replace(/^doc-/, "")),
+                      documentRows.map((row) => row.id.replace(/^doc-/, "")),
                   )
           ).data ?? [])
         : [];
-    const assistant = assistantFor(pendingDocs, scans);
+    const scansByRow = new Map(
+        scans.map((scan) => [`doc-${scan.document_id}`, scan]),
+    );
+    const scanFor = (row) => scansByRow.get(row.id);
+    const pendingDocs = documentRows.filter((row) => row.pending);
+    const assistant = assistantFor(pendingDocs, scanFor);
     const filters = { type, assigned, sort, search: q, me: user.id };
     const shown = filterReviewItems(rows, { ...filters, tab });
     const pendingCount = filterReviewItems(rows, {
@@ -156,15 +177,17 @@ export default async function ReviewQueuePage({ searchParams }) {
 
     const reviewed = tab === "reviewed";
     const columns = [
-        { key: "client", header: "Client / application", width: "18%" },
-        { key: "submission", header: "Submission", width: "24%" },
+        { key: "client", header: "Client / application", width: "17%" },
+        { key: "submission", header: "Submission", width: "20%" },
         { key: "when", header: reviewed ? "Reviewed" : "Received" },
         { key: "assigned", header: "Assigned to" },
-        { key: "status", header: "Status", width: "16%" },
-        { key: "action", header: "Action", width: "17%" },
+        { key: "status", header: "Status", width: "14%" },
+        { key: "aiCheck", header: "AI check", width: "14%" },
+        { key: "action", header: "Action", width: "15%" },
     ];
     const tableRows = shown.map((row) => {
         const status = QUEUE_STATUS[row.status];
+        const aiCheck = aiCheckFor(row, scanFor(row));
         return {
             id: row.id,
             client: (
@@ -190,6 +213,11 @@ export default async function ReviewQueuePage({ searchParams }) {
                 : ago(row.receivedAt),
             assigned: row.assignedTo === user.id ? "You" : row.assignedName,
             status: <StatusPill tone={status.tone}>{status.label}</StatusPill>,
+            aiCheck: aiCheck ? (
+                <StatusPill tone={aiCheck.tone}>{aiCheck.label}</StatusPill>
+            ) : (
+                <span className="staff-page__muted">—</span>
+            ),
             action: (
                 <TextLink href={row.href}>
                     {row.action}
