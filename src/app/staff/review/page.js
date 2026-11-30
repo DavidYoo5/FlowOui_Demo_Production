@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { PageHeader } from "@/components/layouts/page-header/PageHeader";
+import { AiAssistant } from "@/components/patterns/ai-assistant/AiAssistant";
 import { CustomTable } from "@/components/patterns/data-table/CustomTable";
 import { FilterBar } from "@/components/patterns/filter-bar/FilterBar";
 import { ASSIGNED_OPTIONS } from "@/components/patterns/filter-bar/filter-options";
 import { StatusPill } from "@/components/ui/StatusPill";
 import { TextLink } from "@/components/ui/TextLink";
-import { ago } from "@/lib/format";
+import { ago, firstName } from "@/lib/format";
 import { ROUTES } from "@/lib/routes";
 import { requireRole } from "@/lib/session";
 import {
@@ -24,6 +25,51 @@ const SORT_OPTIONS = [
 ];
 
 export const metadata = { title: "Review queue · FlowOui Staff" };
+
+const plural = (count, word) => `${count} ${word}${count === 1 ? "" : "s"}`;
+
+// What the AI review assistant says, from the documents waiting for review and their saved AI
+// checks (document_scans). The check runs when staff open a document, so some may not have one yet.
+// A finding = a finished check with at least one issue that staff haven't dismissed.
+function assistantFor(pendingDocs, scans) {
+    const scanFor = (row) =>
+        scans.find((s) => `doc-${s.document_id}` === row.id);
+    const flagged = pendingDocs.filter((row) => {
+        const scan = scanFor(row);
+        return (
+            scan?.status === "done" &&
+            scan.decision !== "dismissed" &&
+            (scan.result?.issues?.length ?? 0) > 0
+        );
+    });
+    const unchecked = pendingDocs.filter((row) => !scanFor(row)).length;
+    const name = (row) =>
+        `${firstName(row.client.full_name) || "A client"}'s ${row.title.toLowerCase()}`;
+
+    let message;
+    if (pendingDocs.length === 0) {
+        message = "No documents are waiting for review right now.";
+    } else if (flagged.length === 1) {
+        message = `${name(flagged[0])} has a finding for staff to review.`;
+    } else if (flagged.length > 1) {
+        message = `${name(flagged[0])} and ${plural(flagged.length - 1, "more document")} have findings for staff to review.`;
+    } else if (unchecked < pendingDocs.length) {
+        message = "No issues found in the files checked so far.";
+    } else {
+        message = "No files checked yet. Open a document to run the AI check.";
+    }
+
+    return {
+        message,
+        href: flagged[0]?.href,
+        status:
+            pendingDocs.length === 0
+                ? "Nothing to check"
+                : unchecked > 0
+                  ? `${plural(unchecked, "file")} not checked yet`
+                  : "All files checked",
+    };
+}
 
 // What the queue says after a review (?notice=… from app/staff/review/actions.js).
 const NOTICES = {
@@ -70,6 +116,22 @@ export default async function ReviewQueuePage({ searchParams }) {
     const { supabase, user } = await requireRole("staff");
     const staff = await listStaff(supabase);
     const rows = await listReviewItems(supabase, staff);
+    // The AI assistant: saved AI checks of every document waiting for review (read only)
+    const pendingDocs = rows.filter(
+        (row) => row.kind === "document" && row.pending,
+    );
+    const scans = pendingDocs.length
+        ? ((
+              await supabase
+                  .from("document_scans")
+                  .select("document_id, status, result, decision")
+                  .in(
+                      "document_id",
+                      pendingDocs.map((row) => row.id.replace(/^doc-/, "")),
+                  )
+          ).data ?? [])
+        : [];
+    const assistant = assistantFor(pendingDocs, scans);
     const filters = { type, assigned, sort, search: q, me: user.id };
     const shown = filterReviewItems(rows, { ...filters, tab });
     const pendingCount = filterReviewItems(rows, {
@@ -154,6 +216,11 @@ export default async function ReviewQueuePage({ searchParams }) {
                         <p className="review-notice__body">{notice.body}</p>
                     </div>
                 )}
+
+                <AiAssistant
+                    {...assistant}
+                    note="AI checks run when you open a submitted file. Staff decide every document outcome."
+                />
 
                 <FilterBar
                     action={ROUTES.staff.review}
