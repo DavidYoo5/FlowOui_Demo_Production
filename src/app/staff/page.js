@@ -1,12 +1,5 @@
 import Link from "next/link";
-import {
-    ArrowUpRight,
-    BriefcaseBusiness,
-    CalendarCheck,
-    ClipboardCheck,
-    Clock,
-    FileCheck,
-} from "lucide-react";
+import { ArrowUpRight, CalendarCheck, Clock } from "lucide-react";
 import { PageHeader } from "@/components/layouts/page-header/PageHeader";
 import { ClientTable } from "@/components/patterns/client-table/ClientTable";
 import { CustomCard } from "@/components/patterns/custom-card/CustomCard";
@@ -101,19 +94,16 @@ export default async function StaffOverviewPage() {
                     All clients; pending invitations are in "Waiting to join" below. */}
                 <div className="staff-home__stats">
                     <StatsCard
-                        icon={<BriefcaseBusiness />}
                         label="My active cases"
                         value={myClients.length}
                         hint="Clients assigned to you"
                     />
                     <StatsCard
-                        icon={<ClipboardCheck />}
                         label="Awaiting my review"
                         value={myQueue.length}
                         hint="Intakes and documents from your clients"
                     />
                     <StatsCard
-                        icon={<FileCheck />}
                         label="Intakes submitted"
                         value={submitted.length}
                         hint="Clients who sent their intake"
