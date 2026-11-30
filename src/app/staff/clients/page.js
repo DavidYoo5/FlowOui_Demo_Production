@@ -28,6 +28,16 @@ const STATUS_OPTIONS = [
 const text = (value) => (typeof value === "string" ? value : "");
 const plural = (count) => `${count} ${count === 1 ? "client" : "clients"}`;
 
+// The first counter follows the "Assigned to" filter
+const ASSIGNED_COUNTER = {
+    everyone: { label: "Clients", hint: "Everyone with a FlowOui account" },
+    me: { label: "Assigned to me", hint: "Clients you look after" },
+    unassigned: {
+        label: "Not assigned yet",
+        hint: "Clients without a case manager",
+    },
+};
+
 // Every client. Filters in the URL: ?q= (name, email or application number), ?visa=, ?status=,
 // ?assigned=everyone|me|unassigned.
 export default async function StaffClientsPage({ searchParams }) {
@@ -48,6 +58,12 @@ export default async function StaffClientsPage({ searchParams }) {
     const filtered = Boolean(
         search || visa || status || assigned !== "everyone",
     );
+    // First counter: everyone, my clients, or unassigned ones, matching the "Assigned to" filter
+    // (but not the search, visa or status filters)
+    const counter = ASSIGNED_COUNTER[assigned];
+    const assignedCount = all.filter((client) =>
+        matchesClient(client, { assigned, me: user.id }),
+    ).length;
     // Counted over every client, whatever the filters show
     const needsVisa = all.filter((client) => !client.visa_type);
 
@@ -62,9 +78,9 @@ export default async function StaffClientsPage({ searchParams }) {
                 <div className="staff-home__stats staff-home__stats--pair">
                     <StatsCard
                         compact
-                        label="Clients"
-                        value={all.length}
-                        hint="Everyone with a FlowOui account"
+                        label={counter.label}
+                        value={assignedCount}
+                        hint={counter.hint}
                     />
                     <StatsCard
                         compact
