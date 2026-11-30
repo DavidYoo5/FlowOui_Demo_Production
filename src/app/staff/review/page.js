@@ -177,13 +177,13 @@ export default async function ReviewQueuePage({ searchParams }) {
 
     const reviewed = tab === "reviewed";
     const columns = [
-        { key: "client", header: "Client / application", width: "17%" },
-        { key: "submission", header: "Submission", width: "20%" },
+        { key: "client", header: "Client / application", width: "14%" },
+        { key: "submission", header: "Submission", width: "21%" },
         { key: "when", header: reviewed ? "Reviewed" : "Received" },
         { key: "assigned", header: "Assigned to" },
-        { key: "status", header: "Status", width: "14%" },
-        { key: "aiCheck", header: "AI check", width: "14%" },
-        { key: "action", header: "Action", width: "15%" },
+        { key: "status", header: "Status", width: "13%" },
+        { key: "aiCheck", header: "AI check", width: "13%" },
+        { key: "action", header: "Action", width: "17%" },
     ];
     const tableRows = shown.map((row) => {
         const status = QUEUE_STATUS[row.status];
