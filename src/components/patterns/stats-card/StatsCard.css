@@ -50,3 +50,25 @@
     font-size: var(--font-size-sm);
     color: var(--color-muted-foreground);
 }
+
+/* Modifier: slim one-line card. Label and hint on the left, the number on the right,
+   so a row of counts sits above a table without crowding it. */
+.stats-card--compact {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0 var(--space-4);
+    padding: var(--space-4) var(--space-6);
+}
+
+.stats-card--compact .stats-card__label {
+    font-size: var(--font-size-base);
+    line-height: 1.5rem;
+}
+
+.stats-card--compact .stats-card__value {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    font-size: var(--font-size-2xl);
+    line-height: 2rem;
+}

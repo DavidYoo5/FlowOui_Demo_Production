@@ -1,4 +1,3 @@
-import { Tag, Users } from "lucide-react";
 import { PageHeader } from "@/components/layouts/page-header/PageHeader";
 import { InviteClientButton } from "@/components/patterns/invite-button/InviteClientButton";
 import { StatsCard } from "@/components/patterns/stats-card/StatsCard";
@@ -62,13 +61,13 @@ export default async function StaffClientsPage({ searchParams }) {
             <div className="staff-page">
                 <div className="staff-home__stats staff-home__stats--pair">
                     <StatsCard
-                        icon={<Users />}
+                        compact
                         label="Clients"
                         value={all.length}
                         hint="Everyone with a FlowOui account"
                     />
                     <StatsCard
-                        icon={<Tag />}
+                        compact
                         label="Need a visa type"
                         value={needsVisa.length}
                         hint="Filter by “No visa type yet” to find them"
@@ -111,7 +110,7 @@ export default async function StaffClientsPage({ searchParams }) {
                             </TextLink>
                         </>
                     ) : (
-                        `${plural(all.length)}. Highlighted rows don't have a visa type yet.`
+                        "Highlighted rows don't have a visa type yet."
                     )}
                 </p>
                 <ClientTable
