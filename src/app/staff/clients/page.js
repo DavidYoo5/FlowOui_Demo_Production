@@ -1,5 +1,7 @@
+import { Tag, Users } from "lucide-react";
 import { PageHeader } from "@/components/layouts/page-header/PageHeader";
 import { InviteClientButton } from "@/components/patterns/invite-button/InviteClientButton";
+import { StatsCard } from "@/components/patterns/stats-card/StatsCard";
 import { ClientTable } from "@/components/patterns/client-table/ClientTable";
 import { FilterBar } from "@/components/patterns/filter-bar/FilterBar";
 import { ASSIGNED_OPTIONS } from "@/components/patterns/filter-bar/filter-options";
@@ -47,6 +49,8 @@ export default async function StaffClientsPage({ searchParams }) {
     const filtered = Boolean(
         search || visa || status || assigned !== "everyone",
     );
+    // Counted over every client, whatever the filters show
+    const needsVisa = all.filter((client) => !client.visa_type);
 
     return (
         <>
@@ -56,6 +60,20 @@ export default async function StaffClientsPage({ searchParams }) {
                 actions={<InviteClientButton />}
             />
             <div className="staff-page">
+                <div className="staff-home__stats staff-home__stats--pair">
+                    <StatsCard
+                        icon={<Users />}
+                        label="Clients"
+                        value={all.length}
+                        hint="Everyone with a FlowOui account"
+                    />
+                    <StatsCard
+                        icon={<Tag />}
+                        label="Need a visa type"
+                        value={needsVisa.length}
+                        hint="Filter by “No visa type yet” to find them"
+                    />
+                </div>
                 <FilterBar
                     action={ROUTES.staff.clients}
                     search={{

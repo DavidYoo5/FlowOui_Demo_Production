@@ -6,9 +6,6 @@ import {
     ClipboardCheck,
     Clock,
     FileCheck,
-    MailPlus,
-    Tag,
-    Users,
 } from "lucide-react";
 import { PageHeader } from "@/components/layouts/page-header/PageHeader";
 import { ClientTable } from "@/components/patterns/client-table/ClientTable";
@@ -64,16 +61,12 @@ export default async function StaffOverviewPage() {
     const waitingOnClients = myItems
         .filter((item) => item.status === "changes")
         .sort((a, b) => (a.reviewedAt ?? "").localeCompare(b.reviewedAt ?? ""));
-    const waitingClientCount = new Set(
-        waitingOnClients.map((item) => item.client.id),
-    ).size;
     // Every file waiting for an RCIC, whoever looks after it: any RCIC can pick it up.
     const readyForRcic = clients.filter(
         (client) => client.stage.id === "rcic_review",
     );
     const pending = invitations.filter((invite) => invite.status === "pending");
     const submitted = clients.filter((client) => client.intakeSubmittedAt);
-    const needsVisa = clients.filter((client) => !client.visa_type);
 
     const queueRows = myQueue.slice(0, 8).map((item) => ({
         id: item.id,
@@ -104,7 +97,8 @@ export default async function StaffOverviewPage() {
                 subtitle="Have a wonderful day today!"
             />
             <div className="staff-page">
-                {/* Your own work */}
+                {/* Your own work, and intakes ready across the team. Client counts are on
+                    All clients; pending invitations are in "Waiting to join" below. */}
                 <div className="staff-home__stats">
                     <StatsCard
                         icon={<BriefcaseBusiness />}
@@ -119,37 +113,10 @@ export default async function StaffOverviewPage() {
                         hint="Intakes and documents from your clients"
                     />
                     <StatsCard
-                        icon={<Clock />}
-                        label="Waiting on clients"
-                        value={waitingClientCount}
-                        hint="Your clients who owe you changes"
-                    />
-                </div>
-                {/* The whole team */}
-                <div className="staff-home__stats staff-home__stats--team">
-                    <StatsCard
-                        icon={<Users />}
-                        label="Clients"
-                        value={clients.length}
-                        hint="Everyone with a FlowOui account"
-                    />
-                    <StatsCard
                         icon={<FileCheck />}
                         label="Intakes submitted"
                         value={submitted.length}
                         hint="Clients who sent their intake"
-                    />
-                    <StatsCard
-                        icon={<Tag />}
-                        label="Need a visa type"
-                        value={needsVisa.length}
-                        hint="Assign one on the client's page"
-                    />
-                    <StatsCard
-                        icon={<MailPlus />}
-                        label="Pending invitations"
-                        value={pending.length}
-                        hint="Invited but not signed up yet"
                     />
                 </div>
 
@@ -332,25 +299,37 @@ export default async function StaffOverviewPage() {
                             No pending invitations.
                         </p>
                     ) : (
-                        <ul className="staff-page__list">
-                            {pending.slice(0, 6).map((invite) => (
-                                <li
-                                    key={invite.id}
-                                    className="staff-page__list-item"
-                                >
-                                    <span className="client-cell client-cell--start">
-                                        <span>
-                                            {invite.full_name || invite.email}
+                        <>
+                            <p className="staff-page__muted">
+                                {pending.length} pending{" "}
+                                {pending.length === 1
+                                    ? "invitation"
+                                    : "invitations"}
+                                : invited but not signed up yet.
+                            </p>
+                            <ul className="staff-page__list">
+                                {pending.slice(0, 6).map((invite) => (
+                                    <li
+                                        key={invite.id}
+                                        className="staff-page__list-item"
+                                    >
+                                        <span className="client-cell client-cell--start">
+                                            <span>
+                                                {invite.full_name ||
+                                                    invite.email}
+                                            </span>
+                                            <span className="client-cell__email">
+                                                Sent{" "}
+                                                {formatDay(invite.last_sent_at)}
+                                            </span>
                                         </span>
-                                        <span className="client-cell__email">
-                                            Sent{" "}
-                                            {formatDay(invite.last_sent_at)}
-                                        </span>
-                                    </span>
-                                    <StatusPill tone="info">Pending</StatusPill>
-                                </li>
-                            ))}
-                        </ul>
+                                        <StatusPill tone="info">
+                                            Pending
+                                        </StatusPill>
+                                    </li>
+                                ))}
+                            </ul>
+                        </>
                     )}
                 </CustomCard>
             </div>

@@ -56,12 +56,6 @@
     gap: var(--space-4);
 }
 
-/* Team counts: a step smaller titles, so four fit side by side on one line each */
-.staff-home__stats--team .stats-card__label {
-    font-size: var(--font-size-lg);
-    line-height: 1.5rem;
-}
-
 .staff-home__panels {
     display: grid;
     grid-template-columns: 1fr;
@@ -155,8 +149,8 @@ a.client-cell:hover .client-cell__name {
         grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
-    /* The four team counts: two per row until there's room for four */
-    .staff-home__stats--team {
+    /* Two counts (All clients): side by side, no empty third column */
+    .staff-home__stats--pair {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
@@ -168,12 +162,6 @@ a.client-cell:hover .client-cell__name {
 
     .staff-page__columns {
         grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-    }
-}
-
-@media (min-width: 1280px) {
-    .staff-home__stats--team {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 }
 
