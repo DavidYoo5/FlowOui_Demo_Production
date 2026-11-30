@@ -94,7 +94,7 @@ export default async function ReviewIntakePage({ params, searchParams }) {
                 </FormMessage>
             )}
 
-            <div className="review-page">
+            <div className="review-page review-page--intake">
                 <CustomCard>
                     <div>
                         <h2 className="card__title">Intake sections</h2>
@@ -137,7 +137,7 @@ export default async function ReviewIntakePage({ params, searchParams }) {
                     </nav>
                 </CustomCard>
 
-                <CustomCard>
+                <CustomCard className="review-page__answers">
                     <div>
                         <h2 className="card__title">
                             {category.label} details

@@ -418,6 +418,27 @@
     }
 }
 
+/* Review intake, 1024–1279px: three columns squeeze the answers, so the guidance moves under the
+   section list and the answers get the rest of the width */
+@media (min-width: 1024px) and (max-width: 1279px) {
+    .review-page--intake {
+        grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+        /* The answers span both rows; the second row takes their extra height, so the
+           guidance sits right under the section list */
+        grid-template-rows: auto 1fr;
+    }
+
+    .review-page--intake .review-page__answers {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+    }
+
+    .review-page--intake .review-page__guide {
+        grid-column: 1;
+        grid-row: 2;
+    }
+}
+
 /* The "AI suggested draft" label above a prefilled change request */
 .review-dialog__ai {
     display: inline-flex;
