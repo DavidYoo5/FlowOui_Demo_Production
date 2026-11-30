@@ -147,6 +147,7 @@ export default async function ReviewDocumentPage({ params }) {
                             : undefined
                     }
                 />
+                {/* The AI findings sit on the right; the requirement card goes under the upload */}
                 <div className="review-page__side">
                     <AiFindings
                         documentId={documentId}
@@ -157,45 +158,43 @@ export default async function ReviewDocumentPage({ params }) {
                             title: `${clientName} · ${label} / v${version}`,
                         }}
                     />
-                    <CustomCard className="review-page__guide">
-                        <div>
-                            <h2 className="card__title">{label}</h2>
-                            <p className="review-page__muted">{item?.hint}</p>
-                        </div>
-                        {item?.provideItems && (
-                            <ul className="review-list">
-                                {item.provideItems.map((line) => (
-                                    <li key={line}>{line}</li>
-                                ))}
-                            </ul>
-                        )}
-                        {previous?.review_notes && (
-                            <div className="review-tip">
-                                <p className="review-tip__title">
-                                    Previous request
-                                </p>
-                                <p className="review-tip__body">
-                                    {previous.review_notes}
-                                </p>
-                                <p className="review-tip__note">
-                                    {reviewerName(previous.reviewed_by)}
-                                    {previous.reviewed_at &&
-                                        ` · ${ago(previous.reviewed_at)}`}
-                                </p>
-                            </div>
-                        )}
-                        <div>
-                            <p className="review-tip__title">
-                                Check this version
-                            </p>
-                            <ul className="review-list">
-                                {CHECKS.map((line) => (
-                                    <li key={line}>{line}</li>
-                                ))}
-                            </ul>
-                        </div>
-                    </CustomCard>
                 </div>
+                <CustomCard className="review-page__guide review-page__guide--below">
+                    <div>
+                        <h2 className="card__title">{label}</h2>
+                        <p className="review-page__muted">{item?.hint}</p>
+                    </div>
+                    {item?.provideItems && (
+                        <ul className="review-list">
+                            {item.provideItems.map((line) => (
+                                <li key={line}>{line}</li>
+                            ))}
+                        </ul>
+                    )}
+                    {previous?.review_notes && (
+                        <div className="review-tip">
+                            <p className="review-tip__title">
+                                Previous request
+                            </p>
+                            <p className="review-tip__body">
+                                {previous.review_notes}
+                            </p>
+                            <p className="review-tip__note">
+                                {reviewerName(previous.reviewed_by)}
+                                {previous.reviewed_at &&
+                                    ` · ${ago(previous.reviewed_at)}`}
+                            </p>
+                        </div>
+                    )}
+                    <div>
+                        <p className="review-tip__title">Check this version</p>
+                        <ul className="review-list">
+                            {CHECKS.map((line) => (
+                                <li key={line}>{line}</li>
+                            ))}
+                        </ul>
+                    </div>
+                </CustomCard>
             </div>
 
             <div className="review-actions">
