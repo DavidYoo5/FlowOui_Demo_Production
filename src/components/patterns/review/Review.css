@@ -398,6 +398,12 @@
         grid-template-columns: minmax(0, 1fr) minmax(0, 18rem);
     }
 
+    /* Document review: the first row fits the upload; the second row takes any extra height
+       from a tall AI findings card, so no gap opens between the upload and the card under it */
+    .review-page:has(.review-page__side) {
+        grid-template-rows: auto 1fr;
+    }
+
     /* Document review: the AI findings fill the right column, both rows tall */
     .review-page__side {
         grid-column: -2;

@@ -147,18 +147,7 @@ export default async function ReviewDocumentPage({ params }) {
                             : undefined
                     }
                 />
-                {/* The AI findings sit on the right; the requirement card goes under the upload */}
-                <div className="review-page__side">
-                    <AiFindings
-                        documentId={documentId}
-                        scan={scan}
-                        canScan={Boolean(document.storage_path)}
-                        autoScan={pending}
-                        about={{
-                            title: `${clientName} · ${label} / v${version}`,
-                        }}
-                    />
-                </div>
+                {/* The requirement card always comes right under the upload(s) */}
                 <CustomCard className="review-page__guide review-page__guide--below">
                     <div>
                         <h2 className="card__title">{label}</h2>
@@ -195,6 +184,18 @@ export default async function ReviewDocumentPage({ params }) {
                         </ul>
                     </div>
                 </CustomCard>
+                {/* The AI findings: the right-hand column on wide screens, after the requirement on narrow ones */}
+                <div className="review-page__side">
+                    <AiFindings
+                        documentId={documentId}
+                        scan={scan}
+                        canScan={Boolean(document.storage_path)}
+                        autoScan={pending}
+                        about={{
+                            title: `${clientName} · ${label} / v${version}`,
+                        }}
+                    />
+                </div>
             </div>
 
             <div className="review-actions">
