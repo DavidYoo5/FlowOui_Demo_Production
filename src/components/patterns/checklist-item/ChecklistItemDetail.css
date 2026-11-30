@@ -1,0 +1,222 @@
+/* Block: .checklist-item — one document's page */
+.checklist-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+}
+
+.checklist-item__header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.checklist-item__title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+}
+
+.checklist-item__title {
+    font-size: 28px;
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-foreground);
+}
+
+.checklist-item__hint {
+    font-size: var(--font-size-sm);
+    color: var(--color-muted-foreground);
+}
+
+/* Upload / file panel on the left, guidance cards on the right (from 1024px) */
+.checklist-item__layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+}
+
+.checklist-item__main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    min-height: 440px;
+    padding: var(--space-6);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background-color: var(--color-card);
+}
+
+.checklist-item__group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.checklist-item__heading {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-foreground);
+}
+
+/* Buttons pinned to the bottom of the panel */
+.checklist-item__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin-top: auto;
+    padding-top: var(--space-6);
+}
+
+.checklist-item__submitted {
+    display: flex;
+    gap: var(--space-3);
+}
+
+.checklist-item__submitted-check {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: var(--icon-size);
+    height: var(--icon-size);
+    margin-top: var(--space-1);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-lime);
+    color: var(--color-navy);
+}
+
+.checklist-item__submitted-check svg {
+    width: var(--space-3);
+    height: var(--space-3);
+}
+
+.checklist-item__submitted-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.checklist-item__aside {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+/* Mixed onto .card: the last card stretches to the bottom of the column */
+.checklist-item__grow {
+    flex: 1;
+}
+
+.checklist-item__text {
+    font-size: var(--font-size-sm);
+    color: var(--color-foreground);
+}
+
+.checklist-item__bullets {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding-left: 1.25rem;
+    list-style: disc;
+    font-size: var(--font-size-sm);
+    color: var(--color-foreground);
+}
+
+@media (min-width: 1024px) {
+    .checklist-item__layout {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 410px);
+    }
+}
+
+/* Block: .file-card — one file row */
+.file-card {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-3);
+    border-radius: var(--radius-card);
+    background-color: var(--color-secondary);
+}
+
+/* Element: red "PDF" tile */
+.file-card__type {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.75rem;
+    border-radius: 0.25rem;
+    background-color: color-mix(in srgb, var(--color-coral) 15%, transparent);
+    color: var(--color-coral);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+}
+
+.file-card__text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.file-card__name {
+    overflow: hidden;
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-foreground);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.file-card__meta {
+    font-size: 13px;
+    color: var(--color-muted-foreground);
+}
+
+.file-card__remove {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--space-8);
+    height: var(--space-8);
+    border-radius: var(--radius-pill);
+    color: var(--color-muted-foreground);
+}
+
+.file-card__remove:hover {
+    background-color: var(--color-card);
+}
+
+.file-card__remove svg {
+    width: var(--icon-size-sm);
+    height: var(--icon-size-sm);
+}
+
+/* Mixed onto .status-pill (ui/StatusPill) */
+.file-card__badge {
+    margin-right: var(--space-3);
+}
+
+/* Block: .check-list — guidance with blue ticks */
+.check-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    font-size: var(--font-size-sm);
+    color: var(--color-foreground);
+}
+
+.check-list__item {
+    display: flex;
+    gap: var(--space-3);
+}
+
+.check-list__icon {
+    flex-shrink: 0;
+    width: 0.875rem;
+    height: 0.875rem;
+    margin-top: 2px;
+    color: var(--color-primary);
+}

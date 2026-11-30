@@ -1,0 +1,57 @@
+/* Block: .staff-feed — staff-only extras on top of the .updates-feed styles (StaffFeed.jsx) */
+
+/* Element: "Showing filtered results. Clear filters" under the filters */
+.staff-feed__filter-note {
+    font-size: var(--font-size-sm);
+    color: var(--color-muted-foreground);
+}
+
+/* Element: picture + name of the client a card is about */
+.staff-feed__client {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    width: fit-content;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-primary);
+}
+
+.staff-feed__client:hover .staff-feed__client-name {
+    text-decoration: underline;
+}
+
+/* Element: reply box inside a memo card */
+.staff-feed__reply {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+/* Element: New memo form (mixed onto .form) */
+.staff-feed__new {
+    gap: var(--space-4);
+    padding: 1.25rem var(--space-6);
+    border: 1px solid color-mix(in srgb, var(--color-primary) 40%, transparent);
+    border-radius: var(--radius-card);
+    background-color: var(--color-card);
+}
+
+.staff-feed__new-title {
+    font-size: var(--font-size-xl);
+    line-height: 1.75rem;
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-foreground);
+}
+
+.staff-feed__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4) var(--space-6);
+}
+
+@media (min-width: 768px) {
+    .staff-feed__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

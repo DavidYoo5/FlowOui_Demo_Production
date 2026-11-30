@@ -1,0 +1,22 @@
+/* Block: .invitation-actions — Resend / Revoke in an invitations table row */
+.invitation-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-1);
+}
+
+.invitation-actions__buttons {
+    display: flex;
+    gap: var(--space-4);
+}
+
+.invitation-actions__message {
+    max-width: 16rem;
+    font-size: var(--font-size-xs);
+    color: var(--color-muted-foreground);
+}
+
+.invitation-actions__message--error {
+    color: var(--color-destructive);
+}

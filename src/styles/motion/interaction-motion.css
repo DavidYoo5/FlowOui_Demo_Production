@@ -1,0 +1,113 @@
+/*
+ * Interaction motion: small responses to hovering, pressing and dragging.
+ * Each rule only adds movement; colours stay in the component's own stylesheet. Where a component
+ * already has a transition, the list is repeated here with transform added, so nothing is lost.
+ * Those rules start with :root so they win over the component's own rule, which loads later.
+ */
+
+@media (prefers-reduced-motion: no-preference) {
+    /* ---- Buttons: press down slightly ---- */
+    :root .button {
+        transition:
+            background-color var(--transition-fast),
+            border-color var(--transition-fast),
+            color var(--transition-fast),
+            transform var(--motion-fast) var(--motion-ease-out);
+    }
+
+    .button:active {
+        transform: scale(0.97);
+    }
+
+    /* The Updates & Memo feed's own pill buttons */
+    :root .updates-feed__button {
+        transition:
+            background-color var(--transition-fast),
+            transform var(--motion-fast) var(--motion-ease-out);
+    }
+
+    .updates-feed__button:active {
+        transform: scale(0.97);
+    }
+
+    /* ---- Links: icons nudge in the direction they point ---- */
+    .text-link svg,
+    .updates-feed__button-icon,
+    .section-row__arrow {
+        transition: transform var(--motion-fast) var(--motion-ease-out);
+    }
+
+    .text-link:hover svg,
+    .updates-feed__button:hover .updates-feed__button-icon {
+        transform: translate(2px, -2px);
+    }
+
+    .section-row:hover .section-row__arrow {
+        transform: translateX(3px);
+    }
+
+    /* Back links point left */
+    .back-link__icon {
+        transition: transform var(--motion-fast) var(--motion-ease-out);
+    }
+
+    .back-link:hover .back-link__icon {
+        transform: translateX(-3px);
+    }
+
+    /* ---- Sidebar: the icon leans in on hover ---- */
+    .side-nav__icon {
+        transition: transform var(--motion-fast) var(--motion-ease-out);
+    }
+
+    .side-nav__link:hover .side-nav__icon {
+        transform: translateX(2px);
+    }
+
+    /* The lime "you are here" pill settles in when you arrive on a page */
+    .side-nav__link--active {
+        animation: motion-scale-in var(--motion-base) var(--motion-ease-out);
+    }
+
+    /* ---- Cards that are links: lift with a soft shadow ---- */
+    :root .progress-card--link {
+        transition:
+            border-color var(--transition-fast),
+            transform var(--motion-base) var(--motion-ease-out),
+            box-shadow var(--motion-base) var(--motion-ease-out);
+    }
+
+    .progress-card--link:hover {
+        transform: translateY(var(--motion-lift));
+        box-shadow: 0 8px 20px 0 rgb(19 41 61 / 0.08);
+    }
+
+    /* ---- Upload drop zone: invites the file ---- */
+    .upload-card {
+        transition:
+            border-color var(--motion-base) var(--motion-ease-out),
+            background-color var(--motion-base) var(--motion-ease-out);
+    }
+
+    .upload-card:hover {
+        border-color: var(--color-primary);
+        background-color: var(--color-card);
+    }
+
+    .upload-card__icon {
+        transition: transform var(--motion-base) var(--motion-ease-out);
+    }
+
+    .upload-card:hover .upload-card__icon {
+        transform: translateY(-3px);
+    }
+
+    /* ---- Dialog close button turns a quarter ---- */
+    .memo-dialog__close svg {
+        transition: transform var(--motion-base) var(--motion-ease-out);
+    }
+
+    .memo-dialog__close:hover svg {
+        transform: rotate(90deg);
+    }
+}

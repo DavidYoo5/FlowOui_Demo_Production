@@ -1,0 +1,19 @@
+/* Block: .application-info — visa type, due date and application number (ApplicationInfo.jsx) */
+.application-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    font-size: var(--font-size-sm);
+    color: var(--color-foreground);
+}
+
+.application-info__row {
+    display: flex;
+    gap: var(--space-1);
+}
+
+.application-info__hint {
+    margin-top: var(--space-2);
+    font-size: var(--font-size-xs);
+    color: var(--color-muted-foreground);
+}

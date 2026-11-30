@@ -1,0 +1,237 @@
+/* Staff pages (app/staff/**). Blocks: .staff-page, .staff-home, .client-cell, .client-person, .staff-intake */
+
+/* Block: .staff-page — cards stacked 16px apart */
+.staff-page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+/* Two columns from 1024px (wide left, narrow right) */
+.staff-page__columns {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+    align-items: start;
+}
+
+/* "Intake ........ 45%" line above a progress bar */
+.staff-page__meter-label {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+}
+
+.staff-page__muted {
+    font-size: var(--font-size-sm);
+    color: var(--color-muted-foreground);
+}
+
+/* Short list of rows inside a card (pending invitations on the overview) */
+.staff-page__list {
+    display: flex;
+    flex-direction: column;
+}
+
+.staff-page__list-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-3) 0;
+    border-top: 1px solid var(--color-border);
+    font-size: var(--font-size-sm);
+}
+
+.staff-page__list-item:first-child {
+    border-top: 0;
+}
+
+/* Block: .staff-home — the staff Overview: count tiles, then two side-by-side panels */
+.staff-home__stats {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+}
+
+.staff-home__panels {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+}
+
+/* The panel titles' icons sit in a small pale-lime square */
+.staff-home__panel .card__icon {
+    display: inline-flex;
+    padding: 6px;
+    border-radius: var(--space-2);
+    background-color: var(--color-lime);
+    color: var(--color-foreground);
+}
+
+.staff-home__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+}
+
+/* Element: one client in a panel: name, what it's about, a link */
+.staff-home__item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-1);
+    font-size: var(--font-size-sm);
+}
+
+.staff-home__item .text-link {
+    margin-top: var(--space-3);
+}
+
+.staff-home__name {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-foreground);
+}
+
+/* Block: .client-cell — name over email, centred like the rest of a table row */
+.client-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+/* Modifier: text lines up on the left, for lists outside tables */
+.client-cell--start {
+    align-items: flex-start;
+    text-align: left;
+}
+
+.client-cell__name {
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-primary);
+}
+
+a.client-cell:hover .client-cell__name {
+    text-decoration: underline;
+}
+
+.client-cell__email {
+    overflow: hidden;
+    max-width: 100%;
+    font-size: var(--font-size-xs);
+    color: var(--color-muted-foreground);
+    text-overflow: ellipsis;
+}
+
+/* Small "45%" bar in a table cell */
+.staff-progress {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.staff-progress .progress-bar {
+    flex: 1;
+}
+
+.staff-progress__value {
+    min-width: 2.5rem;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+}
+
+@media (min-width: 768px) {
+    .staff-home__stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    /* Two counts (All clients): side by side, no empty third column */
+    .staff-home__stats--pair {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1024px) {
+    .staff-home__panels {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .staff-page__columns {
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    }
+}
+
+/* Block: .staff-intake — one intake section on the staff client page, opens on click */
+.staff-intake {
+    border-top: 1px solid var(--color-border);
+}
+
+.staff-intake:first-of-type {
+    border-top: 0;
+}
+
+.staff-intake__summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-4) 0;
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-foreground);
+    cursor: pointer;
+}
+
+.staff-intake__summary:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+    border-radius: var(--space-1);
+}
+
+.staff-intake__steps {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding-bottom: var(--space-4);
+}
+
+/* Block: .client-person — a client's picture (or initials) beside their name and email.
+   Centred as a whole in table cells; the text lines up on the left next to the picture. */
+.client-person {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    max-width: 100%;
+    min-width: 0;
+    text-align: left;
+}
+
+a.client-person:hover .client-cell__name {
+    text-decoration: underline;
+}
+
+/* Modifier: the staff client page's header — big picture beside the page title, with the same
+   room above it (under the "Clients" back link) as below it */
+.client-person--header {
+    display: flex;
+    gap: var(--space-6);
+    margin-top: var(--space-6);
+    margin-bottom: var(--space-6);
+}
+
+/* Element: the name + email beside the picture (mixed onto .client-cell); can shrink, so a long
+   email shortens with … instead of widening the column */
+.client-person__text {
+    min-width: 0;
+}
+
+/* Element: the page header beside the big picture (mixed onto .page-header); the wrapper adds
+   the space below */
+/* .page-header.client-person__header: two classes, so this wins over .page-header's own margin whichever
+   stylesheet loads first (the dev server and the build can load them in a different order) */
+.page-header.client-person__header {
+    margin-bottom: 0;
+}

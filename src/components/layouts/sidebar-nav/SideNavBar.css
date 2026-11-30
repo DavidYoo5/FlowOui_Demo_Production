@@ -1,0 +1,148 @@
+/* Block: .side-nav — navy rounded column; a wrapping row of links below 1024px */
+.side-nav {
+    display: flex;
+    flex-shrink: 0;
+    flex-direction: column;
+    gap: var(--space-6);
+    padding: var(--space-8) 14px;
+    border-radius: var(--radius-panel);
+    background-color: var(--color-sidebar);
+    color: var(--color-sidebar-foreground);
+}
+
+/* Logo with the account label under it */
+.side-nav__brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+    /* Same left inset as the links' icons (.side-nav__link), so logo, label and icons line up */
+    padding-left: 14px;
+}
+
+.side-nav__logo {
+    align-self: flex-start;
+}
+
+/* Element: "Client account" / "Staff account" — small and faded, just enough to tell them apart */
+.side-nav__account {
+    font-size: 0.625rem; /* 10px */
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-icon-muted);
+}
+
+.side-nav__list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+}
+
+/* Element: a nav link (also used for the Sign Out button) — 48px pill, icon + label */
+.side-nav__link {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    width: 100%;
+    height: var(--control-height);
+    padding: 0 var(--space-3) 0 14px;
+    border-radius: var(--radius-pill);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    text-align: left;
+    white-space: nowrap;
+    transition: background-color var(--transition-fast);
+}
+
+.side-nav__link:hover {
+    background-color: var(--color-sidebar-hover);
+}
+
+.side-nav__link:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+}
+
+/* Modifier: the page you're on (lime pill) */
+.side-nav__link--active,
+.side-nav__link--active:hover {
+    background-color: var(--color-sidebar-primary);
+    color: var(--color-sidebar-primary-foreground);
+}
+
+.side-nav__icon {
+    flex-shrink: 0;
+    width: var(--icon-size);
+    height: var(--icon-size);
+    color: var(--color-icon-muted);
+}
+
+.side-nav__link--active .side-nav__icon {
+    color: var(--color-sidebar-primary-foreground);
+}
+
+.side-nav__divider {
+    border-color: var(--color-muted-foreground);
+}
+
+/* Element: the signed-in user at the bottom — picture, name and (staff) role; links to My Profile */
+.side-nav__user {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-width: 0;
+    padding: var(--space-2);
+    border-radius: var(--radius-card);
+    transition: background-color var(--transition-fast);
+}
+
+.side-nav__user:hover {
+    background-color: var(--color-sidebar-hover);
+}
+
+.side-nav__user:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+}
+
+.side-nav__user-text {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.side-nav__user-name {
+    overflow: hidden;
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.side-nav__user-role {
+    font-size: var(--font-size-xs);
+    color: var(--color-icon-muted);
+}
+
+@media (min-width: 1024px) {
+    /* Pinned to the bottom of the column */
+    .side-nav__user {
+        margin-top: auto;
+    }
+
+    .side-nav {
+        position: sticky;
+        top: var(--space-8);
+        width: var(--sidebar-width);
+        height: calc(100dvh - 4rem);
+    }
+
+    .side-nav__list {
+        flex-direction: column;
+    }
+
+    .side-nav__divider {
+        margin: 0 6px;
+    }
+}

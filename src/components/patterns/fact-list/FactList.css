@@ -1,0 +1,23 @@
+/* Block: .fact-list — read-only label / value pairs (FactList.jsx) */
+.fact-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+    font-size: var(--font-size-sm);
+}
+
+.fact-list__label {
+    color: var(--color-muted-foreground);
+}
+
+.fact-list__value {
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-foreground);
+    overflow-wrap: anywhere;
+}
+
+@media (min-width: 768px) {
+    .fact-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

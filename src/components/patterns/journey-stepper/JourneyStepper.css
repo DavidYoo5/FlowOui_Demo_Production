@@ -1,0 +1,45 @@
+/* Block: .journey — horizontal step checkpoints */
+.journey {
+    display: flex;
+    align-items: flex-start;
+}
+
+.journey__step {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    min-width: 5rem;
+}
+
+/* Element: line to the next step, from this mark's centre */
+.journey__line {
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    width: 100%;
+    height: 2px;
+    background-color: var(--color-track);
+}
+
+.journey__line--done {
+    background-color: var(--color-lime);
+}
+
+.journey__mark {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+}
+
+.journey__label {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    white-space: nowrap;
+    color: var(--color-foreground);
+}

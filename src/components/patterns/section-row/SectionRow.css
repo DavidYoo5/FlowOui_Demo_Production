@@ -1,0 +1,72 @@
+/* Block: .section-row — one linked intake section, 80px tall with a bottom rule */
+.section-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    height: 5rem;
+    border-bottom: 1px solid var(--color-border);
+    transition: background-color var(--transition-fast);
+}
+
+.section-row:hover {
+    background-color: color-mix(
+        in srgb,
+        var(--color-secondary) 40%,
+        transparent
+    );
+}
+
+/* Element: round number badge (a lime check once complete) */
+.section-row__number {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: var(--space-8);
+    height: var(--space-8);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-secondary);
+    color: var(--color-muted-foreground);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+}
+
+.section-row--complete .section-row__number {
+    background-color: var(--color-lime);
+}
+
+.section-row__check {
+    width: var(--icon-size-sm);
+    height: var(--icon-size-sm);
+}
+
+.section-row__text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.section-row__title {
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-foreground);
+}
+
+.section-row__status {
+    font-size: var(--font-size-sm);
+    color: var(--color-muted-foreground);
+}
+
+.section-row__arrow {
+    width: var(--icon-size-sm);
+    height: var(--icon-size-sm);
+    margin-right: var(--space-2);
+    color: var(--color-primary);
+}
+
+.section-row__arrow--chevron {
+    width: var(--icon-size);
+    height: var(--icon-size);
+}

@@ -1,0 +1,39 @@
+/* Block: .request-note — a change the case team asked for, beside the answer (peach tint) */
+.request-note {
+    display: flex;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid color-mix(in srgb, var(--color-coral) 40%, transparent);
+    border-radius: var(--radius-card);
+    background-color: var(--color-peach);
+    color: var(--color-foreground);
+}
+
+.request-note__icon {
+    flex-shrink: 0;
+    width: var(--icon-size);
+    height: var(--icon-size);
+    margin-top: 2px;
+    color: var(--color-destructive);
+}
+
+.request-note__text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: var(--font-size-sm);
+}
+
+.request-note__title {
+    font-weight: var(--font-weight-semibold);
+}
+
+.request-note__message {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.request-note__meta {
+    font-size: var(--font-size-xs);
+    color: var(--color-muted-foreground);
+}

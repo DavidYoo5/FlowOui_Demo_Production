@@ -1,0 +1,61 @@
+/* Block: .form-message — tinted banner with an icon (FormMessage.jsx) */
+.form-message {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-4) 1.25rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius-card);
+    font-size: var(--font-size-sm);
+    line-height: 1.25rem;
+    color: var(--color-foreground);
+}
+
+.form-message--error {
+    border-color: var(--color-coral);
+    background-color: color-mix(in srgb, var(--color-coral) 10%, transparent);
+}
+
+.form-message--success {
+    border-color: var(--color-lime-border);
+    background-color: var(--color-lime-tint);
+}
+
+.form-message--info {
+    border-color: var(--color-sky-soft);
+    background-color: var(--color-sky-tint);
+}
+
+.form-message__icon {
+    flex-shrink: 0;
+    width: var(--icon-size);
+    height: var(--icon-size);
+}
+
+.form-message--error .form-message__icon {
+    color: var(--color-destructive);
+}
+
+.form-message--success .form-message__icon {
+    color: var(--color-ocean);
+}
+
+.form-message--info .form-message__icon {
+    color: var(--color-primary);
+}
+
+.form-message__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.form-message__body a {
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-primary);
+}
+
+.form-message__body a:hover {
+    text-decoration: underline;
+}

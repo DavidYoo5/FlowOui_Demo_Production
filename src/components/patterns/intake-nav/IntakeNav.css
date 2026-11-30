@@ -1,0 +1,151 @@
+/* Block: .intake-nav — white card listing intake sections and their steps */
+.intake-nav {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: 18px;
+    background-color: var(--color-card);
+}
+
+.intake-nav__intro {
+    padding: var(--space-2) var(--space-2) 0;
+}
+
+.intake-nav__title {
+    font-size: var(--font-size-xl);
+    line-height: 1.75rem;
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-foreground);
+}
+
+.intake-nav__count {
+    font-size: var(--font-size-base);
+    color: var(--color-muted-foreground);
+}
+
+.intake-nav__sections {
+    display: flex;
+    flex-direction: column;
+}
+
+.intake-nav__section {
+    border-bottom: 1px solid var(--color-border);
+}
+
+.intake-nav__section:last-child {
+    border-bottom: 0;
+}
+
+/* Element: the clickable section row */
+.intake-nav__summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--control-height);
+    padding: 0 var(--space-3);
+    border-radius: var(--radius-card);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-foreground);
+    list-style: none;
+    cursor: pointer;
+}
+
+.intake-nav__summary::-webkit-details-marker {
+    display: none;
+}
+
+.intake-nav__summary--current {
+    background-color: var(--color-secondary);
+}
+
+.intake-nav__progress {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-regular);
+    color: var(--color-muted-foreground);
+}
+
+.intake-nav__chevron {
+    width: var(--icon-size-sm);
+    height: var(--icon-size-sm);
+    color: var(--color-foreground);
+    transition: transform var(--transition-fast);
+}
+
+.intake-nav__details[open] .intake-nav__chevron {
+    transform: rotate(180deg);
+}
+
+.intake-nav__steps {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding: var(--space-2) 0 var(--space-2) 1.25rem;
+}
+
+/* Element: one step link */
+.intake-nav__step {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 38px;
+    padding: 0 var(--space-2);
+    border-radius: 20px;
+    font-size: var(--font-size-sm);
+    color: var(--color-foreground);
+}
+
+.intake-nav__step:hover {
+    text-decoration: underline;
+}
+
+.intake-nav__step--current {
+    background-color: var(--color-lime);
+    font-weight: var(--font-weight-medium);
+}
+
+/* Element: 25px step circle */
+.intake-nav__mark {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 25px;
+    height: 25px;
+    border: 2px solid var(--color-icon-muted);
+    border-radius: var(--radius-pill);
+}
+
+.intake-nav__mark--current {
+    border-color: var(--color-primary);
+}
+
+.intake-nav__mark--done {
+    border: 0;
+    background-color: var(--color-lime);
+    color: var(--color-navy);
+}
+
+.intake-nav__mark--done svg {
+    width: var(--icon-size-sm);
+    height: var(--icon-size-sm);
+}
+
+.intake-nav__mark-dot {
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-primary);
+}
+
+@media (min-width: 1024px) {
+    .intake-nav {
+        position: sticky;
+        top: var(--space-8);
+    }
+}

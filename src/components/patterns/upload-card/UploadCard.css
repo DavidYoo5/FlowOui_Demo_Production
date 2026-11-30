@@ -1,0 +1,41 @@
+/* Block: .upload-card — dashed drop zone */
+.upload-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-1);
+    padding: var(--space-10) var(--space-6);
+    border: 1px dashed var(--color-icon-muted);
+    border-radius: var(--radius-card);
+    background-color: var(--color-mist);
+    text-align: center;
+}
+
+.upload-card__icon {
+    width: 2.25rem;
+    height: 2.25rem;
+    color: var(--color-foreground);
+}
+
+.upload-card__title {
+    margin-top: var(--space-3);
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-foreground);
+}
+
+.upload-card__description,
+.upload-card__status {
+    font-size: var(--font-size-xs);
+    color: var(--color-muted-foreground);
+}
+
+.upload-card__status {
+    margin-top: var(--space-3);
+}
+
+/* Element mixed onto the shared .button */
+.upload-card__button {
+    margin-top: 1.25rem;
+    padding: 0 var(--space-12);
+}

@@ -1,0 +1,39 @@
+/* Block: .input — pill text field, 48px tall, fills its container */
+.input {
+    width: 100%;
+    height: var(--control-height);
+    padding: 0 var(--space-4);
+    border: 1px solid var(--color-input);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-card);
+    color: var(--color-foreground);
+    font-size: var(--font-size-base);
+}
+
+.input::placeholder {
+    color: var(--color-muted-foreground);
+}
+
+.input:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+}
+
+.input[aria-invalid="true"] {
+    border-color: var(--color-error-border);
+}
+
+.input:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+/* Modifier: in a filter bar (search box): soft border and smaller text, like .select--filter */
+.input--filter {
+    border-color: var(--color-border);
+    font-size: var(--font-size-sm);
+}
+
+.input--filter:hover {
+    border-color: var(--color-secondary-border);
+}

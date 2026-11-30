@@ -1,0 +1,51 @@
+/* Block: .filter-bar — search box and drop-downs above a staff list (FilterBar.jsx) */
+.filter-bar {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+}
+
+.filter-bar__search {
+    position: relative;
+}
+
+/* Element: the magnifier button inside the search box */
+.filter-bar__go {
+    position: absolute;
+    top: 50%;
+    right: var(--space-4);
+    display: flex;
+    color: var(--color-muted-foreground);
+    transform: translateY(-50%);
+    cursor: pointer;
+}
+
+.filter-bar__go svg {
+    width: var(--icon-size);
+    height: var(--icon-size);
+}
+
+/* From 768px: search on its own row, the drop-downs side by side under it */
+@media (min-width: 768px) {
+    .filter-bar {
+        grid-template-columns: repeat(var(--filter-count, 2), minmax(0, 1fr));
+    }
+
+    .filter-bar__search {
+        grid-column: 1 / -1;
+    }
+}
+
+/* From 1280px: one row, the search box twice as wide as each drop-down */
+@media (min-width: 1280px) {
+    .filter-bar {
+        grid-template-columns: minmax(0, 2fr) repeat(
+                var(--filter-count, 2),
+                minmax(0, 1fr)
+            );
+    }
+
+    .filter-bar__search {
+        grid-column: auto;
+    }
+}

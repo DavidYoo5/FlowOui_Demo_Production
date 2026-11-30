@@ -1,0 +1,13 @@
+/* Block: .page-title — 32px bold navy (Header.jsx) */
+.page-title {
+    font-size: var(--font-size-3xl);
+    line-height: 2.5rem;
+    font-weight: var(--font-weight-bold);
+    color: var(--color-foreground);
+}
+
+/* Block: .page-subtitle — muted line under the title (SubHeader.jsx) */
+.page-subtitle {
+    font-size: var(--font-size-base);
+    color: var(--color-muted-foreground);
+}

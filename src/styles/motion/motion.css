@@ -1,0 +1,108 @@
+/*
+ * Motion: timing tokens and the shared keyframes every motion file uses.
+ *
+ * FlowOui's motion is calm and quick. Things fade in and move a few pixels; nothing slides across
+ * the screen or bounces for long. Only "you did it" moments (a submitted document, a new message)
+ * get a small spring.
+ *
+ * Everything that moves sits inside @media (prefers-reduced-motion: no-preference), so people who
+ * ask their device for less motion get the static design.
+ *
+ * Files:  motion.css (this)  page-motion.css  interaction-motion.css  feedback-motion.css
+ */
+
+:root {
+    /* How long */
+    --motion-fast: 150ms; /* hovers, presses (same as --transition-fast) */
+    --motion-base: 240ms; /* things appearing: messages, dialogs, bubbles */
+    --motion-slow: 420ms; /* page content and the sign-in panel */
+    --motion-stagger: 45ms; /* gap between items that enter one after another */
+
+    /* How it moves */
+    /* fast start, soft landing: almost everything */
+    --motion-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    /* even start and finish: progress fills */
+    --motion-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+    /* a small overshoot: check marks */
+    --motion-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    /* How far */
+    /* Entering content starts this far above its place and settles down. Never below it: content
+       pushed past the bottom of the window would flash a scrollbar while it moves. */
+    --motion-rise: 8px;
+    --motion-lift: -2px; /* hovered cards lift by this much */
+}
+
+/* ---- Keyframes ------------------------------------------------------------------- */
+
+/* Fade in while settling down into place (from above, so it never adds scroll height) */
+@keyframes motion-settle {
+    from {
+        opacity: 0;
+        transform: translateY(calc(var(--motion-rise) * -1));
+    }
+}
+
+/* Plain fade */
+@keyframes motion-fade-in {
+    from {
+        opacity: 0;
+    }
+}
+
+/* Fade in from slightly smaller (dialogs, bubbles) */
+@keyframes motion-scale-in {
+    from {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+}
+
+/* Grow from nothing with a little overshoot (check marks) */
+@keyframes motion-pop {
+    from {
+        opacity: 0;
+        transform: scale(0.4);
+    }
+}
+
+/* Slide in from the right (the sign-in panel on wide screens) */
+@keyframes motion-slide-in-right {
+    from {
+        opacity: 0;
+        transform: translateX(24px);
+    }
+}
+
+/* Reveal left to right (progress bar fills) */
+@keyframes motion-reveal-x {
+    from {
+        clip-path: inset(0 100% 0 0);
+    }
+    to {
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+/* A ring that grows and fades out (the red "new" dot) */
+@keyframes motion-ping {
+    from {
+        opacity: 0.6;
+        transform: scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: scale(2.6);
+    }
+}
+
+/* Soft glow behind something that just changed */
+@keyframes motion-highlight {
+    from {
+        box-shadow: 0 0 0 4px
+            color-mix(in srgb, var(--color-ring) 35%, transparent);
+    }
+    to {
+        box-shadow: 0 0 0 4px transparent;
+    }
+}

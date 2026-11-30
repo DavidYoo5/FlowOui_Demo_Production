@@ -1,0 +1,265 @@
+/* Block: .updates-feed — filter tabs, New memo button, memo and update cards */
+.updates-feed {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+.updates-feed__toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+}
+
+.updates-feed__filters {
+    display: flex;
+    gap: var(--space-6);
+}
+
+/* Element: underline tab */
+.updates-feed__filter {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px; /* before the red dot on the Unread tab */
+    padding: 0.625rem var(--space-2);
+    border-bottom: 2px solid transparent;
+    font-size: 15px;
+    color: var(--color-muted-foreground);
+}
+
+.updates-feed__filter:hover {
+    color: var(--color-foreground);
+}
+
+.updates-feed__filter--active,
+.updates-feed__filter--active:hover {
+    border-bottom-color: var(--color-primary);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-primary);
+}
+
+/* Element: 40px pill button (links, Reply, Mark as read, New memo) */
+.updates-feed__button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    height: 2.5rem;
+    padding: 0 var(--space-6);
+    border: 1px solid transparent;
+    border-radius: var(--radius-pill);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    white-space: nowrap;
+    transition: background-color var(--transition-fast);
+}
+
+.updates-feed__button:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+}
+
+.updates-feed__button--primary {
+    padding: 0 1.75rem;
+    background-color: var(--color-primary);
+    color: var(--color-primary-foreground);
+}
+
+.updates-feed__button--primary:hover {
+    background-color: color-mix(in srgb, var(--color-primary) 90%, transparent);
+}
+
+.updates-feed__button--outline {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+.updates-feed__button--outline:hover {
+    background-color: var(--color-secondary);
+}
+
+.updates-feed__button-icon {
+    width: var(--icon-size-sm);
+    height: var(--icon-size-sm);
+}
+
+.updates-feed__meta {
+    display: flex;
+    justify-content: space-between;
+    padding: 0 var(--space-1);
+    font-size: var(--font-size-sm);
+    color: var(--color-muted-foreground);
+}
+
+.updates-feed__empty {
+    padding: var(--space-10) var(--space-6);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background-color: var(--color-card);
+    text-align: center;
+    font-size: var(--font-size-sm);
+    color: var(--color-muted-foreground);
+}
+
+.updates-feed__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+/* Element: one memo or update card */
+.updates-feed__item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: 1.25rem var(--space-6);
+    border: 1px solid color-mix(in srgb, var(--color-primary) 40%, transparent);
+    border-radius: var(--radius-card);
+    background-color: var(--color-card);
+}
+
+.updates-feed__item--unread {
+    background-color: var(--color-secondary);
+}
+
+.updates-feed__item-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-4);
+}
+
+.updates-feed__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+}
+
+/* Element: small outlined tag ("Memo", "Unread", "Action needed") */
+.updates-feed__tag {
+    padding: 2px 0.625rem;
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius-pill);
+    font-size: var(--font-size-xs);
+    color: var(--color-primary);
+}
+
+.updates-feed__tag--filled {
+    border-color: transparent;
+    background-color: var(--color-secondary);
+}
+
+/* Modifier: "Unread" in solid red (the darker red, so the small white text stays readable) */
+.updates-feed__tag--unread {
+    border-color: transparent;
+    background-color: var(--color-destructive);
+    color: var(--color-primary-foreground);
+}
+
+.updates-feed__time {
+    flex-shrink: 0;
+    font-size: 13px;
+    color: var(--color-foreground);
+}
+
+.updates-feed__title {
+    font-size: var(--font-size-xl);
+    line-height: 1.75rem;
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-foreground);
+}
+
+.updates-feed__turn {
+    color: var(--color-primary);
+}
+
+.updates-feed__related {
+    margin-top: calc(var(--space-2) * -1);
+    font-size: var(--font-size-xs);
+    color: var(--color-muted-foreground);
+}
+
+.updates-feed__messages {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.updates-feed__message {
+    display: flex;
+    justify-content: flex-start;
+}
+
+/* Modifier: your own messages sit on the right */
+.updates-feed__message--mine {
+    justify-content: flex-end;
+}
+
+.updates-feed__update {
+    display: flex;
+    gap: var(--space-3);
+}
+
+.updates-feed__check {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: var(--space-6);
+    height: var(--space-6);
+    margin-top: var(--space-1);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-lime);
+    color: var(--color-primary);
+}
+
+.updates-feed__check svg {
+    width: 0.875rem;
+    height: 0.875rem;
+}
+
+/* Element: the FlowOui robot on an update card (updates come from the app itself) */
+.updates-feed__bot {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: var(--space-8);
+    height: var(--space-8);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-navy);
+    color: var(--color-lime);
+}
+
+.updates-feed__bot svg {
+    width: var(--icon-size);
+    height: var(--icon-size);
+}
+
+.updates-feed__update-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.updates-feed__detail {
+    font-size: 15px;
+    color: var(--color-foreground);
+}
+
+.updates-feed__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+}
+
+.updates-feed__actions--end {
+    justify-content: flex-end;
+}
+
+/* Modifier: lined up with the update text, past the check */
+.updates-feed__actions--indented {
+    padding-left: 2.25rem;
+}

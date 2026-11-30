@@ -1,0 +1,120 @@
+/* Block: .document-review — staff review controls for one document, in a table cell (DocumentReview.jsx) */
+.document-review {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* matches the centred table columns */
+    gap: var(--space-2);
+    text-align: center;
+}
+
+.document-review__form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-3);
+    width: 100%;
+}
+
+/* File chip on top, actions under it: the same shape in every row */
+.document-review__bar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    max-width: 100%;
+}
+
+/* The file: a small white chip; clicking it opens the PDF in a new tab */
+.document-review__file {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    max-width: 100%;
+    height: 2rem;
+    padding: 0 var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-card);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+    color: var(--color-foreground);
+    cursor: pointer;
+    transition:
+        border-color var(--transition-fast),
+        color var(--transition-fast);
+}
+
+.document-review__file:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+.document-review__file:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+}
+
+.document-review__file:disabled {
+    cursor: progress;
+    opacity: 0.6;
+}
+
+.document-review__file--static {
+    cursor: default;
+}
+
+.document-review__file svg {
+    flex-shrink: 0;
+    width: 0.875rem;
+    height: 0.875rem;
+}
+
+.document-review__file-icon {
+    color: var(--color-primary);
+}
+
+.document-review__open-icon {
+    color: var(--color-muted-foreground);
+}
+
+/* Long file names end in "…"; the full name is in the chip's tooltip */
+.document-review__name {
+    overflow: hidden;
+    min-width: 0;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.document-review__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-4);
+}
+
+.document-review__actions .text-link {
+    font-size: var(--font-size-xs);
+}
+
+/* Request changes and Cancel: grey, so Approve / Send stand out */
+.document-review__secondary {
+    color: var(--color-muted-foreground);
+}
+
+.document-review__secondary:hover {
+    color: var(--color-foreground);
+}
+
+.document-review__note {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    width: 100%;
+}
+
+/* The note box reads left to right like any text field, even in the centred block */
+.document-review__note textarea {
+    text-align: left;
+}

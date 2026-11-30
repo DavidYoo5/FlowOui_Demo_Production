@@ -1,0 +1,36 @@
+/* Block: .client-overview — the client's Overview page (app/client/page.js) */
+.client-overview {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+/* Journey + info on the left, notifications on the right (from 1024px) */
+.client-overview__columns {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+}
+
+.client-overview__column {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+/* The stepper scrolls sideways on narrow screens */
+.client-overview__journey {
+    overflow-x: auto;
+    padding-bottom: var(--space-1);
+}
+
+/* Mixed onto .card: fills the rest of the left column */
+.client-overview__info-card {
+    flex: 1;
+}
+
+@media (min-width: 1024px) {
+    .client-overview__columns {
+        grid-template-columns: minmax(0, 668fr) minmax(0, 428fr);
+    }
+}

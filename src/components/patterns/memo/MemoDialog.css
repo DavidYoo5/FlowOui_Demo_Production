@@ -1,0 +1,75 @@
+/* Block: .memo-dialog — native <dialog> with the memo / reply form */
+.memo-dialog {
+    width: calc(100% - 2rem);
+    max-width: 560px;
+    margin: auto;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-panel);
+    background-color: var(--color-card);
+    color: var(--color-foreground);
+}
+
+.memo-dialog::backdrop {
+    background-color: color-mix(in srgb, var(--color-navy) 50%, transparent);
+}
+
+.memo-dialog__form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: var(--space-8);
+}
+
+.memo-dialog__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-4);
+}
+
+.memo-dialog__title {
+    font-size: var(--font-size-xl);
+    line-height: 1.75rem;
+    font-weight: var(--font-weight-semibold);
+}
+
+.memo-dialog__close {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: var(--radius-pill);
+}
+
+.memo-dialog__close:hover {
+    background-color: var(--color-secondary);
+}
+
+.memo-dialog__close svg {
+    width: var(--icon-size);
+    height: var(--icon-size);
+}
+
+/* Element: the message being replied to */
+.memo-dialog__quote {
+    padding: var(--space-4) 1.25rem;
+    border-radius: var(--radius-card);
+    background-color: var(--color-secondary);
+    font-size: var(--font-size-sm);
+}
+
+.memo-dialog__quote-meta {
+    margin-bottom: var(--space-1);
+    font-size: var(--font-size-xs);
+    color: var(--color-muted-foreground);
+}
+
+.memo-dialog__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: var(--space-3);
+}

@@ -1,0 +1,61 @@
+/* Block: .select — native dropdown styled like .input, chevron on the right */
+.select {
+    position: relative;
+    width: 100%;
+}
+
+/* Element: the <select> itself */
+.select__control {
+    width: 100%;
+    height: var(--control-height);
+    padding: 0 var(--space-10) 0 var(--space-4);
+    border: 1px solid var(--color-input);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-card);
+    color: var(--color-foreground);
+    font-size: var(--font-size-base);
+    appearance: none;
+    cursor: pointer;
+}
+
+.select__control:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+}
+
+.select__control[aria-invalid="true"] {
+    border-color: var(--color-error-border);
+}
+
+.select__control:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+/* Element: chevron. pointer-events: none so clicks on it still open the dropdown */
+.select__icon {
+    position: absolute;
+    top: 50%;
+    right: var(--space-4);
+    width: var(--icon-size-sm);
+    height: var(--icon-size-sm);
+    transform: translateY(-50%);
+    color: var(--color-foreground);
+    pointer-events: none;
+}
+
+/* Modifier: in a filter bar (search + drop-downs): soft border and smaller text, so the filters
+   sit quietly above the content. Every choice, "All …" included, is the same dark text. */
+.select--filter .select__control {
+    border-color: var(--color-border);
+    font-size: var(--font-size-sm);
+    color: var(--color-foreground);
+}
+
+.select--filter .select__control:hover {
+    border-color: var(--color-secondary-border);
+}
+
+.select--filter .select__icon {
+    color: var(--color-muted-foreground);
+}

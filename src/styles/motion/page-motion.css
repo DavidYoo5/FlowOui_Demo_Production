@@ -1,0 +1,110 @@
+/*
+ * Page motion: how content arrives when a page opens (keyframes in motion.css).
+ *
+ * Animations use fill-mode "backwards": they only hold the starting state during the delay and
+ * leave no transform behind afterwards, so sticky columns and fixed elements work as normal.
+ * They run when an element is first added, so changing a filter or saving a form doesn't replay
+ * them; only opening a new page does.
+ */
+
+@media (prefers-reduced-motion: no-preference) {
+    /* ---- Signed-in pages: each block of the page settles in, top to bottom ---- */
+    .app-shell__main > * {
+        animation: motion-settle var(--motion-slow) var(--motion-ease-out)
+            backwards;
+    }
+
+    .app-shell__main > :nth-child(2) {
+        animation-delay: calc(var(--motion-stagger) * 1);
+    }
+
+    .app-shell__main > :nth-child(3) {
+        animation-delay: calc(var(--motion-stagger) * 2);
+    }
+
+    .app-shell__main > :nth-child(4) {
+        animation-delay: calc(var(--motion-stagger) * 3);
+    }
+
+    .app-shell__main > :nth-child(n + 5) {
+        animation-delay: calc(var(--motion-stagger) * 4);
+    }
+
+    /* ---- Sidebar: fades in once, the first time the app opens ---- */
+    .side-nav {
+        animation: motion-fade-in var(--motion-slow) var(--motion-ease-out)
+            backwards;
+    }
+
+    /* ---- Lists: the first rows follow each other in ---- */
+    .updates-feed__item,
+    .table__row {
+        animation: motion-settle var(--motion-base) var(--motion-ease-out)
+            backwards;
+    }
+
+    .updates-feed__item:nth-child(2),
+    .table__row:nth-child(2) {
+        animation-delay: calc(var(--motion-stagger) * 1);
+    }
+
+    .updates-feed__item:nth-child(3),
+    .table__row:nth-child(3) {
+        animation-delay: calc(var(--motion-stagger) * 2);
+    }
+
+    .updates-feed__item:nth-child(4),
+    .table__row:nth-child(4) {
+        animation-delay: calc(var(--motion-stagger) * 3);
+    }
+
+    .updates-feed__item:nth-child(n + 5),
+    .table__row:nth-child(n + 5) {
+        animation-delay: calc(var(--motion-stagger) * 4);
+    }
+
+    /* ---- Sign-in, sign-up and password pages ---- */
+    /* The panel slides in from the right: clip it so it can't flash a sideways scrollbar */
+    .auth-layout {
+        overflow-x: clip;
+    }
+
+    .auth-layout__panel {
+        animation: motion-settle var(--motion-slow) var(--motion-ease-out)
+            backwards;
+    }
+
+    .auth-layout__panel-inner > * {
+        animation: motion-settle var(--motion-slow) var(--motion-ease-out)
+            backwards;
+        animation-delay: calc(var(--motion-stagger) * 3);
+    }
+
+    .auth-layout__panel-inner > :nth-child(2) {
+        animation-delay: calc(var(--motion-stagger) * 4);
+    }
+
+    .auth-layout__panel-inner > :nth-child(n + 3) {
+        animation-delay: calc(var(--motion-stagger) * 5);
+    }
+
+    .auth-layout__hero > * {
+        animation: motion-settle 600ms var(--motion-ease-out) backwards;
+        animation-delay: 120ms;
+    }
+
+    .auth-layout__hero-title {
+        animation-delay: 200ms;
+    }
+
+    .auth-layout__hero-body {
+        animation-delay: 320ms;
+    }
+
+    /* Wide screens: the form panel slides in from the right edge it's attached to */
+    @media (min-width: 1024px) {
+        .auth-layout__panel {
+            animation-name: motion-slide-in-right;
+        }
+    }
+}

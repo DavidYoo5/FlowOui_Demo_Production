@@ -1,0 +1,124 @@
+/* Block: .auth-layout — full-height navy page with a background image */
+.auth-layout {
+    position: relative;
+    display: flex;
+    flex: 1;
+    min-height: 100dvh;
+    padding: var(--space-4);
+    background-color: var(--color-navy);
+}
+
+/* Element: background image layer */
+.auth-layout__background {
+    position: absolute;
+    inset: 0;
+}
+
+.auth-layout__background-image {
+    object-fit: cover;
+    object-position: right top;
+}
+
+/* Element: left-hand logo + message (only from 1024px) */
+.auth-layout__hero {
+    position: relative;
+    display: none;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--space-10);
+    padding: var(--space-16) var(--space-16) 0;
+    color: var(--color-primary-foreground);
+}
+
+.auth-layout__hero-title {
+    max-width: 36rem;
+    margin-top: var(--space-24);
+    font-size: var(--font-size-5xl);
+    line-height: 1;
+    font-weight: var(--font-weight-extralight);
+}
+
+.auth-layout__hero-body {
+    max-width: 36rem;
+    font-size: var(--font-size-2xl);
+    line-height: 2rem;
+    font-weight: var(--font-weight-semibold);
+}
+
+/* Element: right-hand form panel (a floating card below 1024px) */
+.auth-layout__panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    padding: var(--space-12) var(--space-6);
+    border-radius: var(--radius-panel);
+    background-color: var(--color-background);
+}
+
+.auth-layout__panel-inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    width: 100%;
+    max-width: 36rem;
+    margin: 0 auto;
+}
+
+.auth-layout__title {
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-bold);
+    color: var(--color-foreground);
+}
+
+@media (min-width: 640px) {
+    .auth-layout {
+        padding: var(--space-8);
+    }
+
+    .auth-layout__panel {
+        padding-inline: var(--space-12);
+    }
+}
+
+@media (min-width: 1024px) {
+    .auth-layout {
+        padding: 0;
+    }
+
+    .auth-layout__background {
+        right: calc(50% - 50px);
+    }
+
+    .auth-layout__hero {
+        display: flex;
+    }
+
+    .auth-layout__panel {
+        width: 50%;
+        padding-inline: var(--space-18);
+        border-radius: var(--radius-panel-lg) 0 0 var(--radius-panel-lg);
+    }
+}
+
+/* Element: short line under the title, e.g. "We'll email you a link" */
+.auth-layout__intro {
+    margin-top: calc(var(--space-4) * -1);
+    font-size: var(--font-size-base);
+    color: var(--color-muted-foreground);
+}
+
+/* Element: "Forgot password?" row between the fields and the button */
+.auth-layout__row {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: calc(var(--space-4) * -1);
+}
+
+/* Element: "Don't have an account? Sign up" under the form */
+.auth-layout__footer {
+    font-size: var(--font-size-sm);
+    text-align: center;
+    color: var(--color-muted-foreground);
+}

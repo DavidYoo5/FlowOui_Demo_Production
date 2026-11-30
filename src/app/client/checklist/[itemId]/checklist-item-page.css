@@ -1,0 +1,6 @@
+/* Block: .checklist-item-page — back link above one checklist document */
+.checklist-item-page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}

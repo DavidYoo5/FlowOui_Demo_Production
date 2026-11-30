@@ -1,0 +1,41 @@
+/* Block: .playground — component gallery at /playground */
+.playground {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    padding: var(--space-8);
+}
+
+.playground h1 {
+    font-size: var(--font-size-3xl);
+    font-weight: var(--font-weight-bold);
+}
+
+.playground h2 {
+    margin-bottom: var(--space-3);
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
+}
+
+/* Element: components side by side */
+.playground__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+}
+
+/* Element: components stacked, max 576px wide */
+.playground__stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    max-width: 36rem;
+}
+
+.playground__stack--tight {
+    gap: var(--space-2);
+}
+
+.playground__stack--flush {
+    gap: 0;
+}

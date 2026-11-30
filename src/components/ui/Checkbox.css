@@ -1,0 +1,18 @@
+/* Block: .checkbox — native checkbox, 20px, primary blue tick */
+.checkbox {
+    flex-shrink: 0;
+    width: var(--icon-size);
+    height: var(--icon-size);
+    accent-color: var(--color-primary);
+    cursor: pointer;
+}
+
+.checkbox:focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+}
+
+.checkbox:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}

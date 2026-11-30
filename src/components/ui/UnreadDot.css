@@ -1,0 +1,9 @@
+/* Block: .unread-dot — 8px red dot for something new (UnreadDot.jsx) */
+.unread-dot {
+    display: inline-block;
+    flex-shrink: 0;
+    width: var(--space-2);
+    height: var(--space-2);
+    border-radius: var(--radius-pill);
+    background-color: var(--color-notification);
+}
