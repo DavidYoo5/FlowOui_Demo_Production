@@ -147,8 +147,14 @@ function ChecklistItemBody({ item, data }) {
     const [error, setError] = useState();
     const [uploading, setUploading] = useState(false);
     const [justSubmitted, setJustSubmitted] = useState(false);
+    const [replacing, setReplacing] = useState(false); // picking a new file to replace one waiting for review
 
-    const canUpload = canUploadItem(item);
+    // While the case team hasn't decided yet, the client can swap in a different file (e.g. they
+    // sent the wrong one). The new upload becomes the one in the staff queue; the old one stays as
+    // its previous version.
+    const canReplace =
+        item.status === "submitted" || item.status === "under_review";
+    const canUpload = canUploadItem(item) || (replacing && canReplace);
     const needsChanges = item.status === "changes_required";
     // What the case team said: their latest message in a memo about this document, else the checklist comment.
     const teamNote =
@@ -174,6 +180,7 @@ function ChecklistItemBody({ item, data }) {
         try {
             await uploadDocument(item.id, file);
             setFile(null);
+            setReplacing(false);
             setJustSubmitted(true);
         } catch (uploadError) {
             setError(uploadError.message); // keep the picked file so the client can retry
@@ -214,20 +221,24 @@ function ChecklistItemBody({ item, data }) {
                 <section className="checklist-item__main">
                     {canUpload ? (
                         <>
-                            {needsChanges && item.fileName && (
+                            {(needsChanges || replacing) && item.fileName && (
                                 <div className="checklist-item__group">
                                     <h2 className="checklist-item__heading">
-                                        Your previous submission
+                                        {replacing
+                                            ? "The file you're replacing"
+                                            : "Your previous submission"}
                                     </h2>
                                     <FileCard
                                         name={item.fileName}
-                                        meta={`${formatFileSize(item.fileSize)} • Previous upload`}
+                                        meta={`${formatFileSize(item.fileSize)} • ${replacing ? "Submitted, not reviewed yet" : "Previous upload"}`}
                                     />
                                 </div>
                             )}
 
                             <h2 className="checklist-item__heading">
-                                Upload your document
+                                {replacing
+                                    ? "Upload the correct file"
+                                    : "Upload your document"}
                             </h2>
                             {error && (
                                 <FormMessage variant="error">
@@ -270,15 +281,33 @@ function ChecklistItemBody({ item, data }) {
                                 >
                                     {uploading
                                         ? "Uploading…"
-                                        : "Submit document"}
+                                        : replacing
+                                          ? "Submit replacement"
+                                          : "Submit document"}
                                 </Button>
-                                <Button
-                                    href={ROUTES.client.checklist}
-                                    variant="secondary"
-                                    wide
-                                >
-                                    Cancel
-                                </Button>
+                                {replacing ? (
+                                    // Back to the submitted file, which stays as it was
+                                    <Button
+                                        variant="secondary"
+                                        wide
+                                        disabled={uploading}
+                                        onClick={() => {
+                                            setReplacing(false);
+                                            setFile(null);
+                                            setError(undefined);
+                                        }}
+                                    >
+                                        Cancel
+                                    </Button>
+                                ) : (
+                                    <Button
+                                        href={ROUTES.client.checklist}
+                                        variant="secondary"
+                                        wide
+                                    >
+                                        Cancel
+                                    </Button>
+                                )}
                             </div>
                         </>
                     ) : (
@@ -328,10 +357,28 @@ function ChecklistItemBody({ item, data }) {
                                     name={item.fileName}
                                 />
                             )}
+                            {canReplace && (
+                                <p className="checklist-item__hint">
+                                    Sent the wrong file? You can replace it
+                                    until your case team reviews it.
+                                </p>
+                            )}
                             <div className="checklist-item__actions">
                                 <Button href={ROUTES.client.checklist} wide>
                                     Back to checklist
                                 </Button>
+                                {canReplace && (
+                                    <Button
+                                        variant="secondary"
+                                        wide
+                                        onClick={() => {
+                                            setJustSubmitted(false);
+                                            setReplacing(true);
+                                        }}
+                                    >
+                                        Replace file
+                                    </Button>
+                                )}
                             </div>
                         </>
                     )}
