@@ -132,10 +132,11 @@ a.ai-assistant__message:hover {
 
     .ai-assistant__orb {
         animation:
-            ai-assistant-glow 2.4s ease-in-out infinite,
+            ai-assistant-glow 3s ease-in-out infinite,
             ai-assistant-float 3s ease-in-out infinite;
     }
 
+    /* Same 3s as the glow, so the logo is biggest when the glow is brightest */
     .ai-assistant__icon {
         animation: ai-assistant-pulse 3s ease-in-out infinite;
     }
