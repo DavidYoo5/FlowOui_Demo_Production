@@ -8,7 +8,7 @@ import "./AiAssistant.css";
 //   href     optional: makes the bubble a link (e.g. to the document with the finding)
 //   status   the small line under the orb, e.g. "2 files not checked yet"
 //   note     optional small line under the bubble
-// The orb's spin, glow and float and the logo's globe turn live in AiAssistant.css; they stop when
+// The orb's spin, glow and float and the globe turn live in AiAssistant.css; they stop when
 // the device asks for reduced motion.
 export function AiAssistant({ message, href, status, note }) {
     return (
@@ -16,14 +16,24 @@ export function AiAssistant({ message, href, status, note }) {
             <div className="ai-assistant__avatar">
                 <span className="ai-assistant__orb" aria-hidden>
                     <span className="ai-assistant__ring" />
-                    {/* The FlowOui mark in white (public/logo-mark-white.svg) */}
-                    <Image
-                        src="/logo-mark-white.svg"
-                        alt=""
-                        width={47}
-                        height={51}
-                        className="ai-assistant__icon"
-                    />
+                    {/* The blue circle turns like a globe: two FlowOui marks (public/logo-mark-white.svg)
+                        sit on opposite sides of it and slide across the front in turn */}
+                    <span className="ai-assistant__globe">
+                        <Image
+                            src="/logo-mark-white.svg"
+                            alt=""
+                            width={47}
+                            height={51}
+                            className="ai-assistant__icon"
+                        />
+                        <Image
+                            src="/logo-mark-white.svg"
+                            alt=""
+                            width={47}
+                            height={51}
+                            className="ai-assistant__icon ai-assistant__icon--far"
+                        />
+                    </span>
                 </span>
                 <p className="ai-assistant__name">AI review assistant</p>
                 {status && <p className="ai-assistant__status">{status}</p>}

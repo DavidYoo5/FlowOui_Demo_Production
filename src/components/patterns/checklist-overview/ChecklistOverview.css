@@ -40,6 +40,13 @@
     font-size: var(--font-size-lg);
 }
 
+/* Small phones (under 390px): one more size down, so the title still fits on one line */
+@media (max-width: 389px) {
+    .checklist-overview__panel--attention .checklist-overview__panel-title {
+        font-size: var(--font-size-base);
+    }
+}
+
 .checklist-overview__progress-label {
     display: flex;
     justify-content: space-between;
