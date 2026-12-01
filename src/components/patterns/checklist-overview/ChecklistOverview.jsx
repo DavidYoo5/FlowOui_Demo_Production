@@ -101,10 +101,14 @@ export function ChecklistOverview({ tab }) {
                 </section>
 
                 <section className="checklist-overview__panel checklist-overview__panel--attention">
-                    {attention > 0 && (
-                        <span aria-hidden className="checklist-overview__dot" />
-                    )}
                     <h2 className="checklist-overview__panel-title">
+                        {/* Red dot right before the count */}
+                        {attention > 0 && (
+                            <span
+                                aria-hidden
+                                className="checklist-overview__dot"
+                            />
+                        )}
                         {attention > 0
                             ? `${attention} ${attention === 1 ? "Document needs" : "Documents need"} your attention`
                             : "You're all caught up"}

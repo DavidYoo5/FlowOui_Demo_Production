@@ -123,20 +123,48 @@ a.ai-assistant__message:hover {
     color: var(--color-muted-foreground);
 }
 
-/* ---- Motion: the ring spins and the orb glows, unless reduced motion is asked for ---- */
+/* ---- Motion: the ring spins, the orb glows and floats up and down, and the logo turns like a
+   globe, unless reduced motion is asked for ---- */
 @media (prefers-reduced-motion: no-preference) {
     .ai-assistant__ring {
         animation: ai-assistant-spin 2.4s linear infinite;
     }
 
     .ai-assistant__orb {
-        animation: ai-assistant-glow 2.4s ease-in-out infinite;
+        animation:
+            ai-assistant-glow 2.4s ease-in-out infinite,
+            ai-assistant-float 3s ease-in-out infinite;
+    }
+
+    .ai-assistant__icon {
+        animation: ai-assistant-turn 4s linear infinite;
     }
 }
 
 @keyframes ai-assistant-spin {
     to {
         transform: rotate(1turn);
+    }
+}
+
+/* The orb hovers: a gentle 6px drift up and back down */
+@keyframes ai-assistant-float {
+    0%,
+    100% {
+        translate: 0 0;
+    }
+    50% {
+        translate: 0 -6px;
+    }
+}
+
+/* The logo spins around its upright axis, like a globe turning */
+@keyframes ai-assistant-turn {
+    from {
+        transform: perspective(200px) rotateY(0deg);
+    }
+    to {
+        transform: perspective(200px) rotateY(1turn);
     }
 }
 

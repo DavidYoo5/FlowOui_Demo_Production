@@ -8,7 +8,8 @@ import "./AiAssistant.css";
 //   href     optional: makes the bubble a link (e.g. to the document with the finding)
 //   status   the small line under the orb, e.g. "2 files not checked yet"
 //   note     optional small line under the bubble
-// The orb's spin and glow live in AiAssistant.css and stop when the device asks for reduced motion.
+// The orb's spin, glow and float and the logo's globe turn live in AiAssistant.css; they stop when
+// the device asks for reduced motion.
 export function AiAssistant({ message, href, status, note }) {
     return (
         <section className="ai-assistant" aria-label="AI review assistant">
