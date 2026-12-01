@@ -123,8 +123,8 @@ a.ai-assistant__message:hover {
     color: var(--color-muted-foreground);
 }
 
-/* ---- Motion: the ring spins and the orb glows and floats up and down, unless reduced motion
-   is asked for. The logo stays still in the middle. ---- */
+/* ---- Motion: the ring spins, the orb glows and floats up and down, and the logo beats like a
+   heart in the middle, unless reduced motion is asked for ---- */
 @media (prefers-reduced-motion: no-preference) {
     .ai-assistant__ring {
         animation: ai-assistant-spin 2.4s linear infinite;
@@ -134,6 +134,28 @@ a.ai-assistant__message:hover {
         animation:
             ai-assistant-glow 2.4s ease-in-out infinite,
             ai-assistant-float 3s ease-in-out infinite;
+    }
+
+    .ai-assistant__icon {
+        animation: ai-assistant-beat 1.2s ease-in-out infinite;
+    }
+}
+
+/* The logo's heartbeat: two quick pulses (a strong one, then a softer one), then a rest */
+@keyframes ai-assistant-beat {
+    0%,
+    40%,
+    100% {
+        scale: 1;
+    }
+    12% {
+        scale: 1.18;
+    }
+    24% {
+        scale: 0.97;
+    }
+    32% {
+        scale: 1.1;
     }
 }
 
