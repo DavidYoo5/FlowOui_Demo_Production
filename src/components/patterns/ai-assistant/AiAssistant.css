@@ -54,11 +54,29 @@
     );
 }
 
-/* Element: the white FlowOui mark in the middle of the orb */
+/* Element: the globe's surface. Clipped to the circle, with a soft shadow on the lower right
+   so it reads as a ball; the marks travel across it. */
+.ai-assistant__globe {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    border-radius: var(--radius-pill);
+    box-shadow: inset -6px -5px 12px
+        color-mix(in srgb, var(--color-ocean) 70%, transparent);
+}
+
+/* Element: the white FlowOui mark. Both marks share the middle of the globe. */
 .ai-assistant__icon {
-    position: relative;
+    grid-area: 1 / 1;
     width: 2rem;
     height: auto;
+}
+
+/* Modifier: the mark on the far side of the globe; only shown while it turns */
+.ai-assistant__icon--far {
+    display: none;
 }
 
 .ai-assistant__name {
@@ -123,8 +141,8 @@ a.ai-assistant__message:hover {
     color: var(--color-muted-foreground);
 }
 
-/* ---- Motion: the ring spins, the orb glows and floats up and down, and the logo turns like a
-   globe, unless reduced motion is asked for ---- */
+/* ---- Motion: the ring spins, the orb glows and floats up and down, and the blue circle turns
+   like a globe, unless reduced motion is asked for ---- */
 @media (prefers-reduced-motion: no-preference) {
     .ai-assistant__ring {
         animation: ai-assistant-spin 2.4s linear infinite;
@@ -137,7 +155,13 @@ a.ai-assistant__message:hover {
     }
 
     .ai-assistant__icon {
-        animation: ai-assistant-turn 4s linear infinite;
+        animation: ai-assistant-turn 6s linear infinite;
+    }
+
+    /* Half a turn behind, so one mark comes round as the other goes behind the globe */
+    .ai-assistant__icon--far {
+        display: block;
+        animation-delay: -3s;
     }
 }
 
@@ -158,13 +182,38 @@ a.ai-assistant__message:hover {
     }
 }
 
-/* The logo spins around its upright axis, like a globe turning */
+/* A mark painted on a turning globe: it comes round the left edge, crosses the front at full
+   width and squeezes away round the right edge (the first half of the turn), then spends the
+   second half out of sight on the back. Steps are every 30° of the turn: across = sin, width = cos. */
 @keyframes ai-assistant-turn {
-    from {
-        transform: perspective(200px) rotateY(0deg);
+    0% {
+        transform: translateX(-36px) scaleX(0);
+        opacity: 0;
     }
-    to {
-        transform: perspective(200px) rotateY(1turn);
+    8.33% {
+        transform: translateX(-31px) scaleX(0.5);
+        opacity: 0.7;
+    }
+    16.67% {
+        transform: translateX(-18px) scaleX(0.87);
+        opacity: 1;
+    }
+    25% {
+        transform: translateX(0) scaleX(1);
+        opacity: 1;
+    }
+    33.33% {
+        transform: translateX(18px) scaleX(0.87);
+        opacity: 1;
+    }
+    41.67% {
+        transform: translateX(31px) scaleX(0.5);
+        opacity: 0.7;
+    }
+    50%,
+    100% {
+        transform: translateX(36px) scaleX(0);
+        opacity: 0;
     }
 }
 
