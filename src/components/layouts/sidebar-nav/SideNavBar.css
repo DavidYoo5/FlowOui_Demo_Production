@@ -82,13 +82,15 @@
     color: var(--color-sidebar-primary-foreground);
 }
 
+/* The divider sits halfway between My Profile and Sign Out: 18px above and below it,
+   instead of the column's usual 24px gap */
 .side-nav__divider {
+    margin-top: -6px;
     border-color: var(--color-muted-foreground);
 }
 
-/* Sign Out sits closer under the divider: 12px instead of the column's usual 24px gap */
 .side-nav__divider + .side-nav__link {
-    margin-top: calc(var(--space-3) - var(--space-6));
+    margin-top: -6px;
 }
 
 /* Element: the signed-in user at the bottom — picture, name and (staff) role; links to My Profile */
@@ -148,6 +150,6 @@
     }
 
     .side-nav__divider {
-        margin: 0 6px;
+        margin-inline: 6px;
     }
 }
