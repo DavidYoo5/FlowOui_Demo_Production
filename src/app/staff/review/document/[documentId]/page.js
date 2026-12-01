@@ -60,6 +60,9 @@ export default async function ReviewDocumentPage({ params }) {
     const label = item?.label ?? "Document";
     const clientName = client?.full_name || client?.email;
     const pending = ["submitted", "under_review"].includes(document.status);
+    const previousReplaced = ["submitted", "under_review"].includes(
+        previous?.status,
+    );
     const assignee =
         client?.assigned_to === user.id
             ? "Assigned to you"
@@ -120,8 +123,17 @@ export default async function ReviewDocumentPage({ params }) {
                 {previous && (
                     <Preview
                         title={`Previous version · v${version - 1}`}
-                        status={CHECKLIST_STATUS[previous.status]?.label}
-                        tone={CHECKLIST_STATUS[previous.status]?.tone}
+                        // Still "submitted": the client swapped it for this one before anyone reviewed it
+                        status={
+                            previousReplaced
+                                ? "Replaced by client"
+                                : CHECKLIST_STATUS[previous.status]?.label
+                        }
+                        tone={
+                            previousReplaced
+                                ? "muted"
+                                : CHECKLIST_STATUS[previous.status]?.tone
+                        }
                         url={previousUrl}
                         fileName={previous.file_name}
                         note={previous.review_notes}
