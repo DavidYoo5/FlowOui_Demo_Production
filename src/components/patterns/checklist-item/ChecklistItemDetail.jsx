@@ -1,7 +1,7 @@
 "use client";
 
-import { useState } from "react";
-import { Check, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Check, ExternalLink, X } from "lucide-react";
 import { CustomCard } from "@/components/patterns/custom-card/CustomCard";
 import { Memo } from "@/components/patterns/memo/Memo";
 import { UploadCard } from "@/components/patterns/upload-card/UploadCard";
@@ -18,7 +18,7 @@ import {
     validateUploadFile,
 } from "@/lib/checklist";
 import { ROUTES } from "@/lib/routes";
-import { useClientData } from "@/data/client-data";
+import { supabase, useClientData } from "@/data/client-data";
 import "./ChecklistItemDetail.css";
 
 // One file row (BEM block: .file-card): PDF tile, name, size line, optional badge or button on the right.
@@ -31,6 +31,66 @@ function FileCard({ name, meta, children }) {
                 <span className="file-card__meta">{meta}</span>
             </span>
             {children}
+        </div>
+    );
+}
+
+// The uploaded PDF itself (BEM block: .file-preview), from the private "documents" bucket through a
+// 10-minute link (clients may read their own folder). Phones often can't show a PDF inside the
+// page, so there's always an "Open in a new tab" link under it.
+function FilePreview({ path, name }) {
+    const [link, setLink] = useState({ path: null, url: null, failed: false });
+
+    useEffect(() => {
+        if (!path) return;
+        let current = true;
+        supabase()
+            .storage.from("documents")
+            .createSignedUrl(path, 600)
+            .then(({ data, error }) => {
+                if (current)
+                    setLink({ path, url: data?.signedUrl ?? null, failed: !!error });
+            });
+        return () => {
+            current = false; // the page moved on to another file before the link came back
+        };
+    }, [path]);
+
+    if (!path) {
+        return (
+            <p className="file-preview file-preview--message">
+                This upload was made before files were stored, so there&apos;s
+                no preview.
+            </p>
+        );
+    }
+    if (link.path !== path) {
+        return (
+            <p className="file-preview file-preview--message">
+                Loading preview…
+            </p>
+        );
+    }
+    if (!link.url) {
+        return (
+            <p className="file-preview file-preview--message">
+                The preview couldn&apos;t be loaded. Refresh the page to try
+                again.
+            </p>
+        );
+    }
+    return (
+        <div className="file-preview__wrap">
+            {/* #navpanes=0 hides the page thumbnails; view=FitH fits the page to the width */}
+            <iframe
+                src={`${link.url}#navpanes=0&view=FitH`}
+                title={name}
+                className="file-preview"
+            />
+            <TextLink href={link.url} size="sm" target="_blank" rel="noreferrer">
+                Open {name} in a new tab
+                <ExternalLink aria-hidden />
+            </TextLink>
         </div>
     );
 }
@@ -261,6 +321,12 @@ function ChecklistItemBody({ item, data }) {
                                         {CHECKLIST_STATUS[item.status].label}
                                     </StatusPill>
                                 </FileCard>
+                            )}
+                            {item.fileName && (
+                                <FilePreview
+                                    path={item.filePath}
+                                    name={item.fileName}
+                                />
                             )}
                             <div className="checklist-item__actions">
                                 <Button href={ROUTES.client.checklist} wide>
