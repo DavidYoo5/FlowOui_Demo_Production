@@ -19,7 +19,7 @@ export function AuthLayout({
             {/* Background image. From 1024px it stops 50px under the right panel so the rounded corner shows it. */}
             <div className="auth-layout__background">
                 <Image
-                    src="/onboarding_image.webp"
+                    src="/auth-gradient.webp"
                     alt=""
                     fill
                     priority
