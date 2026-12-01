@@ -35,6 +35,11 @@
     color: var(--color-foreground);
 }
 
+/* A size down in the attention panel, so "● 5 Documents need your attention" fits on one line */
+.checklist-overview__panel--attention .checklist-overview__panel-title {
+    font-size: var(--font-size-lg);
+}
+
 .checklist-overview__progress-label {
     display: flex;
     justify-content: space-between;
