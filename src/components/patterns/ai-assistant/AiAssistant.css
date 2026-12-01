@@ -123,8 +123,8 @@ a.ai-assistant__message:hover {
     color: var(--color-muted-foreground);
 }
 
-/* ---- Motion: the ring spins, the orb glows and floats up and down, and the logo beats like a
-   heart in the middle, unless reduced motion is asked for ---- */
+/* ---- Motion: the ring spins, the orb glows and floats up and down, and the logo slowly grows and
+   shrinks in the middle, unless reduced motion is asked for ---- */
 @media (prefers-reduced-motion: no-preference) {
     .ai-assistant__ring {
         animation: ai-assistant-spin 2.4s linear infinite;
@@ -137,25 +137,18 @@ a.ai-assistant__message:hover {
     }
 
     .ai-assistant__icon {
-        animation: ai-assistant-beat 1.2s ease-in-out infinite;
+        animation: ai-assistant-pulse 3s ease-in-out infinite;
     }
 }
 
-/* The logo's heartbeat: two quick pulses (a strong one, then a softer one), then a rest */
-@keyframes ai-assistant-beat {
+/* The logo slowly grows a little and shrinks back */
+@keyframes ai-assistant-pulse {
     0%,
-    40%,
     100% {
         scale: 1;
     }
-    12% {
-        scale: 1.18;
-    }
-    24% {
-        scale: 0.97;
-    }
-    32% {
-        scale: 1.1;
+    50% {
+        scale: 1.15;
     }
 }
 
