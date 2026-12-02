@@ -446,6 +446,7 @@ function MemoCard({
                         placeholder={`Reply to ${clientName(memo.client)}…`}
                         rows={3}
                         autoFocus={focusReply}
+                        maxLength={5000}
                         required
                     />
                     <FormMessage variant="error">
@@ -593,6 +594,7 @@ function NewMemoForm({ clients, defaultClientId, onDone }) {
                     id="memoSubject"
                     name="subject"
                     placeholder="e.g. Passport photo page"
+                    maxLength={200}
                     required
                 />
             </FormField>
@@ -601,6 +603,7 @@ function NewMemoForm({ clients, defaultClientId, onDone }) {
                     id="memoBody"
                     name="body"
                     placeholder="What do you need from the client, or what should they know?"
+                    maxLength={5000}
                     rows={4}
                     required
                 />

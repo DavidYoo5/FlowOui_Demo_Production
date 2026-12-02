@@ -488,8 +488,10 @@ create policy "profiles: update own" on public.profiles
 
 revoke all on public.profiles from anon, authenticated;
 grant select on public.profiles to authenticated;
--- Only contact details and picture; role, visa type and due date stay with staff.
-grant update (full_name, phone, country, city, avatar_url, job_title, email_notifications)
+-- Only contact details and picture; role, visa type and due date stay with staff. The staff role
+-- (job_title: Admin or RCIC) isn't here either: only an RCIC can approve files for packaging, so
+-- an administrator sets it in Supabase instead of staff choosing their own.
+grant update (full_name, phone, country, city, avatar_url, email_notifications)
     on public.profiles to authenticated;
 
 -- ---- invitations: staff read; all writes go through the server ----
@@ -544,9 +546,16 @@ create policy "documents: read own or staff" on public.documents
     using (client_id = (select auth.uid()) or (select public.is_staff()));
 
 drop policy if exists "documents: client uploads" on public.documents;
+-- The file must be the one the app stores for this upload, in the client's own folder
+-- (<client id>/<item>/<upload id>.pdf), so an upload can't point at someone else's file.
+-- At most 200 uploads per client, so an account can't fill the storage.
 create policy "documents: client uploads" on public.documents
     for insert to authenticated
-    with check (client_id = (select auth.uid()));
+    with check (
+        client_id = (select auth.uid())
+        and storage_path = (select auth.uid())::text || '/' || slug || '/' || id::text || '.pdf'
+        and (select count(*) from public.documents d where d.client_id = (select auth.uid())) < 200
+    );
 
 drop policy if exists "documents: staff review" on public.documents;
 create policy "documents: staff review" on public.documents
@@ -696,9 +705,18 @@ on conflict (id) do update
         allowed_mime_types = excluded.allowed_mime_types;
 
 drop policy if exists "documents: upload to own folder" on storage.objects;
+-- At most 200 files per client, matching the 200-upload limit on public.documents.
 create policy "documents: upload to own folder" on storage.objects
     for insert to authenticated
-    with check (bucket_id = 'documents' and (storage.foldername(name))[1] = (select auth.uid())::text);
+    with check (
+        bucket_id = 'documents'
+        and (storage.foldername(name))[1] = (select auth.uid())::text
+        and (
+            select count(*) from storage.objects o
+            where o.bucket_id = 'documents'
+              and (storage.foldername(o.name))[1] = (select auth.uid())::text
+        ) < 200
+    );
 
 drop policy if exists "documents: read own or staff" on storage.objects;
 create policy "documents: read own or staff" on storage.objects
@@ -865,3 +883,45 @@ as $$
 $$;
 revoke execute on function public.staff_directory() from public, anon;
 grant execute on function public.staff_directory() to authenticated;
+
+-- ---- Security hardening ----
+
+-- A memo message's name is always the sender's real profile name, so nobody can post as
+-- "Case team" or as a staff member's name. Messages without an author (the welcome message
+-- the database writes itself) keep the name they were given.
+create or replace function public.set_memo_author_name()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+begin
+    if new.author_id is not null then
+        new.author_name := coalesce(
+            (select nullif(p.full_name, '') from public.profiles p where p.id = new.author_id),
+            new.author_name
+        );
+    end if;
+    return new;
+end;
+$$;
+drop trigger if exists memo_message_author_name on public.memo_messages;
+create trigger memo_message_author_name
+    before insert on public.memo_messages
+    for each row
+    execute function public.set_memo_author_name();
+
+-- Size limits on what clients can write straight to the database (the app's forms already stay
+-- well inside them). "not valid": only checked for new and changed rows, existing data is left as is.
+alter table public.memo_messages drop constraint if exists memo_messages_body_length;
+alter table public.memo_messages add constraint memo_messages_body_length
+    check (char_length(body) between 1 and 5000) not valid;
+alter table public.memos drop constraint if exists memos_subject_length;
+alter table public.memos add constraint memos_subject_length
+    check (char_length(subject) between 1 and 200) not valid;
+alter table public.intake_answers drop constraint if exists intake_answers_size;
+alter table public.intake_answers add constraint intake_answers_size
+    check (pg_column_size(answer) <= 102400) not valid;
+alter table public.documents drop constraint if exists documents_file_name_length;
+alter table public.documents add constraint documents_file_name_length
+    check (char_length(file_name) between 1 and 255) not valid;
