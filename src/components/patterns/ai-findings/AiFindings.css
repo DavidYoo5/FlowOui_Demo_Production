@@ -176,7 +176,51 @@
     gap: var(--space-4);
 }
 
+/* Element: "Is this finding right?" with Confirm and Dismiss as two equal buttons */
+.ai-findings__decide {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-3);
+    border-radius: var(--radius-card);
+    background-color: var(--color-secondary);
+}
+
+.ai-findings__decide-title {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--color-foreground);
+}
+
+.ai-findings__decide-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+}
+
+/* Narrow column: a little less side padding so the labels never get cut off */
+.ai-findings__decide-buttons .button {
+    padding: 0 var(--space-2);
+}
+
+/* On the tinted box, the secondary button is white so it stands out */
+.ai-findings__decide-buttons .button--secondary {
+    background-color: var(--color-card);
+}
+
+/* Element: the reminder and the Check again button, under a divider */
 .ai-findings__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-3);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border);
+}
+
+.ai-findings__footer-text {
+    flex: 1 1 9rem;
     font-size: var(--font-size-xs);
     color: var(--color-muted-foreground);
 }

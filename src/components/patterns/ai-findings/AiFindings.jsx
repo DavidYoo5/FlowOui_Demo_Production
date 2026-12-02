@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useTransition } from "react";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { ArrowRight, Check, RotateCw, Sparkles, X } from "lucide-react";
 import {
     decideDocumentScan,
     requestDocumentChanges,
@@ -12,7 +12,6 @@ import { FormMessage } from "@/components/patterns/form-message/FormMessage";
 import { RequestChangesDialog } from "@/components/patterns/review/RequestChangesDialog";
 import { Button } from "@/components/ui/Button";
 import { StatusPill } from "@/components/ui/StatusPill";
-import { TextLink } from "@/components/ui/TextLink";
 import { cn } from "@/lib/utils";
 import "./AiFindings.css";
 
@@ -262,21 +261,33 @@ export function AiFindings({ documentId, scan, canScan, autoScan, about }) {
 
             <FormMessage variant="error">{error}</FormMessage>
 
+            {/* Staff's call on the finding: two equal buttons in a tinted box */}
             {hasIssues && !decision && (
-                <div className="ai-findings__actions">
-                    <Button
-                        onClick={() => decide("confirmed")}
-                        disabled={deciding}
-                    >
-                        Confirm issue
-                    </Button>
-                    <TextLink
-                        size="sm"
-                        onClick={() => decide("dismissed")}
-                        disabled={deciding}
-                    >
-                        Dismiss finding
-                    </TextLink>
+                <div className="ai-findings__decide">
+                    <p className="ai-findings__decide-title">
+                        Is this finding right?
+                    </p>
+                    <div className="ai-findings__decide-buttons">
+                        <Button
+                            size="sm"
+                            fullWidth
+                            onClick={() => decide("confirmed")}
+                            disabled={deciding}
+                        >
+                            <Check aria-hidden />
+                            Confirm
+                        </Button>
+                        <Button
+                            size="sm"
+                            variant="secondary"
+                            fullWidth
+                            onClick={() => decide("dismissed")}
+                            disabled={deciding}
+                        >
+                            <X aria-hidden />
+                            Dismiss
+                        </Button>
+                    </div>
                 </div>
             )}
             {decision === "confirmed" && (
@@ -293,12 +304,21 @@ export function AiFindings({ documentId, scan, canScan, autoScan, about }) {
                 </div>
             )}
 
-            <p className="ai-findings__footer">
-                AI findings can be wrong. You make the decision.{" "}
-                <TextLink size="sm" onClick={run} disabled={running}>
+            {/* Under a divider: the reminder, and a small button to run the check again */}
+            <div className="ai-findings__footer">
+                <p className="ai-findings__footer-text">
+                    AI findings can be wrong. You make the decision.
+                </p>
+                <Button
+                    size="sm"
+                    variant="secondary"
+                    onClick={run}
+                    disabled={running}
+                >
+                    <RotateCw aria-hidden />
                     Check again
-                </TextLink>
-            </p>
+                </Button>
+            </div>
         </CustomCard>
     );
 }
