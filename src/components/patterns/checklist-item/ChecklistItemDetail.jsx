@@ -434,11 +434,9 @@ function ChecklistItemBody({ item, data }) {
                                     }
                                 />
                             </CustomCard>
-                            {/* Still shown after uploading, so the client can check what they sent */}
-                            <ProvideCard
-                                item={item}
-                                className="checklist-item__grow"
-                            />
+                            {/* Still shown after uploading, so the client can check what they sent.
+                                Only as tall as its content. */}
+                            <ProvideCard item={item} />
                         </>
                     )}
                 </div>
