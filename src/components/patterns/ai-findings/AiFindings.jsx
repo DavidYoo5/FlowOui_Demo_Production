@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, useTransition } from "react";
 import { ArrowRight, Check, RotateCw, Sparkles, X } from "lucide-react";
 import {
     decideDocumentScan,
+    draftDocumentChanges,
     requestDocumentChanges,
     runDocumentScan,
 } from "@/app/staff/review/actions";
@@ -294,6 +295,7 @@ export function AiFindings({ documentId, scan, canScan, autoScan, about }) {
                 <div className="ai-findings__actions">
                     <RequestChangesDialog
                         action={requestDocumentChanges}
+                        draftAction={draftDocumentChanges}
                         about={about}
                         fields={{ documentId }}
                         trigger="primary"
