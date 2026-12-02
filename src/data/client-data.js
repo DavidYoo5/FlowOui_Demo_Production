@@ -54,12 +54,16 @@ export function currentData() {
     return state.data;
 }
 
+// Saves in progress: a live reload waits for them, so it never undoes what the client just did.
+let pendingWrites = 0;
+
 // Shows change(data) straight away, then runs write(). If write fails, puts the data back and
 // throws a message the form can show. write returns a Supabase result ({ error }) or throws.
 export async function mutate(change, write) {
     if (state.status !== "ready") return;
     const before = state.data;
     setState({ ...state, data: change(before) });
+    pendingWrites++;
     try {
         const result = await write();
         if (result?.error) throw result.error;
@@ -69,6 +73,8 @@ export async function mutate(change, write) {
         throw new Error(
             "We couldn't save your changes. Check your connection and try again.",
         );
+    } finally {
+        pendingWrites--;
     }
 }
 
@@ -83,7 +89,69 @@ export function updateLoadedProfile(changes) {
 
 // Forget the loaded data (sign-in / sign-out), so the next screen loads the new user's own.
 export function resetClientData() {
+    stopLive();
     state = { status: "idle" };
+}
+
+// ---- Live updates -----------------------------------------------------------
+// While a client page is open, Supabase tells the browser when any of this client's rows change
+// (a request from the case team, a reviewed document, a memo reply…; the database only sends rows
+// the client may read). The data is then quietly loaded again, so new things appear without a
+// refresh. Changes arriving close together cause one reload; a reload waits for the client's own
+// saves to finish first.
+
+let channel = null;
+let reloadTimer = null;
+
+function stopLive() {
+    clearTimeout(reloadTimer);
+    if (channel) supabase().removeChannel(channel);
+    channel = null;
+}
+
+function scheduleReload() {
+    clearTimeout(reloadTimer);
+    reloadTimer = setTimeout(async () => {
+        if (state.status !== "ready") return;
+        if (pendingWrites > 0) return scheduleReload(); // try again once the save is done
+        const next = await fetchData();
+        // Keep showing what's there if the reload failed, or if a save started meanwhile.
+        if (next.status === "ready" && state.status === "ready" && pendingWrites === 0)
+            setState(next);
+    }, 600);
+}
+
+function startLive(clientId) {
+    stopLive();
+    const mine = { schema: "public", filter: `client_id=eq.${clientId}` };
+    channel = supabase().channel(`client-${clientId}`);
+    for (const table of [
+        "applications",
+        "documents",
+        "memos",
+        "updates",
+        "review_requests",
+    ])
+        channel.on("postgres_changes", { event: "*", table, ...mine }, scheduleReload);
+    channel
+        // Memo messages have no client_id; the database only sends the client's own.
+        .on(
+            "postgres_changes",
+            { event: "*", schema: "public", table: "memo_messages" },
+            scheduleReload,
+        )
+        // Staff changing the visa type or due date
+        .on(
+            "postgres_changes",
+            {
+                event: "UPDATE",
+                schema: "public",
+                table: "profiles",
+                filter: `id=eq.${clientId}`,
+            },
+            scheduleReload,
+        )
+        .subscribe();
 }
 
 // ---- Rows → the shape above -------------------------------------------------
@@ -118,13 +186,14 @@ const check = ({ data, error }) => {
     return data;
 };
 
-async function load() {
+// Everything the client screens show, as the next state ({ status: "ready", data } or why not).
+async function fetchData() {
     const db = supabase();
     try {
         const {
             data: { user },
         } = await db.auth.getUser();
-        if (!user) return setState({ status: "signed-out" });
+        if (!user) return { status: "signed-out" };
 
         const profile = check(
             await db
@@ -134,11 +203,11 @@ async function load() {
                 .single(),
         );
         if (profile.role !== "client") {
-            return setState({
+            return {
                 status: "error",
                 message:
                     "These pages are for clients. Sign in with a client account to see them.",
-            });
+            };
         }
 
         const mine = (table, columns) =>
@@ -185,7 +254,7 @@ async function load() {
             );
         }
 
-        setState({
+        return {
             status: "ready",
             data: {
                 profile,
@@ -215,15 +284,22 @@ async function load() {
                     at: row.created_at,
                 })),
             },
-        });
+        };
     } catch (error) {
         console.error("Loading client data failed", error);
-        setState({
+        return {
             status: "error",
             message:
                 "We couldn't load your information. Refresh the page and try again.",
-        });
+        };
     }
+}
+
+// First load of a page visit; then live updates keep it current.
+async function load() {
+    const next = await fetchData();
+    setState(next);
+    if (next.status === "ready") startLive(next.data.profile.id);
 }
 
 // Starts loading on the first subscriber. Used by useClientDataState.
