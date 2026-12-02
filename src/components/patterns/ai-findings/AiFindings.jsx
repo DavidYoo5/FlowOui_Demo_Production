@@ -307,7 +307,7 @@ export function AiFindings({ documentId, scan, canScan, autoScan, about }) {
             {/* Under a divider: the reminder, and a small button to run the check again */}
             <div className="ai-findings__footer">
                 <p className="ai-findings__footer-text">
-                    AI findings can be wrong. You make the decision.
+                    AI findings can be wrong.
                 </p>
                 <Button
                     size="sm"
