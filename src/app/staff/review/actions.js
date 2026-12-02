@@ -9,6 +9,7 @@ import { revalidatePath } from "next/cache";
 import { checklistFor, findChecklistItem } from "@/data/checklist-items";
 import { INTAKE_CATEGORIES } from "@/data/intake-steps";
 import { SCAN_MODEL, ScanError, scanDocument } from "@/lib/document-scan";
+import { DraftError, draftIntakeRequest } from "@/lib/request-draft";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 import { firstName } from "@/lib/format";
 import { notifyClient } from "@/lib/notify";
@@ -127,6 +128,40 @@ export async function completeIntakeReview(clientId) {
 
 // Sends the intake back with a request attached to one answer (or a whole section).
 // The client sees it beside that answer and in Updates & Memo, edits, and sends again.
+// "Draft with AI" in the Request changes dialog on the intake review: writes a message to the
+// client about one field, step or section (lib/request-draft.js), from their answers and any notes
+// the staff member typed. Nothing is saved or sent. Returns { ok: true, draft } or { ok: false, message }.
+export async function draftIntakeChanges(fields, notes) {
+    try {
+        await requireStaffAction();
+    } catch (error) {
+        return fail(error.message);
+    }
+    const about = {
+        clientId: String(fields?.clientId ?? ""),
+        category: String(fields?.category ?? ""),
+        stepId: String(fields?.stepId ?? "") || null,
+        fieldName: String(fields?.fieldName ?? "") || null,
+        label: String(fields?.label ?? "").slice(0, 200),
+    };
+    if (!about.clientId || !about.category)
+        return fail("We couldn't tell what this request is about.");
+    if (String(notes ?? "").length > MAX_MESSAGE)
+        return fail("Keep your notes under 5,000 characters.");
+    try {
+        const draft = await draftIntakeRequest(
+            getSupabaseAdminClient(),
+            about,
+            String(notes ?? ""),
+        );
+        return { ok: true, draft };
+    } catch (error) {
+        if (error instanceof DraftError) return fail(error.message);
+        console.error("Request draft failed", error);
+        return fail("The AI couldn't write a draft. Try again.");
+    }
+}
+
 export async function requestIntakeChanges(_previous, formData) {
     let session;
     try {

@@ -18,6 +18,7 @@ import { requireRole } from "@/lib/session";
 import { cn } from "@/lib/utils";
 import {
     completeIntakeReview,
+    draftIntakeChanges,
     markSectionReviewed,
     requestIntakeChanges,
 } from "../../actions";
@@ -212,6 +213,7 @@ export default async function ReviewIntakePage({ params, searchParams }) {
                     <div className="review-actions__group">
                         <RequestChangesDialog
                             action={requestIntakeChanges}
+                            draftAction={draftIntakeChanges}
                             about={{
                                 title: `${clientName} · ${category.label}`,
                             }}

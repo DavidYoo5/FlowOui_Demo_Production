@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useId, useRef } from "react";
+import { useActionState, useId, useRef, useState, useTransition } from "react";
 import { Sparkles, X } from "lucide-react";
 import { FormField } from "@/components/patterns/custom-form/FormField";
 import { FormMessage } from "@/components/patterns/form-message/FormMessage";
@@ -17,6 +17,8 @@ import "./Review.css";
 //   fields   hidden form fields sent with the message, e.g. { clientId, stepId, fieldName, label }
 //   trigger  "button" (outline pill, default) | "primary" (filled pill) | "small" (compact pill beside an answer)
 //   defaultMessage  text to start the message with, e.g. the AI check's draft (aiDraft: true labels it)
+//   draftAction     optional server action (fields, notes) => { ok, draft } | { ok: false, message }:
+//                   adds a "Draft with AI" button that writes (or polishes) the message
 export function RequestChangesDialog({
     action,
     about,
@@ -26,10 +28,36 @@ export function RequestChangesDialog({
     placeholder = "What needs to change, and how can the client fix it?",
     defaultMessage = "",
     aiDraft = false,
+    draftAction,
 }) {
     const dialogRef = useRef(null);
     const id = useId();
     const [result, formAction] = useActionState(action, null);
+    const messageRef = useRef(null);
+    const [drafted, setDrafted] = useState(aiDraft); // shows the "AI suggested draft" label
+    const [draftError, setDraftError] = useState("");
+    const [drafting, startDrafting] = useTransition();
+
+    // Sends what's typed so far as notes; the AI's message replaces it (staff edit before sending).
+    function draftWithAi() {
+        setDraftError("");
+        startDrafting(async () => {
+            const outcome = await draftAction(
+                fields,
+                messageRef.current?.value ?? "",
+            );
+            if (!outcome?.ok) {
+                setDraftError(
+                    outcome?.message ??
+                        "The AI couldn't write a draft. Try again.",
+                );
+                return;
+            }
+            messageRef.current.value = outcome.draft;
+            messageRef.current.focus();
+            setDrafted(true);
+        });
+    }
 
     return (
         <>
@@ -94,7 +122,7 @@ export function RequestChangesDialog({
                             value={value ?? ""}
                         />
                     ))}
-                    {aiDraft && (
+                    {drafted && (
                         <p className="review-dialog__ai">
                             <Sparkles aria-hidden />
                             AI suggested draft · edit it before sending
@@ -107,9 +135,29 @@ export function RequestChangesDialog({
                             rows={4}
                             placeholder={placeholder}
                             defaultValue={defaultMessage}
+                            ref={messageRef}
+                            readOnly={drafting}
                             required
                         />
                     </FormField>
+                    {draftAction && (
+                        <div className="review-dialog__draft">
+                            <Button
+                                size="sm"
+                                variant="secondary"
+                                onClick={draftWithAi}
+                                disabled={drafting}
+                            >
+                                <Sparkles aria-hidden />
+                                {drafting ? "Writing draft…" : "Draft with AI"}
+                            </Button>
+                            <p className="review-dialog__note">
+                                Type a few notes first and the AI turns them into
+                                a message, or leave it empty for a suggestion.
+                            </p>
+                        </div>
+                    )}
+                    <FormMessage variant="error">{draftError}</FormMessage>
                     <FormMessage variant="error">
                         {result && !result.ok && result.message}
                     </FormMessage>
