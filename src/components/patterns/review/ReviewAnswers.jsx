@@ -1,4 +1,7 @@
-import { requestIntakeChanges } from "@/app/staff/review/actions";
+import {
+    draftIntakeChanges,
+    requestIntakeChanges,
+} from "@/app/staff/review/actions";
 import { RequestChangesDialog } from "@/components/patterns/review/RequestChangesDialog";
 import { getCategorySteps, hasEntries, isFieldDisabled } from "@/lib/intake";
 import { feedTime } from "@/lib/updates";
@@ -28,6 +31,7 @@ export function ReviewAnswers({
             canRequest && (
                 <RequestChangesDialog
                     action={requestIntakeChanges}
+                    draftAction={draftIntakeChanges}
                     trigger="small"
                     triggerLabel="Add feedback"
                     about={{ title: `${clientName} · ${label}` }}
