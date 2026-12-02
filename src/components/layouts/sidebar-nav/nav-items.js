@@ -2,7 +2,6 @@ import {
     ChartColumn,
     createLucideIcon,
     FileText,
-    ListChecks,
     History,
     MailPlus,
     User,
@@ -39,7 +38,7 @@ export const NAV_ITEMS = {
     staff: [
         { label: "Overview", href: ROUTES.staff.overview, icon: ChartColumn },
         { label: "All clients", href: ROUTES.staff.clients, icon: Users },
-        { label: "Review queue", href: ROUTES.staff.review, icon: ListChecks },
+        { label: "Review queue", href: ROUTES.staff.review, icon: ListChecksAll },
         {
             label: "Updates & Memo",
             href: ROUTES.staff.updates,
