@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useTransition } from "react";
-import { Sparkles } from "lucide-react";
+import { ArrowRight, Sparkles } from "lucide-react";
 import {
     decideDocumentScan,
     requestDocumentChanges,
@@ -119,6 +119,9 @@ export function AiFindings({ documentId, scan, canScan, autoScan, about }) {
     const issues = result.issues ?? [];
     const comparison = result.comparison ?? [];
     const previous = result.previousRequest;
+    // What changed since the previous version (replacements only; checks run before this
+    // feature don't have it)
+    const changed = result.changesFromPrevious;
     const hasIssues = issues.length > 0;
     const pill =
         decision === "confirmed" ? (
@@ -138,6 +141,46 @@ export function AiFindings({ documentId, scan, canScan, autoScan, about }) {
             {header(pill)}
             {result.summary && (
                 <p className="ai-findings__summary">{result.summary}</p>
+            )}
+
+            {(changed?.summary || changed?.changes?.length > 0) && (
+                <section className="ai-findings__section">
+                    <h3 className="ai-findings__heading">
+                        Changes from the previous version
+                    </h3>
+                    {changed.summary && (
+                        <p className="ai-findings__text">{changed.summary}</p>
+                    )}
+                    {changed.changes.length > 0 && (
+                        <ul className="ai-findings__changes">
+                            {changed.changes.map((change, index) => (
+                                <li key={index} className="ai-findings__change">
+                                    <strong>
+                                        {change.what}
+                                        {change.page
+                                            ? ` · Page ${change.page}`
+                                            : ""}
+                                    </strong>
+                                    <span className="ai-findings__change-values">
+                                        <span
+                                            className={cn(
+                                                "ai-findings__change-before",
+                                                !change.before &&
+                                                    "ai-findings__change-before--empty",
+                                            )}
+                                        >
+                                            {change.before || "Not there"}
+                                        </span>
+                                        <ArrowRight aria-label="changed to" />
+                                        <span className="ai-findings__change-after">
+                                            {change.after || "Removed"}
+                                        </span>
+                                    </span>
+                                </li>
+                            ))}
+                        </ul>
+                    )}
+                </section>
             )}
 
             {issues.map((issue, index) => (
