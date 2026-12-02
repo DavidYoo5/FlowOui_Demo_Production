@@ -1,8 +1,9 @@
 /* Block: .ai-assistant — the AI review assistant on the review queue: orb + speech bubble */
+/* Top-aligned so the bubble sits level with the orb, not halfway down the name and status */
 .ai-assistant {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
+    align-items: flex-start;
     gap: var(--space-4) var(--space-6);
 }
 
