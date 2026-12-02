@@ -6,6 +6,7 @@
 //   - problems with the file itself (cropped, blurry, missing pages, wrong document, expired…)
 //   - how its details compare with what the client entered in their intake
 //   - for a replacement, whether it fixes what staff asked for last time
+//   - for a replacement, what changed since the previous version (Claude reads both PDFs)
 //   - a draft change request for staff to edit, if anything needs fixing
 // Nothing here reaches the client: staff decide what to do with the findings.
 
@@ -91,6 +92,43 @@ const ScanResult = z.object({
                 "How this version deals with the earlier change request; empty if none",
             ),
     }),
+    changesFromPrevious: z
+        .object({
+            summary: z
+                .string()
+                .describe(
+                    "One sentence on what changed since the previous version, for staff; empty if there is no previous version",
+                ),
+            changes: z.array(
+                z.object({
+                    what: z
+                        .string()
+                        .describe(
+                            "The detail or part that changed, e.g. 'Expiry date', 'Photo', 'Page 2'",
+                        ),
+                    before: z
+                        .string()
+                        .describe(
+                            "How it was in the previous version; empty if it wasn't there",
+                        ),
+                    after: z
+                        .string()
+                        .describe(
+                            "How it is in the new upload; empty if it's gone",
+                        ),
+                    page: z
+                        .number()
+                        .int()
+                        .nullable()
+                        .describe(
+                            "1-based page number in the new upload, or null if it applies to the whole file",
+                        ),
+                }),
+            ),
+        })
+        .describe(
+            "Differences between the previous version and the new upload; empty when there is no previous version",
+        ),
     draftMessage: z
         .string()
         .describe(
@@ -98,14 +136,15 @@ const ScanResult = z.object({
         ),
 });
 
-const SYSTEM_PROMPT = `You help a Canadian immigration case team (RCICs and case coordinators) review documents their clients upload for visa applications. You check one uploaded PDF before a staff member reviews it. Staff make every decision; your findings are a second pair of eyes, and the client never sees them unless staff choose to send a change request.
+const SYSTEM_PROMPT = `You help a Canadian immigration case team (RCICs and case coordinators) review documents their clients upload for visa applications. You check one uploaded PDF before a staff member reviews it; when it replaces an earlier upload, the previous version is attached too, so you can say what changed. Staff make every decision; your findings are a second pair of eyes, and the client never sees them unless staff choose to send a change request.
 
-Check three things:
+Check these things:
 1. The file itself. Is it the document the requirement asks for? Is anything cut off at the edges, blurred, too dark, covered by glare, or missing (pages, corners, the back side)? Has an expiry or validity date passed, given today's date? Can every name, number and date be read?
 2. The details on it against the client's intake answers: names, date of birth, place of birth, sex, citizenship, document numbers and dates where the intake has them. Spelling differences, swapped day and month, and missing middle names all count as mismatches. Treat a value you cannot read as "unreadable", not as a mismatch.
 3. If staff asked for changes to an earlier version, whether this version fixes that.
+4. If the previous version is attached, what is different in the new upload: changed or corrected names, numbers and dates, pages added or removed, a different document altogether, sharper or worse image quality, parts that were cut off and now show (or the reverse). Give each difference its before and after values, so staff don't have to look for it. Leave out differences that don't matter for the review, such as the file name or scan size. If the two look the same, say so in the summary and list no changes.
 
-Only report problems you can see in the file; do not guess. If the document is fine, return no issues and an empty draftMessage. The draftMessage is written to the client: plain, friendly English, two sentences at most, naming the problem and exactly what to upload instead. Never mention AI, scanning or internal review in it.`;
+Issues and the intake comparison are about the new upload only. Only report problems you can see in the file; do not guess. If the document is fine, return no issues and an empty draftMessage. The draftMessage is written to the client: plain, friendly English, two sentences at most, naming the problem and exactly what to upload instead. Never mention AI, scanning or internal review in it.`;
 
 // The client's intake answers as "Section / Step / Field: value" lines, skipping empty answers
 // and questions that don't apply.
@@ -166,10 +205,11 @@ async function loadScanInput(admin, documentId) {
             .select("step_id, answer")
             .eq("client_id", document.client_id)
             .then((r) => r.data ?? []),
-        // The version just before this one of the same requirement, for its change request.
+        // The version just before this one of the same requirement: its change request, and its
+        // file to compare with.
         admin
             .from("documents")
-            .select("review_notes, status")
+            .select("review_notes, status, file_name, storage_path")
             .eq("client_id", document.client_id)
             .eq("slug", document.slug)
             .lt("created_at", document.created_at)
@@ -180,6 +220,19 @@ async function loadScanInput(admin, documentId) {
     ]);
     if (file.error || !file.data)
         throw new ScanError("We couldn't open the file to check it.");
+
+    // The previous version's PDF. If it can't be opened (or was uploaded before files were
+    // stored), the check still runs on the new upload, just without the comparison.
+    let previousPdf = null;
+    if (earlier?.storage_path) {
+        const previousFile = await admin.storage
+            .from("documents")
+            .download(earlier.storage_path);
+        if (previousFile.data)
+            previousPdf = Buffer.from(
+                await previousFile.data.arrayBuffer(),
+            ).toString("base64");
+    }
 
     const item =
         checklistFor(client?.visa_type).find((i) => i.id === document.slug) ??
@@ -199,6 +252,9 @@ async function loadScanInput(admin, documentId) {
             earlier?.status === "changes_required"
                 ? earlier.review_notes
                 : null,
+        previous: previousPdf
+            ? { pdf: previousPdf, fileName: earlier.file_name }
+            : null,
         clientName: client?.full_name || "the client",
     };
 }
@@ -235,9 +291,26 @@ export async function scanDocument(admin, documentId) {
                 {
                     role: "user",
                     content: [
+                        // For a replacement, the previous version comes first, so the new
+                        // upload (the one being checked) is always the last document.
+                        ...(input.previous
+                            ? [
+                                  {
+                                      type: "document",
+                                      title: `Previous version: ${input.previous.fileName}`,
+                                      source: {
+                                          type: "base64",
+                                          media_type: "application/pdf",
+                                          data: input.previous.pdf,
+                                      },
+                                  },
+                              ]
+                            : []),
                         {
                             type: "document",
-                            title: input.document.file_name,
+                            title: input.previous
+                                ? `New upload: ${input.document.file_name}`
+                                : input.document.file_name,
                             source: {
                                 type: "base64",
                                 media_type: "application/pdf",
@@ -250,9 +323,14 @@ export async function scanDocument(admin, documentId) {
                                 `Today's date: ${today}`,
                                 `Client: ${input.clientName}`,
                                 `Requirement this file was uploaded for:\n- ${input.requirement}`,
+                                input.previous
+                                    ? `Two PDFs are attached: the first is the previous version of this document, the second is the new upload you are checking. Compare them for changesFromPrevious.`
+                                    : "Only the new upload is attached (no previous version to compare with), so leave changesFromPrevious empty.",
                                 input.previousRequest
                                     ? `This replaces an earlier version. Staff asked the client to fix this:\n${input.previousRequest}`
-                                    : "This is the first version of this document.",
+                                    : input.previous
+                                      ? "Staff didn't ask for changes to the previous version (the client replaced it themselves)."
+                                      : "This is the first version of this document.",
                                 `The client's intake answers:\n${input.intake}`,
                             ].join("\n\n"),
                         },

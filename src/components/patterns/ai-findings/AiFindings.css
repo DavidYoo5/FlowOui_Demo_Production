@@ -111,6 +111,56 @@
     color: var(--color-muted-foreground);
 }
 
+/* Element: what changed since the previous version, one tinted box per change: the detail,
+   then old value → new value (old struck through, new in bold) */
+.ai-findings__changes {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin-top: var(--space-1);
+}
+
+.ai-findings__change {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: var(--space-2) var(--space-3);
+    border-left: 3px solid var(--color-primary);
+    border-radius: var(--space-2);
+    background-color: var(--color-secondary);
+    font-size: var(--font-size-sm);
+    color: var(--color-foreground);
+}
+
+.ai-findings__change-values {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1) var(--space-2);
+    overflow-wrap: anywhere;
+}
+
+.ai-findings__change-values svg {
+    flex-shrink: 0;
+    width: var(--icon-size-sm);
+    height: var(--icon-size-sm);
+    color: var(--color-muted-foreground);
+}
+
+.ai-findings__change-before {
+    color: var(--color-muted-foreground);
+    text-decoration: line-through;
+}
+
+/* Modifier: "Not there" (added in the new upload) isn't crossed out */
+.ai-findings__change-before--empty {
+    text-decoration: none;
+}
+
+.ai-findings__change-after {
+    font-weight: var(--font-weight-semibold);
+}
+
 .ai-findings__note {
     padding: var(--space-2) var(--space-3);
     border-radius: var(--space-2);
