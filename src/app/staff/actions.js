@@ -223,7 +223,7 @@ export async function approveForPackaging(_previous, formData) {
     }
     if (session.profile.job_title !== "RCIC")
         return fail(
-            "Only an RCIC can approve a file for packaging. Staff choose their role on My Profile.",
+            "Only an RCIC can approve a file for packaging. Ask your administrator to set your role.",
         );
     const clientId = read(formData, "clientId");
     const admin = getSupabaseAdminClient();
@@ -283,6 +283,8 @@ export async function startMemo(_previous, formData) {
         (item) => item.value === read(formData, "related"),
     );
     if (!subject) return fail("Add a subject.");
+    if (subject.length > 200)
+        return fail("Keep the subject under 200 characters.");
     if (!body) return fail("Write a message.");
     if (body.length > MAX_MEMO_LENGTH)
         return fail("Keep the message under 5,000 characters.");
