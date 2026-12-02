@@ -16,7 +16,11 @@ import { ago } from "@/lib/format";
 import { documentLink, getDocumentReview, listStaff } from "@/lib/review-queue";
 import { ROUTES } from "@/lib/routes";
 import { requireRole } from "@/lib/session";
-import { approveDocument, requestDocumentChanges } from "../../actions";
+import {
+    approveDocument,
+    draftDocumentChanges,
+    requestDocumentChanges,
+} from "../../actions";
 import "@/components/patterns/review/Review.css";
 
 export const metadata = { title: "Review document · FlowOui Staff" };
@@ -220,6 +224,7 @@ export default async function ReviewDocumentPage({ params }) {
                         // page is open), so the message box picks it up.
                         key={aiDraft}
                         action={requestDocumentChanges}
+                        draftAction={draftDocumentChanges}
                         about={{
                             title: `${clientName} · ${label} / v${version}`,
                         }}
