@@ -226,10 +226,7 @@ function DetailsCard({ profile }) {
             phone: String(formData.get("phone") ?? "").trim(),
             country: String(formData.get("country") ?? ""),
             city: String(formData.get("city") ?? "").trim(),
-            // Staff only: Admin or RCIC, shown in the sidebar and on the review pages.
-            ...(isStaff && {
-                job_title: String(formData.get("jobTitle") ?? "").trim(),
-            }),
+            // (Staff role isn't saved here: it's set by an administrator, see the Role field.)
         };
         const email = String(formData.get("email") ?? "").trim();
         setSaved(false);
@@ -359,23 +356,29 @@ function DetailsCard({ profile }) {
                             defaultValue={profile.city}
                         />
                     </FormField>
+                    {/* Staff role (Admin or RCIC): shown, not editable. Only an RCIC can approve
+                        files for packaging, so staff can't give themselves the role; it's set
+                        in Supabase (profiles.job_title). */}
                     {isStaff && (
                         <FormField id="jobTitle" label="Role">
-                            <Select
+                            <Input
                                 id="jobTitle"
-                                name="jobTitle"
-                                defaultValue={profile.job_title}
-                                required
+                                value={
+                                    STAFF_ROLES.find(
+                                        (role) =>
+                                            role.value === profile.job_title,
+                                    )?.label ?? "Not set yet"
+                                }
+                                readOnly
+                                disabled
+                                aria-describedby="jobTitle-note"
+                            />
+                            <p
+                                id="jobTitle-note"
+                                className="profile-form__hint"
                             >
-                                <option value="" disabled>
-                                    Choose your role
-                                </option>
-                                {STAFF_ROLES.map((role) => (
-                                    <option key={role.value} value={role.value}>
-                                        {role.label}
-                                    </option>
-                                ))}
-                            </Select>
+                                Your role is set by your administrator.
+                            </p>
                         </FormField>
                     )}
                 </div>
