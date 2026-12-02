@@ -63,15 +63,25 @@ export default async function StaffOverviewPage() {
 
     const queueRows = myQueue.slice(0, 8).map((item) => ({
         id: item.id,
+        // The client's picture (or initials) and name, linking to their client page, as on All clients
         client: (
-            <span className="client-cell">
-                <span className="staff-home__name">
-                    {clientName(item.client)}
+            <Link
+                href={ROUTES.staff.client(item.client.id)}
+                className="client-person"
+            >
+                <Avatar
+                    src={item.client.avatar_url}
+                    name={item.client.full_name}
+                />
+                <span className="client-cell client-cell--start client-person__text">
+                    <span className="client-cell__name">
+                        {clientName(item.client)}
+                    </span>
+                    <span className="client-cell__email">
+                        {item.client.application_ref}
+                    </span>
                 </span>
-                <span className="client-cell__email">
-                    {item.client.application_ref}
-                </span>
-            </span>
+            </Link>
         ),
         needs: item.title,
         received: ago(item.receivedAt),
