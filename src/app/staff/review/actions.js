@@ -9,7 +9,11 @@ import { revalidatePath } from "next/cache";
 import { checklistFor, findChecklistItem } from "@/data/checklist-items";
 import { INTAKE_CATEGORIES } from "@/data/intake-steps";
 import { SCAN_MODEL, ScanError, scanDocument } from "@/lib/document-scan";
-import { DraftError, draftIntakeRequest } from "@/lib/request-draft";
+import {
+    DraftError,
+    draftDocumentRequest,
+    draftIntakeRequest,
+} from "@/lib/request-draft";
 import { getSupabaseAdminClient } from "@/lib/supabase/admin";
 import { firstName } from "@/lib/format";
 import { notifyClient } from "@/lib/notify";
@@ -304,6 +308,35 @@ export async function approveDocument(documentId) {
             label.toLowerCase(),
         ),
     );
+}
+
+// "Draft with AI" in the Request changes dialog on the document review / compare page: writes a
+// message about one upload (lib/request-draft.js) from the requirement, its saved AI check and any
+// notes the staff member typed. Nothing is saved or sent. Returns { ok: true, draft } or
+// { ok: false, message }.
+export async function draftDocumentChanges(fields, notes) {
+    try {
+        await requireStaffAction();
+    } catch (error) {
+        return fail(error.message);
+    }
+    const documentId = String(fields?.documentId ?? "");
+    if (!documentId)
+        return fail("We couldn't tell which document this is about.");
+    if (String(notes ?? "").length > MAX_MESSAGE)
+        return fail("Keep your notes under 5,000 characters.");
+    try {
+        const draft = await draftDocumentRequest(
+            getSupabaseAdminClient(),
+            documentId,
+            String(notes ?? ""),
+        );
+        return { ok: true, draft };
+    } catch (error) {
+        if (error instanceof DraftError) return fail(error.message);
+        console.error("Document request draft failed", error);
+        return fail("The AI couldn't write a draft. Try again.");
+    }
 }
 
 export async function requestDocumentChanges(_previous, formData) {
