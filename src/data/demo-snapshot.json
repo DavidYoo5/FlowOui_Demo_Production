@@ -1,0 +1,679 @@
+{
+  "savedAt": "2026-12-02T11:02:57.572Z",
+  "clientId": "3f24fa18-df4f-4ebb-b1ac-52302ad50c86",
+  "staffId": "4e3c86d4-8738-4c42-9bf8-056f209fc083",
+  "profiles": [
+    {
+      "id": "3f24fa18-df4f-4ebb-b1ac-52302ad50c86",
+      "full_name": "Olivia Kim",
+      "phone": "+82 10-4821-7735",
+      "country": "South Korea",
+      "city": "Seoul",
+      "avatar_url": "https://bylfllxkzglqxiirwshk.supabase.co/storage/v1/object/public/avatars/3f24fa18-df4f-4ebb-b1ac-52302ad50c86/avatar-1796065968681.png",
+      "job_title": "",
+      "visa_type": "study_permit",
+      "due_date": "2027-09-02",
+      "application_ref": "FO-2026-001",
+      "assigned_to": "4e3c86d4-8738-4c42-9bf8-056f209fc083",
+      "activity_seen_at": null,
+      "email_notifications": true
+    },
+    {
+      "id": "4e3c86d4-8738-4c42-9bf8-056f209fc083",
+      "full_name": "Noah Patel",
+      "phone": "",
+      "country": "",
+      "city": "",
+      "avatar_url": "https://bylfllxkzglqxiirwshk.supabase.co/storage/v1/object/public/avatars/4e3c86d4-8738-4c42-9bf8-056f209fc083/avatar-1796066043736.png",
+      "job_title": "RCIC",
+      "visa_type": null,
+      "due_date": null,
+      "application_ref": "FO-2026-003",
+      "assigned_to": null,
+      "activity_seen_at": "2026-12-02T03:05:52.828+00:00",
+      "email_notifications": true
+    }
+  ],
+  "application": {
+    "id": "966c1a31-041b-4fd0-bbe6-018e19977ad9",
+    "client_id": "3f24fa18-df4f-4ebb-b1ac-52302ad50c86",
+    "status": "submitted",
+    "progress": 100,
+    "intake_saved_at": "2026-12-01T05:03:15.279+00:00",
+    "submitted_at": "2026-11-30T21:08:17.622+00:00",
+    "created_at": "2026-11-27T23:42:03.486645+00:00",
+    "updated_at": "2026-12-01T05:03:15.762775+00:00",
+    "intake_submissions": 1,
+    "intake_reviewed_sections": [],
+    "intake_reviewed_at": null,
+    "intake_reviewed_by": null,
+    "rcic_approved_at": null,
+    "rcic_approved_by": null
+  },
+  "intakeAnswers": [
+    {
+      "client_id": "3f24fa18-df4f-4ebb-b1ac-52302ad50c86",
+      "step_id": "admission-removal",
+      "answer": {
+        "date": "",
+        "country": "",
+        "decision": "",
+        "explanation": "",
+        "refusedEntry": "no"
+      },
+      "updated_at": "2026-11-30T20:48:17.473+00:00"
+    },
+    {
+      "client_id": "3f24fa18-df4f-4ebb-b1ac-52302ad50c86",
+      "step_id": "birth-physical",
+      "answer": {
+        "sex": "Female",
+        "height": "165 cm",
+        "eyeColour": "Brown",
+        "dateOfBirth": "2001-04-18",
+        "placeOfBirth": "Busan, South Korea"
+      },
+      "updated_at": "2026-12-01T05:03:15.279+00:00"
+    },
+    {
+      "client_id": "3f24fa18-df4f-4ebb-b1ac-52302ad50c86",
+      "step_id": "children",
+      "answer": {
+        "entries": [],
+        "hasChildren": "no"
+      },
+      "updated_at": "2026-11-30T20:48:17.473+00:00"
+    },
+    {
+      "client_id": "3f24fa18-df4f-4ebb-b1ac-52302ad50c86",
+      "step_id": "contact",
+      "answer": {
+        "email": "olivia.kim.demo@example.com",
+        "landline": "",
+        "cellphone": "+82 10-4821-7735",
+        "occupation": "Marketing coordinator",
+        "nationality": "South Korea"
+      },
+      "updated_at": "2026-11-30T20:48:17.473+00:00"
+    },
+    {
+      "client_id": "3f24fa18-df4f-4ebb-b1ac-52302ad50c86",
+      "step_id": "criminal-proceedings",
+      "answer": {
+        "charged": "no",
+        "country": "",
+        "offence": "",
+        "dateStatus": "",
+        "familyMember": ""
+      },
+      "updated_at": "2026-11-30T20:48:17.473+00:00"
+    },
+    {
+      "client_id": "3f24fa18-df4f-4ebb-b1ac-52302ad50c86",
+      "step_id": "current-address",
+      "answer": {
+        "city": "Seoul",
+        "street": "112 Teheran-ro, Gangnam-gu",
+        "country": "South Korea",
+        "province": "Seoul",
+        "postalCode": "06133"
+      },
+      "updated_at": "2026-11-30T20:48:17.473+00:00"
+    },
+    {
+      "client_id": "3f24fa18-df4f-4ebb-b1ac-52302ad50c86",
+      "step_id": "current-employment",
+      "answer": {
+        "city": "Seoul",
+        "from": "2023-04",
+        "street": "77 Saemunan-ro, Jongno-gu",
+        "country": "South Korea",
+        "employed": "yes",
+        "employer": "Hanbit Media Group",
+        "position": "Marketing coordinator",
+        "province": "Seoul",
+        "postalCode": "03185",
+        "hoursPerWeek": "40",
+        "responsibilities": "Plan social media campaigns, prepare monthly performance reports and coordinate with design and sales teams."
+      },
+      "updated_at": "2026-11-30T20:48:17.473+00:00"
+    },
+    {
+      "client_id": "3f24fa18-df4f-4ebb-b1ac-52302ad50c86",
+      "step_id": "eca",
+      "answer": {
+        "hasEca": "no",
+        "entries": []
+      },
+      "updated_at": "2026-11-30T20:48:17.473+00:00"
+    },
+    {
+      "client_id": "3f24fa18-df4f-4ebb-b1ac-52302ad50c86",
+      "step_id": "father-details",
+      "answer": {
+        "city": "Seoul",
+        "email": "",
+        "street": "112 Teheran-ro, Gangnam-gu",
+        "country": "South Korea",
+        "lastName": "Kim",
+        "province": "Seoul",
+        "firstName": "Sung-ho",
+        "middleName": "",
+        "occupation": "Civil engineer",
+        "postalCode": "06133",
+        "dateOfBirth": "1969-01-22",
+        "deceasedDate": "",
+        "placeOfBirth": "Busan, South Korea",
+        "statusAbroad": "",
+        "maritalStatus": "Married",
+        "livingOrDeceased": "Living"
+      },
+      "updated_at": "2026-11-30T20:48:17.473+00:00"
+    },
+    {
+      "client_id": "3f24fa18-df4f-4ebb-b1ac-52302ad50c86",
+      "step_id": "language-test",
+      "answer": {
+        "entries": [
+          {
+            "result": "Overall 7.5 (L 8.0, R 7.5, W 7.0, S 7.0)",
+            "testDate": "2026-08-22",
+            "testType": "IELTS Academic"
+          }
+        ],
+        "hasTakenTest": "yes"
+      },
+      "updated_at": "2026-11-30T20:48:17.473+00:00"
+    },
+    {
+      "client_id": "3f24fa18-df4f-4ebb-b1ac-52302ad50c86",
+      "step_id": "legal-identity",
+      "answer": {
+        "lastName": "Kim",
+        "firstName": "Olivia",
+        "middleName": "",
+        "otherNames": "Kim Ji-woo (김지우)",
+        "citizenship": "South Korea"
+      },
+      "updated_at": "2026-12-01T05:03:13.956+00:00"
+    },
+    {
+      "client_id": "3f24fa18-df4f-4ebb-b1ac-52302ad50c86",
+      "step_id": "marital-status",
+      "answer": {
+        "marriageDate": "",
+        "maritalStatus": "Single",
+        "spouseLastName": "",
+        "spouseFirstName": "",
+        "spouseOccupation": ""
+      },
+      "updated_at": "2026-11-30T20:48:17.473+00:00"
+    },
+    {
+      "client_id": "3f24fa18-df4f-4ebb-b1ac-52302ad50c86",
+      "step_id": "medical-history",
+      "answer": {
+        "dates": "",
+        "condition": "",
+        "explanation": "",
+        "personConcerned": "",
+        "seriousCondition": "no"
+      },
+      "updated_at": "2026-11-30T20:48:17.473+00:00"
+    },
+    {
+      "client_id": "3f24fa18-df4f-4ebb-b1ac-52302ad50c86",
+      "step_id": "mother-details",
+      "answer": {
+        "city": "Seoul",
+        "email": "",
+        "street": "112 Teheran-ro, Gangnam-gu",
+        "country": "South Korea",
+        "lastName": "Park",
+        "province": "Seoul",
+        "firstName": "Min-ji",
+        "middleName": "",
+        "occupation": "High school teacher",
+        "postalCode": "06133",
+        "dateOfBirth": "1972-09-03",
+        "deceasedDate": "",
+        "placeOfBirth": "Daegu, South Korea",
+        "statusAbroad": "",
+        "maritalStatus": "Married",
+        "livingOrDeceased": "Living"
+      },
+      "updated_at": "2026-11-30T20:48:17.473+00:00"
+    },
+    {
+      "client_id": "3f24fa18-df4f-4ebb-b1ac-52302ad50c86",
+      "step_id": "passport",
+      "answer": {
+        "issueDate": "2022-03-10",
+        "expiryDate": "2032-03-09",
+        "placeOfIssue": "Seoul",
+        "countryOfIssue": "South Korea",
+        "passportNumber": "M48213765"
+      },
+      "updated_at": "2026-11-30T20:48:17.473+00:00"
+    },
+    {
+      "client_id": "3f24fa18-df4f-4ebb-b1ac-52302ad50c86",
+      "step_id": "past-applications",
+      "answer": {
+        "entries": [
+          {
+            "details": "eTA for the December 2025 visit to Vancouver",
+            "outcome": "Approved",
+            "applicationDate": "2025-10-01",
+            "applicationType": "Visitor"
+          }
+        ],
+        "appliedBefore": "yes"
+      },
+      "updated_at": "2026-11-30T20:48:17.473+00:00"
+    },
+    {
+      "client_id": "3f24fa18-df4f-4ebb-b1ac-52302ad50c86",
+      "step_id": "previous-addresses",
+      "answer": {
+        "entries": [
+          {
+            "to": "2019-02-28",
+            "city": "Busan",
+            "from": "2001-04-18",
+            "street": "45 Haeundae-ro, Haeundae-gu",
+            "country": "South Korea",
+            "province": "Busan"
+          }
+        ],
+        "hadOtherAddress": "yes"
+      },
+      "updated_at": "2026-11-30T20:48:17.473+00:00"
+    },
+    {
+      "client_id": "3f24fa18-df4f-4ebb-b1ac-52302ad50c86",
+      "step_id": "previous-employment",
+      "answer": {
+        "entries": [
+          {
+            "to": "2022-12",
+            "city": "Seoul",
+            "from": "2021-03",
+            "street": "",
+            "country": "South Korea",
+            "employer": "Cafe Onion Seongsu",
+            "position": "Barista (part-time)",
+            "province": "Seoul",
+            "postalCode": "",
+            "hoursPerWeek": "15",
+            "responsibilities": "Served customers and trained new staff on weekends."
+          }
+        ],
+        "workedElsewhere": "yes"
+      },
+      "updated_at": "2026-11-30T20:48:17.473+00:00"
+    },
+    {
+      "client_id": "3f24fa18-df4f-4ebb-b1ac-52302ad50c86",
+      "step_id": "previous-relationships",
+      "answer": {
+        "relationshipEnd": "",
+        "previouslyMarried": "no",
+        "relationshipStart": "",
+        "formerSpouseLastName": "",
+        "formerSpouseFirstName": "",
+        "formerSpouseDateOfBirth": ""
+      },
+      "updated_at": "2026-11-30T20:48:17.473+00:00"
+    },
+    {
+      "client_id": "3f24fa18-df4f-4ebb-b1ac-52302ad50c86",
+      "step_id": "schooling",
+      "answer": {
+        "entries": [
+          {
+            "to": "2023-02",
+            "city": "Seoul",
+            "from": "2019-03",
+            "street": "50 Yonsei-ro, Seodaemun-gu",
+            "country": "South Korea",
+            "province": "Seoul",
+            "credential": "Bachelor of Business Administration",
+            "postalCode": "03722",
+            "institution": "Yonsei University",
+            "fieldOfStudy": "Business Administration"
+          },
+          {
+            "to": "2019-02",
+            "city": "Busan",
+            "from": "2016-03",
+            "street": "",
+            "country": "South Korea",
+            "province": "Busan",
+            "credential": "High school diploma",
+            "postalCode": "",
+            "institution": "Haeundae Girls' High School",
+            "fieldOfStudy": "General studies"
+          }
+        ]
+      },
+      "updated_at": "2026-11-30T20:48:17.473+00:00"
+    },
+    {
+      "client_id": "3f24fa18-df4f-4ebb-b1ac-52302ad50c86",
+      "step_id": "siblings",
+      "answer": {
+        "entries": [
+          {
+            "sex": "Male",
+            "city": "Seoul",
+            "email": "",
+            "street": "112 Teheran-ro, Gangnam-gu",
+            "country": "South Korea",
+            "lastName": "Kim",
+            "province": "Seoul",
+            "firstName": "Daniel",
+            "middleName": "",
+            "postalCode": "06133",
+            "dateOfBirth": "2004-07-11",
+            "placeOfBirth": "Seoul, South Korea",
+            "statusAbroad": "",
+            "maritalStatus": "Single"
+          }
+        ],
+        "hasSiblings": "yes"
+      },
+      "updated_at": "2026-11-30T20:48:17.473+00:00"
+    },
+    {
+      "client_id": "3f24fa18-df4f-4ebb-b1ac-52302ad50c86",
+      "step_id": "status-citizenship",
+      "answer": {
+        "statusExpiry": "",
+        "immigrationStatus": "",
+        "otherCitizenships": "",
+        "countryOfResidence": "",
+        "livingOutsideNationality": "no"
+      },
+      "updated_at": "2026-11-30T20:48:17.473+00:00"
+    },
+    {
+      "client_id": "3f24fa18-df4f-4ebb-b1ac-52302ad50c86",
+      "step_id": "travel",
+      "answer": {
+        "entries": [
+          {
+            "to": "2024-07-16",
+            "from": "2024-07-02",
+            "country": "Japan",
+            "purpose": "Tourism",
+            "location": "Tokyo and Osaka"
+          },
+          {
+            "to": "2026-01-04",
+            "from": "2025-12-20",
+            "country": "Canada",
+            "purpose": "Visiting a friend and touring campuses",
+            "location": "Vancouver, BC"
+          }
+        ],
+        "hasTravelled": "yes"
+      },
+      "updated_at": "2026-11-30T20:48:17.473+00:00"
+    },
+    {
+      "client_id": "3f24fa18-df4f-4ebb-b1ac-52302ad50c86",
+      "step_id": "visa-refusal",
+      "answer": {
+        "entries": [],
+        "refusedBefore": "no"
+      },
+      "updated_at": "2026-11-30T20:48:17.473+00:00"
+    },
+    {
+      "client_id": "3f24fa18-df4f-4ebb-b1ac-52302ad50c86",
+      "step_id": "war-crimes-violence",
+      "answer": {
+        "warCrimes": "no",
+        "explanation": "",
+        "violentGroup": "no",
+        "advocatedViolence": "no",
+        "criminalOrganization": "no"
+      },
+      "updated_at": "2026-11-30T20:48:17.473+00:00"
+    }
+  ],
+  "documents": [
+    {
+      "id": "533fb60e-353e-46e6-89d8-334e4d38fa67",
+      "client_id": "3f24fa18-df4f-4ebb-b1ac-52302ad50c86",
+      "slug": "proof-of-funds",
+      "file_name": "hanbit-bank-statement-oct-2026.pdf",
+      "file_size": 2353,
+      "storage_path": "3f24fa18-df4f-4ebb-b1ac-52302ad50c86/proof-of-funds/533fb60e-353e-46e6-89d8-334e4d38fa67.pdf",
+      "status": "submitted",
+      "review_notes": null,
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "created_at": "2026-11-30T22:08:18.421+00:00",
+      "file": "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MCBSCj4+CmVuZG9iagoxIDAgb2JqCjw8Ci9UeXBlIC9QYWdlcwovQ291bnQgMQovS2lkcyBbNyAwIFJdCj4+CmVuZG9iagoyIDAgb2JqCjw8Ci9EZXN0cyA8PAogIC9OYW1lcyBbCl0KPj4KPj4KZW5kb2JqCnhyZWYKMCAxNAowMDAwMDAwMDAwIDY1NTM1IGYgCjAwMDAwMDE4MTQgMDAwMDAgbiAKMDAwMDAwMTg3MSAwMDAwMCBuIAowMDAwMDAxNzUyIDAwMDAwIG4gCjAwMDAwMDE3MzEgMDAwMDAgbiAKMDAwMDAwMDI0OCAwMDAwMCBuIAowMDAwMDAwMTMxIDAwMDAwIG4gCjAwMDAwMDAwMTUgMDAwMDAgbiAKMDAwMDAwMTYyOSAwMDAwMCBuIAowMDAwMDAxNTMyIDAwMDAwIG4gCjAwMDAwMDE0NTYgMDAwMDAgbiAKMDAwMDAwMTM3MCAwMDAwMCBuIAowMDAwMDAxMzk1IDAwMDAwIG4gCjAwMDAwMDE0MjAgMDAwMDAgbiAKdHJhaWxlcgo8PAovU2l6ZSAxNAovUm9vdCAzIDAgUgovSW5mbyAxMCAwIFIKL0lEIFs8ZGYxNDhjYzY2YWFjMDE2ZjE5ZGJmYjllYmE0MmFmODc+IDxkZjE0OGNjNjZhYWMwMTZmMTlkYmZiOWViYTQyYWY4Nz5dCj4+CnN0YXJ0eHJlZgoxOTE4CiUlRU9GCg=="
+    },
+    {
+      "id": "ae1df8ed-5e02-4383-93d3-87102d0e7e23",
+      "client_id": "3f24fa18-df4f-4ebb-b1ac-52302ad50c86",
+      "slug": "letter-of-acceptance",
+      "file_name": "lakeview-college-letter-of-acceptance.pdf",
+      "file_size": 2411,
+      "storage_path": "3f24fa18-df4f-4ebb-b1ac-52302ad50c86/letter-of-acceptance/ae1df8ed-5e02-4383-93d3-87102d0e7e23.pdf",
+      "status": "submitted",
+      "review_notes": null,
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "created_at": "2026-11-30T22:33:18.888+00:00",
+      "file": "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Pj4KZW5kb2JqCjMgMCBvYmoKPDwKL1R5cGUgL0NhdGFsb2cKL1BhZ2VzIDEgMCBSCi9OYW1lcyAyIDAgUgo+PgplbmRvYmoKMSAwIG9iago8PAovVHlwZSAvUGFnZXMKL0NvdW50IDEKL0tpZHMgWzcgMCBSXQo+PgplbmRvYmoKMiAwIG9iago8PAovRGVzdHMgPDwKICAvTmFtZXMgWwpdCj4+Cj4+CmVuZG9iagp4cmVmCjAgMTQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAxODcyIDAwMDAwIG4gCjAwMDAwMDE5MjkgMDAwMDAgbiAKMDAwMDAwMTgxMCAwMDAwMCBuIAowMDAwMDAxNzg5IDAwMDAwIG4gCjAwMDAwMDAyNDggMDAwMDAgbiAKMDAwMDAwMDEzMSAwMDAwMCBuIAowMDAwMDAwMDE1IDAwMDAwIG4gCjAwMDAwMDE2ODcgMDAwMDAgbiAKMDAwMDAwMTU5MCAwMDAwMCBuIAowMDAwMDAxNTE0IDAwMDAwIG4gCjAwMDAwMDE0MjggMDAwMDAgbiAKMDAwMDAwMTQ1MyAwMDAwMCBuIAowMDAwMDAxNDc4IDAwMDAwIG4gCnRyYWlsZXIKPDwKL1NpemUgMTQKL1Jvb3QgMyAwIFIKL0luZm8gMTAgMCBSCi9JRCBbPDE4MjljNTFhNzk5ZTc3NDliMjg5YTM3NjU3MTAyNTgwPiA8MTgyOWM1MWE3OTllNzc0OWIyODlhMzc2NTcxMDI1ODA+XQo+PgpzdGFydHhyZWYKMTk3NgolJUVPRgo="
+    },
+    {
+      "id": "4c7ab22b-9122-4d1b-bf5d-9490c823d299",
+      "client_id": "3f24fa18-df4f-4ebb-b1ac-52302ad50c86",
+      "slug": "passport",
+      "file_name": "olivia-kim-passport.pdf",
+      "file_size": 2306,
+      "storage_path": "3f24fa18-df4f-4ebb-b1ac-52302ad50c86/passport/4c7ab22b-9122-4d1b-bf5d-9490c823d299.pdf",
+      "status": "changes_required",
+      "review_notes": "The bottom of your passport photo page is cut off, so we can't read the expiry date. Please upload a new scan that shows the whole page, including the date of expiry and the two lines of letters and numbers at the bottom.",
+      "reviewed_by": "4e3c86d4-8738-4c42-9bf8-056f209fc083",
+      "reviewed_at": "2026-12-02T01:49:21.146+00:00",
+      "created_at": "2026-12-02T00:29:21.397+00:00",
+      "file": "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b2JqCjIgMCBvYmoKPDwKL0Rlc3RzIDw8CiAgL05hbWVzIFsKXQo+Pgo+PgplbmRvYmoKeHJlZgowIDE1CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMTc0NyAwMDAwMCBuIAowMDAwMDAxODA0IDAwMDAwIG4gCjAwMDAwMDE2ODUgMDAwMDAgbiAKMDAwMDAwMTY2NCAwMDAwMCBuIAowMDAwMDAwMjU5IDAwMDAwIG4gCjAwMDAwMDAxMzEgMDAwMDAgbiAKMDAwMDAwMDAxNSAwMDAwMCBuIAowMDAwMDAxNDY2IDAwMDAwIG4gCjAwMDAwMDEzNjkgMDAwMDAgbiAKMDAwMDAwMTU2OCAwMDAwMCBuIAowMDAwMDAxMjkzIDAwMDAwIG4gCjAwMDAwMDEyMDcgMDAwMDAgbiAKMDAwMDAwMTIzMiAwMDAwMCBuIAowMDAwMDAxMjU3IDAwMDAwIG4gCnRyYWlsZXIKPDwKL1NpemUgMTUKL1Jvb3QgMyAwIFIKL0luZm8gMTEgMCBSCi9JRCBbPDA0ZWMzMmRhYmJjYTM3NDA1ZmM2OWI0ZGJkZTU4MDhlPiA8MDRlYzMyZGFiYmNhMzc0MDVmYzY5YjRkYmRlNTgwOGU+XQo+PgpzdGFydHhyZWYKMTg1MQolJUVPRgo="
+    },
+    {
+      "id": "c41cfd46-0138-477a-aff1-08ca345828e3",
+      "client_id": "3f24fa18-df4f-4ebb-b1ac-52302ad50c86",
+      "slug": "passport",
+      "file_name": "olivia-kim-passport-rescan.pdf",
+      "file_size": 2294,
+      "storage_path": "3f24fa18-df4f-4ebb-b1ac-52302ad50c86/passport/c41cfd46-0138-477a-aff1-08ca345828e3.pdf",
+      "status": "submitted",
+      "review_notes": null,
+      "reviewed_by": null,
+      "reviewed_at": null,
+      "created_at": "2026-12-02T02:19:21.863+00:00",
+      "file": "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PDwKL0Rlc3RzIDw8CiAgL05hbWVzIFsKXQo+Pgo+PgplbmRvYmoKeHJlZgowIDE1CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMTczNSAwMDAwMCBuIAowMDAwMDAxNzkyIDAwMDAwIG4gCjAwMDAwMDE2NzMgMDAwMDAgbiAKMDAwMDAwMTY1MiAwMDAwMCBuIAowMDAwMDAwMjU5IDAwMDAwIG4gCjAwMDAwMDAxMzEgMDAwMDAgbiAKMDAwMDAwMDAxNSAwMDAwMCBuIAowMDAwMDAxNDU0IDAwMDAwIG4gCjAwMDAwMDEzNTcgMDAwMDAgbiAKMDAwMDAwMTU1NiAwMDAwMCBuIAowMDAwMDAxMjgxIDAwMDAwIG4gCjAwMDAwMDExOTUgMDAwMDAgbiAKMDAwMDAwMTIyMCAwMDAwMCBuIAowMDAwMDAxMjQ1IDAwMDAwIG4gCnRyYWlsZXIKPDwKL1NpemUgMTUKL1Jvb3QgMyAwIFIKL0luZm8gMTEgMCBSCi9JRCBbPDI2YjQyMGIzMDUxNWVmMmJhNjE5MjJkODU5OGYyNDRmPiA8MjZiNDIwYjMwNTE1ZWYyYmE2MTkyMmQ4NTk4ZjI0NGY+XQo+PgpzdGFydHhyZWYKMTgzOQolJUVPRgo="
+    }
+  ],
+  "documentScans": [
+    {
+      "document_id": "c41cfd46-0138-477a-aff1-08ca345828e3",
+      "client_id": "3f24fa18-df4f-4ebb-b1ac-52302ad50c86",
+      "status": "done",
+      "result": {
+        "issues": [
+          {
+            "page": null,
+            "title": "Only the identity page provided",
+            "detail": "The file has only the identity page, but the requirement also asks for every page with stamps, visas or markings. The intake lists trips to Japan (2024) and Canada (2025–2026), so staff may want to confirm whether any stamped pages exist.",
+            "location": "",
+            "severity": "low"
+          }
+        ],
+        "summary": "The rescan shows the full identity page, which is valid until 09 MAR 2032, and all details match the intake; only the identity page was provided.",
+        "comparison": [
+          {
+            "field": "Last name",
+            "intake": "Kim",
+            "result": "match",
+            "document": "KIM"
+          },
+          {
+            "field": "First name",
+            "intake": "Olivia",
+            "result": "match",
+            "document": "OLIVIA"
+          },
+          {
+            "field": "Citizenship",
+            "intake": "South Korea",
+            "result": "match",
+            "document": "REPUBLIC OF KOREA"
+          },
+          {
+            "field": "Date of birth",
+            "intake": "2001-04-18",
+            "result": "match",
+            "document": "18 APR 2001"
+          },
+          {
+            "field": "Sex",
+            "intake": "Female",
+            "result": "match",
+            "document": "F"
+          },
+          {
+            "field": "Passport number",
+            "intake": "M48213765",
+            "result": "match",
+            "document": "M48213765"
+          },
+          {
+            "field": "Country of issue",
+            "intake": "South Korea",
+            "result": "match",
+            "document": "KOR"
+          },
+          {
+            "field": "Issue date",
+            "intake": "2022-03-10",
+            "result": "match",
+            "document": "10 MAR 2022"
+          },
+          {
+            "field": "Expiry date",
+            "intake": "2032-03-09",
+            "result": "match",
+            "document": "09 MAR 2032"
+          },
+          {
+            "field": "Issuing authority",
+            "intake": "",
+            "result": "not_in_intake",
+            "document": "MINISTRY OF FOREIGN AFFAIRS"
+          }
+        ],
+        "documentType": "Passport identity (photo) page",
+        "draftMessage": "",
+        "previousRequest": {
+          "detail": "The new scan shows the whole photo page, including the date of expiry (09 MAR 2032) and both machine-readable lines at the bottom.",
+          "addressed": "yes"
+        },
+        "matchesRequirement": true,
+        "changesFromPrevious": {
+          "changes": [
+            {
+              "page": 1,
+              "what": "Date of issue",
+              "after": "10 MAR 2022",
+              "before": "Cut off (label only, no value visible)"
+            },
+            {
+              "page": 1,
+              "what": "Date of expiry",
+              "after": "09 MAR 2032",
+              "before": "Cut off (label only, no value visible)"
+            },
+            {
+              "page": 1,
+              "what": "Issuing authority",
+              "after": "MINISTRY OF FOREIGN AFFAIRS",
+              "before": ""
+            },
+            {
+              "page": 1,
+              "what": "Machine-readable zone (two lines)",
+              "after": "PMKORKIM<<OLIVIA<<<... / M482137650KOR0104186F3203094<<<...04",
+              "before": ""
+            },
+            {
+              "page": 1,
+              "what": "Photo",
+              "after": "Photo fully visible",
+              "before": "Bottom of photo cut off"
+            }
+          ],
+          "summary": "The rescan is no longer cut off: the issue and expiry dates, issuing authority and both machine-readable lines now show, with the same passport details as before."
+        }
+      },
+      "error": null,
+      "model": "claude-opus-5-5",
+      "decision": null,
+      "decided_by": null,
+      "decided_at": null,
+      "created_at": "2026-12-02T03:00:18.882+00:00"
+    }
+  ],
+  "reviewRequests": [],
+  "memos": [
+    {
+      "id": "4a1dab10-f90f-4a6d-9891-c8ba28f5b482",
+      "client_id": "3f24fa18-df4f-4ebb-b1ac-52302ad50c86",
+      "subject": "Welcome to FlowOui",
+      "related": {
+        "label": "General question",
+        "value": "general"
+      },
+      "client_unread": false,
+      "created_at": "2026-11-27T23:42:03.486645+00:00",
+      "staff_unread": false
+    }
+  ],
+  "memoMessages": [
+    {
+      "id": "63c8b9d6-2f29-49bf-8a13-2f479f281fb7",
+      "memo_id": "4a1dab10-f90f-4a6d-9891-c8ba28f5b482",
+      "sender": "staff",
+      "author_id": null,
+      "author_name": "Case team",
+      "body": "Welcome, Olivia! Start with your intake so we can review your information. Reply here any time you have a question.",
+      "created_at": "2026-11-27T23:42:03.486645+00:00"
+    }
+  ],
+  "updates": [
+    {
+      "id": "98609ef9-87f3-403b-b3fb-03b986b0e7ec",
+      "client_id": "3f24fa18-df4f-4ebb-b1ac-52302ad50c86",
+      "title": "Your account is ready",
+      "detail": "You can now fill in your intake and upload your documents.",
+      "href": "/client/intake",
+      "unread": false,
+      "created_at": "2026-11-27T23:42:03.486645+00:00"
+    },
+    {
+      "id": "eaaf57fa-c5d0-4273-b3dc-888b15fa7c56",
+      "client_id": "3f24fa18-df4f-4ebb-b1ac-52302ad50c86",
+      "title": "Passport needs changes",
+      "detail": "The bottom of your passport photo page is cut off, so we can't read the expiry date. Please upload a new scan that shows the whole page, including the date of expiry and the two lines of letters and numbers at the bottom.",
+      "href": "/client/checklist/passport",
+      "unread": true,
+      "created_at": "2026-12-02T01:49:21.541+00:00"
+    }
+  ]
+}
