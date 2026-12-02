@@ -186,6 +186,7 @@ export function MemoDialog({ memo, triggerLabel, triggerClassName, onSent }) {
                                     id={fieldId("subject")}
                                     name="subject"
                                     placeholder="e.g. Question about my bank letter"
+                                    maxLength={200}
                                     {...invalid("subject")}
                                 />
                             </FormField>
@@ -201,6 +202,7 @@ export function MemoDialog({ memo, triggerLabel, triggerClassName, onSent }) {
                             id={fieldId("message")}
                             name="message"
                             rows={5}
+                            maxLength={5000}
                             {...invalid("message")}
                         />
                     </FormField>
