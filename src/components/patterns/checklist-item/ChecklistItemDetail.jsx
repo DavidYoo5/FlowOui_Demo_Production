@@ -95,6 +95,21 @@ function FilePreview({ path, name }) {
     );
 }
 
+// "What to provide": what this document must include. Shown beside the upload, and under
+// "What happens next" once it's uploaded.
+function ProvideCard({ item, className }) {
+    return (
+        <CustomCard title="What to provide" className={className}>
+            <p className="checklist-item__text">{item.provideIntro}</p>
+            <ul className="checklist-item__bullets">
+                {item.provideItems.map((text) => (
+                    <li key={text}>{text}</li>
+                ))}
+            </ul>
+        </CustomCard>
+    );
+}
+
 // Ticked guidance list (BEM block: .check-list).
 function CheckList({ items }) {
     return (
@@ -387,16 +402,7 @@ function ChecklistItemBody({ item, data }) {
                 <div className="checklist-item__aside">
                     {canUpload ? (
                         <>
-                            <CustomCard title="What to provide">
-                                <p className="checklist-item__text">
-                                    {item.provideIntro}
-                                </p>
-                                <ul className="checklist-item__bullets">
-                                    {item.provideItems.map((text) => (
-                                        <li key={text}>{text}</li>
-                                    ))}
-                                </ul>
-                            </CustomCard>
+                            <ProvideCard item={item} />
                             <CustomCard
                                 title="Before uploading"
                                 className="checklist-item__grow"
@@ -411,25 +417,29 @@ function ChecklistItemBody({ item, data }) {
                             </CustomCard>
                         </>
                     ) : (
-                        <CustomCard
-                            title="What happens next"
-                            className="checklist-item__grow"
-                        >
-                            <CheckList
-                                items={
-                                    item.status === "approved"
-                                        ? [
-                                              "This document is complete.",
-                                              "No further action is needed from you.",
-                                          ]
-                                        : [
-                                              "Your case team will review the document.",
-                                              "We will notify you if changes are needed.",
-                                              "Track the status in Document Checklist.",
-                                          ]
-                                }
+                        <>
+                            <CustomCard title="What happens next">
+                                <CheckList
+                                    items={
+                                        item.status === "approved"
+                                            ? [
+                                                  "This document is complete.",
+                                                  "No further action is needed from you.",
+                                              ]
+                                            : [
+                                                  "Your case team will review the document.",
+                                                  "We will notify you if changes are needed.",
+                                                  "Track the status in Document Checklist.",
+                                              ]
+                                    }
+                                />
+                            </CustomCard>
+                            {/* Still shown after uploading, so the client can check what they sent */}
+                            <ProvideCard
+                                item={item}
+                                className="checklist-item__grow"
                             />
-                        </CustomCard>
+                        </>
                     )}
                 </div>
             </div>
