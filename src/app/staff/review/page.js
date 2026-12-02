@@ -40,7 +40,7 @@ const hasFinding = (scan) =>
 function aiCheckFor(row, scan) {
     if (row.kind !== "document") return null; // intakes aren't checked by AI
     if (!scan)
-        return row.pending ? { label: "Not checked yet", tone: "muted" } : null;
+        return row.pending ? { label: "Not checked", tone: "muted" } : null;
     if (scan.status === "failed")
         return { label: "Couldn't check", tone: "muted" };
     if (scan.decision === "dismissed")
@@ -178,12 +178,12 @@ export default async function ReviewQueuePage({ searchParams }) {
     const reviewed = tab === "reviewed";
     const columns = [
         { key: "client", header: "Client / application", width: "14%" },
-        { key: "submission", header: "Submission", width: "21%" },
+        { key: "submission", header: "Submission", width: "19%" },
         { key: "when", header: reviewed ? "Reviewed" : "Received" },
         { key: "assigned", header: "Assigned to" },
-        { key: "status", header: "Status", width: "13%" },
-        { key: "aiCheck", header: "AI check", width: "13%" },
-        { key: "action", header: "Action", width: "17%" },
+        { key: "status", header: "Status", width: "15%" },
+        { key: "aiCheck", header: "AI check", width: "14%" },
+        { key: "action", header: "Action", width: "15%" },
     ];
     const tableRows = shown.map((row) => {
         const status = QUEUE_STATUS[row.status];
