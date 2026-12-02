@@ -387,6 +387,12 @@
         grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 18rem);
     }
 
+    /* The version cards (v1, v2…) stretch to the tallest one in the row, so they always match
+       even when one has a longer note under its preview */
+    .review-page__preview {
+        align-self: stretch;
+    }
+
     /* Element: the guidance column stays in view while scrolling a long section */
     .review-page__guide {
         position: sticky;
