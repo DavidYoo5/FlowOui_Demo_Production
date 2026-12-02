@@ -1,4 +1,5 @@
 import { AppShell } from "@/components/layouts/app-shell/AppShell";
+import { StaffLiveRefresh } from "@/components/layouts/live-refresh/StaffLiveRefresh";
 import { requireRole } from "@/lib/session";
 import { hasStaffUnreadMemos, latestActivityAt } from "@/lib/staff-data";
 import { isActivityNew } from "@/lib/updates";
@@ -16,6 +17,8 @@ export default async function StaffLayout({ children }) {
         unreadMemos || isActivityNew(latest, profile.activity_seen_at);
     return (
         <AppShell role="staff" profile={profile} staffUnread={staffUnread}>
+            {/* New client activity shows up without a refresh (and updates the red dot) */}
+            <StaffLiveRefresh />
             {children}
         </AppShell>
     );

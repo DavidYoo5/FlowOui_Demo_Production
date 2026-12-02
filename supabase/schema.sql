@@ -925,3 +925,25 @@ alter table public.intake_answers add constraint intake_answers_size
 alter table public.documents drop constraint if exists documents_file_name_length;
 alter table public.documents add constraint documents_file_name_length
     check (char_length(file_name) between 1 and 255) not valid;
+
+-- ---- Live updates (Supabase Realtime) ----
+-- Changes to these tables are sent to signed-in browsers that are watching them, so new requests,
+-- reviews, memos and uploads appear without a refresh (data/client-data.js, StaffLiveRefresh.jsx).
+-- Each person only receives rows their row-level security lets them read.
+do $$
+declare
+    t text;
+begin
+    foreach t in array array[
+        'profiles', 'applications', 'intake_answers', 'documents',
+        'memos', 'memo_messages', 'review_requests', 'updates'
+    ] loop
+        if not exists (
+            select 1 from pg_publication_tables
+            where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = t
+        ) then
+            execute format('alter publication supabase_realtime add table public.%I', t);
+        end if;
+    end loop;
+end;
+$$;
