@@ -25,3 +25,11 @@
         padding: var(--space-8);
     }
 }
+
+/* Very short windows: less space above and below, so the sidebar (which fills the window height)
+   isn't pushed off the bottom (see SideNavBar.css) */
+@media (min-width: 1024px) and (max-height: 640px) {
+    .app-shell {
+        padding-block: var(--space-4);
+    }
+}
